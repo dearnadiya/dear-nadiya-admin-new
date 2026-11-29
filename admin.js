@@ -8169,6 +8169,21 @@ try {
     throw dashboardConfirmedPaymentError;
   }
 
+   const { data: cekPembayaranPrisilla, error: cekError } =
+  await supabaseClient
+    .from("dn_payment_submissions")
+    .select("*")
+    .eq("customer_id", 2995)
+    .eq("status", "confirmed");
+
+console.log("=== RIWAYAT PEMBAYARAN PRISILLAAANC ===");
+
+if (cekError) {
+  console.error(cekError);
+} else {
+  console.table(cekPembayaranPrisilla);
+}
+
 
  const confirmedPaymentIds =
   new Set(
