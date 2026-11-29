@@ -9579,21 +9579,6 @@ rows.forEach(row => {
     })
 );
 
-     const debugAllocations = (dashboardAllocationRows || [])
-  .filter(a => String(a.recap_id) === "2429")
-  .map(a => ({
-    recap_id: a.recap_id,
-    submission_id: a.payment_submission_id,
-    amount: a.allocated_amount,
-    payment_part: a.payment_part,
-    created_at: a.created_at,
-    submission_confirmed: confirmedPaymentIds.has(
-      String(a.payment_submission_id)
-    )
-  }));
-
-console.table(debugAllocations);
-
 /* =====================================
    FILTER CUSTOMER PELUNASAN
    ===================================== */
