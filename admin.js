@@ -8178,6 +8178,21 @@ try {
         })
     );
 
+   console.log(
+  "DEBUG ALOKASI REKAP 2429",
+  (dashboardAllocationRows || [])
+    .filter(a => String(a.recap_id) === "2429")
+    .map(a => ({
+      recap_id: a.recap_id,
+      submission_id: a.payment_submission_id,
+      amount: a.allocated_amount,
+      payment_part: a.payment_part,
+      created_at: a.created_at,
+      submission_confirmed: confirmedPaymentIds.has(
+        String(a.payment_submission_id)
+      )
+    }))
+);
 
   rows.forEach(function (row) {
 
