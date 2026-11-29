@@ -29197,115 +29197,47 @@ function formatBillingDeadline(
 
 }
 
-  /* ==========================================
-     AMBIL DATA REKAP
-     ========================================== */
+  
+/* ==========================================
+   AMBIL SELURUH DATA REKAP
+   MENGGUNAKAN PAGINATION
+   ========================================== */
+
+let data = [];
+let error = null;
+
+const pageSize = 1000;
+let from = 0;
+
+while (true) {
 
   const {
-    data,
-    error
-  } =
-    await supabaseClient
-      .from("purchase_recap")
-      .select("*")
-      .eq(
-        "category",
-        category
-      )
-      .order(
-        "id",
-        {
-          ascending: true
-        }
-      );
+    data: pageData,
+    error: pageError
+  } = await supabaseClient
+    .from("purchase_recap")
+    .select("*")
+    .eq("category", category)
+    .order("id", {
+      ascending: true
+    })
+    .range(from, from + pageSize - 1);
 
-   function formatBillingDeadline(value) {
-
-  const raw =
-    String(value || "").trim();
-
-  if (!raw) {
-    return "";
+  if (pageError) {
+    error = pageError;
+    break;
   }
 
-  const match =
-    raw.match(
-      /^(\d{4})-(\d{2})-(\d{2})/
-    );
+  const rows = pageData || [];
 
-  if (match) {
+  data = data.concat(rows);
 
-    const date =
-      new Date(
-        Number(match[1]),
-        Number(match[2]) - 1,
-        Number(match[3])
-      );
-
-    return date.toLocaleDateString(
-      "id-ID",
-      {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }
-    );
-
+  if (rows.length < pageSize) {
+    break;
   }
 
-  const date =
-    new Date(raw);
-
-  if (
-    Number.isNaN(
-      date.getTime()
-    )
-  ) {
-
-    return raw;
-
-  }
-
-  return date.toLocaleDateString(
-    "id-ID",
-    {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    }
-  );
-
+  from += pageSize;
 }
-
-  if (error) {
-
-    console.error(
-      "ERROR LOAD TAGIHAN WHATSAPP:",
-      error
-    );
-
-    alert(
-      "Gagal mengambil data tagihan: " +
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  if (
-    !data ||
-    data.length === 0
-  ) {
-
-    alert(
-      "Belum ada data Rekap GO."
-    );
-
-    return;
-
-  }
 
    /* ==========================================
    HITUNG SISA PELUNASAN AKTUAL
