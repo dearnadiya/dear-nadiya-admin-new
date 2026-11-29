@@ -8169,6 +8169,21 @@ try {
     throw dashboardConfirmedPaymentError;
   }
 
+   const { data: cekSubmission640, error: errorSubmission640 } =
+  await supabaseClient
+    .from("dn_payment_submissions")
+    .select("*")
+    .eq("id", 640)
+    .maybeSingle();
+
+console.log("=== DETAIL SUBMISSION 640 ===");
+
+if (errorSubmission640) {
+  console.error(errorSubmission640);
+} else {
+  console.log(cekSubmission640);
+}
+   
    const { data: cekPembayaranPrisilla, error: cekError } =
   await supabaseClient
     .from("dn_payment_submissions")
