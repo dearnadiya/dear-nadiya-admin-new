@@ -8141,13 +8141,14 @@ try {
     error: dashboardAllocationError
   } = await supabaseClient
     .from("dn_payment_allocations")
-    .select(`
-      payment_submission_id,
-      recap_id,
-      allocated_amount,
-      payment_part,
-      created_at
-    `)
+.select(`
+  payment_submission_id,
+  recap_id,
+  allocated_amount,
+  payment_part,
+  allocation_status,
+  created_at
+`)
     .order("created_at", {
       ascending: true
     });
@@ -8176,30 +8177,6 @@ try {
     .eq("id", 640)
     .maybeSingle();
 
-console.log("=== DETAIL SUBMISSION 640 ===");
-
-if (errorSubmission640) {
-  console.error(errorSubmission640);
-} else {
-  console.log(cekSubmission640);
-}
-   
-   const { data: cekPembayaranPrisilla, error: cekError } =
-  await supabaseClient
-    .from("dn_payment_submissions")
-    .select("*")
-    .eq("customer_id", 2995)
-    .eq("status", "confirmed");
-
-console.log("=== RIWAYAT PEMBAYARAN PRISILLAAANC ===");
-
-if (cekError) {
-  console.error(cekError);
-} else {
-  console.table(cekPembayaranPrisilla);
-}
-
-
  const confirmedPaymentIds =
   new Set(
     (dashboardConfirmedPayments || [])
@@ -8207,31 +8184,6 @@ if (cekError) {
         return String(payment.id);
       })
   );
-
-
-/* DEBUG ALOKASI JASTIP THAI ID 2429 */
-console.log(
-  "=== CEK ALOKASI ID 2429 ==="
-);
-
-console.table(
-  (dashboardAllocationRows || [])
-    .filter(function (a) {
-      return String(a.recap_id) === "2429";
-    })
-    .map(function (a) {
-      return {
-        recap_id: a.recap_id,
-        submission_id: a.payment_submission_id,
-        nominal: a.allocated_amount,
-        jenis: a.payment_part,
-        created_at: a.created_at,
-        confirmed: confirmedPaymentIds.has(
-          String(a.payment_submission_id)
-        )
-      };
-    })
-);
 
   rows.forEach(function (row) {
 
@@ -8287,7 +8239,29 @@ if (
   confirmedRecapAllocations.length > 0
 ) {
 
-  confirmedRecapAllocations.forEach(
+  const allocationMarkedLunas =
+    confirmedRecapAllocations.some(
+      function (allocation) {
+        return String(
+          allocation.allocation_status || ""
+        ).trim().toLowerCase() === "lunas";
+      }
+    );
+
+  if (allocationMarkedLunas) {
+
+    // Status lunas pada alokasi confirmed
+    // berarti item tidak lagi memiliki tagihan.
+
+    totalDpPaid =
+      Math.min(minimumDp, price);
+
+    totalPelunasanPaid =
+      Math.max(price - totalDpPaid, 0);
+
+  } else {
+
+    confirmedRecapAllocations.forEach(
     function(allocation) {
 
       const amount =
@@ -8391,6 +8365,7 @@ if (
     }
   );
 
+  }
 
 }
 
