@@ -8172,6 +8172,20 @@ try {
 
   const confirmedPaymentIds =
     new Set(
+       console.log("=== CEK ALOKASI ID 2429 ===");
+
+console.table(
+  (dashboardAllocationRows || [])
+    .filter(a => String(a.recap_id) === "2429")
+    .map(a => ({
+      submission_id: a.payment_submission_id,
+      nominal: a.allocated_amount,
+      jenis: a.payment_part,
+      confirmed: confirmedPaymentIds.has(
+        String(a.payment_submission_id)
+      )
+    }))
+);
       (dashboardConfirmedPayments || [])
         .map(function (payment) {
           return String(payment.id);
