@@ -29681,43 +29681,36 @@ let totalPaid = 0;
     }
   );
 
-
 const batchCodes =
   Object.keys(
     batches
   ).filter(
     function(batchCode) {
 
-      const rows =
-        batches[
-          batchCode
-        ];
+      const batchRows =
+        batches[batchCode];
 
-      return rows.some(
+      return batchRows.some(
         function(row) {
+
+          const billingSummary =
+            billingAllocationRows[
+              String(row.id)
+            ] || {};
 
           const remaining =
             Number(
-              row.remaining_amount
+              billingSummary.remaining
             ) || 0;
 
-          const paymentStatus =
-            String(
-              row.payment_status ||
-              ""
-            ).trim().toLowerCase();
-
-          return (
-            paymentStatus !== "paid" &&
-            remaining > 0
-          );
+          return remaining > 0;
 
         }
       );
 
     }
   );
-
+    
   /* ==========================================
      MODAL
      ========================================== */
