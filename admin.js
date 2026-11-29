@@ -8170,42 +8170,37 @@ try {
   }
 
 
-  const confirmedPaymentIds =
-    new Set(
-       console.log("=== CEK ALOKASI ID 2429 ===");
+ const confirmedPaymentIds =
+  new Set(
+    (dashboardConfirmedPayments || [])
+      .map(function (payment) {
+        return String(payment.id);
+      })
+  );
+
+
+/* DEBUG ALOKASI JASTIP THAI ID 2429 */
+console.log(
+  "=== CEK ALOKASI ID 2429 ==="
+);
 
 console.table(
   (dashboardAllocationRows || [])
-    .filter(a => String(a.recap_id) === "2429")
-    .map(a => ({
-      submission_id: a.payment_submission_id,
-      nominal: a.allocated_amount,
-      jenis: a.payment_part,
-      confirmed: confirmedPaymentIds.has(
-        String(a.payment_submission_id)
-      )
-    }))
-);
-      (dashboardConfirmedPayments || [])
-        .map(function (payment) {
-          return String(payment.id);
-        })
-    );
-
-   console.log(
-  "DEBUG ALOKASI REKAP 2429",
-  (dashboardAllocationRows || [])
-    .filter(a => String(a.recap_id) === "2429")
-    .map(a => ({
-      recap_id: a.recap_id,
-      submission_id: a.payment_submission_id,
-      amount: a.allocated_amount,
-      payment_part: a.payment_part,
-      created_at: a.created_at,
-      submission_confirmed: confirmedPaymentIds.has(
-        String(a.payment_submission_id)
-      )
-    }))
+    .filter(function (a) {
+      return String(a.recap_id) === "2429";
+    })
+    .map(function (a) {
+      return {
+        recap_id: a.recap_id,
+        submission_id: a.payment_submission_id,
+        nominal: a.allocated_amount,
+        jenis: a.payment_part,
+        created_at: a.created_at,
+        confirmed: confirmedPaymentIds.has(
+          String(a.payment_submission_id)
+        )
+      };
+    })
 );
 
   rows.forEach(function (row) {
