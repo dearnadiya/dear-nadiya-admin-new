@@ -9526,6 +9526,30 @@ rows.forEach(row => {
 
 });
 
+     console.table(
+  rows
+    .filter(row =>
+      String(row.batch_code || "") ===
+      "Jastip-Thai-001"
+    )
+    .map(row => {
+      const summary =
+        dashboardPaymentSummary[String(row.id)] || {};
+
+      return {
+        id: row.id,
+        customer: row.customer_name,
+        item_price: row.item_price,
+        db_remaining: row.remaining_amount,
+        db_status: row.payment_status,
+        totalDpPaid: summary.totalDpPaid,
+        totalPelunasanPaid: summary.totalPelunasanPaid,
+        actualTotalPaid: summary.actualTotalPaid,
+        actualRemaining: summary.actualRemaining
+      };
+    })
+);
+
 
 /* =====================================
    FILTER CUSTOMER PELUNASAN
