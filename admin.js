@@ -694,6 +694,13 @@ function showPage(
 
   }
 
+   if (page === "announcements") {
+
+  loadCustomerAnnouncements();
+
+  return;
+
+}
 
   if (
     page ===
@@ -62971,6 +62978,431 @@ async function deletePO(id) {
   );
 
   await loadPOList();
+
+}
+
+/* ============================================
+   PENGELOLAAN PENGUMUMAN CUSTOMER
+============================================ */
+
+async function loadCustomerAnnouncements() {
+
+  pageTitle.textContent = "📢 Pengumuman Customer";
+
+  pageContent.innerHTML = `
+
+    <div class="panel">
+
+      <div class="panel-header">
+
+        <div>
+          <h2>Pengumuman Customer</h2>
+          <p>
+            Kelola informasi yang tampil di Customer Portal.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="primary-button"
+          id="addAnnouncementButton"
+        >
+          + Tambah Pengumuman
+        </button>
+
+      </div>
+
+      <div id="announcementFormContainer"></div>
+
+      <div id="announcementListContainer">
+        <p>Memuat pengumuman...</p>
+      </div>
+
+    </div>
+
+  `;
+
+  document
+    .getElementById("addAnnouncementButton")
+    .addEventListener("click", function() {
+      showAnnouncementForm();
+    });
+
+  await renderCustomerAnnouncements();
+
+}
+
+/* ============================================
+   FORM PENGUMUMAN
+============================================ */
+
+function showAnnouncementForm(item = null) {
+
+  const container = document.getElementById(
+    "announcementFormContainer"
+  );
+
+  if (!container) return;
+
+  container.innerHTML = `
+
+    <div class="panel" style="margin:20px 0;">
+
+      <h3>
+        ${item ? "Edit Pengumuman" : "Tambah Pengumuman"}
+      </h3>
+
+      <form id="announcementForm">
+
+        <label>Kategori</label>
+
+        <select id="announcementCategory" required>
+
+          <option value="INFO">INFO</option>
+          <option value="UPDATE">UPDATE</option>
+          <option value="REMINDER">REMINDER</option>
+
+        </select>
+
+        <label>Judul</label>
+
+        <input
+          type="text"
+          id="announcementTitle"
+          placeholder="Contoh: Informasi Pengiriman"
+          required
+        >
+
+        <label>Isi Pengumuman</label>
+
+        <textarea
+          id="announcementContent"
+          rows="5"
+          placeholder="Tuliskan informasi untuk customer..."
+          required
+        ></textarea>
+
+        <label>Urutan Tampilan</label>
+
+        <input
+          type="number"
+          id="announcementOrder"
+          value="0"
+        >
+
+        <label class="checkbox-label">
+
+          <input
+            type="checkbox"
+            id="announcementActive"
+            checked
+          >
+
+          Tampilkan di Customer Portal
+
+        </label>
+
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Simpan Pengumuman
+          </button>
+
+          <button
+            type="button"
+            id="cancelAnnouncementButton"
+          >
+            Batal
+          </button>
+
+        </div>
+
+        <p id="announcementFormMessage"></p>
+
+      </form>
+
+    </div>
+
+  `;
+
+  document.getElementById("announcementCategory").value =
+    item?.category || "INFO";
+
+  document.getElementById("announcementTitle").value =
+    item?.title || "";
+
+  document.getElementById("announcementContent").value =
+    item?.content || "";
+
+  document.getElementById("announcementOrder").value =
+    item?.sort_order ?? 0;
+
+  document.getElementById("announcementActive").checked =
+    item?.is_active ?? true;
+
+  document
+    .getElementById("cancelAnnouncementButton")
+    .addEventListener("click", function() {
+      container.innerHTML = "";
+    });
+
+  document
+    .getElementById("announcementForm")
+    .addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      await saveCustomerAnnouncement(item?.id || null);
+
+    });
+
+}
+
+/* ============================================
+   SIMPAN PENGUMUMAN
+============================================ */
+
+async function saveCustomerAnnouncement(id = null) {
+
+  const message = document.getElementById(
+    "announcementFormMessage"
+  );
+
+  const payload = {
+
+    category: document.getElementById(
+      "announcementCategory"
+    ).value,
+
+    title: document.getElementById(
+      "announcementTitle"
+    ).value.trim(),
+
+    content: document.getElementById(
+      "announcementContent"
+    ).value.trim(),
+
+    sort_order: Number(
+      document.getElementById(
+        "announcementOrder"
+      ).value
+    ) || 0,
+
+    is_active: document.getElementById(
+      "announcementActive"
+    ).checked,
+
+    updated_at: new Date().toISOString()
+
+  };
+
+  if (!payload.title || !payload.content) {
+
+    message.textContent =
+      "Judul dan isi pengumuman wajib diisi.";
+
+    return;
+
+  }
+
+  let query;
+
+  if (id) {
+
+    query = await supabaseClient
+      .from("customer_announcements")
+      .update(payload)
+      .eq("id", id);
+
+  } else {
+
+    query = await supabaseClient
+      .from("customer_announcements")
+      .insert([payload]);
+
+  }
+
+  if (query.error) {
+
+    console.error(
+      "ERROR SIMPAN PENGUMUMAN:",
+      query.error
+    );
+
+    message.textContent =
+      "Gagal menyimpan: " + query.error.message;
+
+    return;
+
+  }
+
+  alert("Pengumuman berhasil disimpan ♥");
+
+  await loadCustomerAnnouncements();
+
+}
+
+/* ============================================
+   TAMPILKAN DAFTAR PENGUMUMAN
+============================================ */
+
+async function renderCustomerAnnouncements() {
+
+  const container = document.getElementById(
+    "announcementListContainer"
+  );
+
+  if (!container) return;
+
+  const {
+    data,
+    error
+  } = await supabaseClient
+    .from("customer_announcements")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+
+    container.innerHTML = `
+      <p>Gagal mengambil pengumuman: ${
+        escapeHTML(error.message)
+      }</p>
+    `;
+
+    return;
+
+  }
+
+  if (!data || data.length === 0) {
+
+    container.innerHTML = `
+      <p>Belum ada pengumuman.</p>
+    `;
+
+    return;
+
+  }
+
+  container.innerHTML = data.map(function(item) {
+
+    return `
+
+      <div class="panel" style="margin-bottom:12px;">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:12px;
+          flex-wrap:wrap;
+        ">
+
+          <div>
+
+            <span class="badge">
+              ${escapeHTML(item.category)}
+            </span>
+
+            <h3>
+              ${escapeHTML(item.title)}
+            </h3>
+
+            <p>
+              ${escapeHTML(item.content)}
+            </p>
+
+            <small>
+              Urutan: ${item.sort_order}
+              ·
+              ${item.is_active ? "Aktif" : "Tidak Aktif"}
+            </small>
+
+          </div>
+
+          <div style="
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+          ">
+
+            <button
+              type="button"
+              data-edit-announcement="${item.id}"
+            >
+              ✏️ Edit
+            </button>
+
+            <button
+              type="button"
+              data-delete-announcement="${item.id}"
+            >
+              🗑️ Hapus
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+  container
+    .querySelectorAll("[data-edit-announcement]")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const item = data.find(function(row) {
+          return String(row.id) ===
+            button.dataset.editAnnouncement;
+        });
+
+        if (item) {
+          showAnnouncementForm(item);
+        }
+
+      });
+
+    });
+
+  container
+    .querySelectorAll("[data-delete-announcement]")
+    .forEach(function(button) {
+
+      button.addEventListener("click", async function() {
+
+        const id = button.dataset.deleteAnnouncement;
+
+        if (!confirm("Yakin ingin menghapus pengumuman ini?")) {
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("customer_announcements")
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+
+          alert("Gagal menghapus: " + error.message);
+
+          return;
+
+        }
+
+        await renderCustomerAnnouncements();
+
+      });
+
+    });
 
 }
 
