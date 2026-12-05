@@ -15105,3 +15105,223 @@ strong {
   }
 
 }
+
+   
+/* =========================================
+   DEAR NADIYA - ANNOUNCEMENT FORM
+========================================= */
+
+.announcement-form-panel {
+  margin: 20px 0 !important;
+  padding: 28px !important;
+  border: 1px solid #f0d9ed !important;
+  border-radius: 22px !important;
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #fff8fd
+  ) !important;
+  box-shadow: 0 8px 28px rgba(100, 40, 100, 0.06);
+}
+
+.announcement-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.announcement-form-eyebrow {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #c05aab;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.announcement-form-heading h3 {
+  margin: 0 0 6px;
+  color: #292044;
+  font-size: 22px;
+}
+
+.announcement-form-heading p {
+  margin: 0;
+  color: #887b94;
+  font-size: 14px;
+}
+
+.announcement-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 17px;
+  background: #fce7f6;
+  font-size: 27px;
+}
+
+/* FORM GRID */
+
+.announcement-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.announcement-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.announcement-field-full {
+  grid-column: 1 / -1;
+}
+
+.announcement-field > label {
+  color: #40334f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.announcement-field input:not([type="checkbox"]),
+.announcement-field select,
+.announcement-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #e9d6eb;
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+  color: #382b49;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.announcement-field textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.announcement-field input:focus,
+.announcement-field select:focus,
+.announcement-field textarea:focus {
+  border-color: #d66bb9;
+  box-shadow: 0 0 0 3px rgba(214, 107, 185, .12);
+}
+
+.announcement-field small {
+  color: #988ba0;
+  font-size: 12px;
+}
+
+/* STATUS */
+
+.announcement-status-field {
+  justify-content: flex-end;
+}
+
+.announcement-active-option {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 10px 13px;
+  border: 1px solid #ead8ed;
+  border-radius: 12px;
+  background: #fff4fb;
+  color: #554361 !important;
+  font-size: 13px !important;
+  cursor: pointer;
+}
+
+.announcement-active-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #bd4fa3;
+}
+
+/* MESSAGE */
+
+.announcement-form-message {
+  margin: 14px 0 0;
+  color: #b33b78;
+  font-size: 13px;
+}
+
+/* BUTTONS */
+
+.announcement-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #f0e2ef;
+}
+
+.announcement-form-actions button {
+  min-width: 150px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.announcement-form-actions .primary-button {
+  background: #292440;
+  color: #ffffff;
+  border: 1px solid #292440;
+}
+
+.announcement-form-actions .secondary-button {
+  background: #ffffff;
+  color: #6c5676;
+  border: 1px solid #e5d5e8;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .announcement-form-panel {
+    padding: 19px !important;
+  }
+
+  .announcement-form-heading h3 {
+    font-size: 19px;
+  }
+
+  .announcement-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .announcement-field-full {
+    grid-column: auto;
+  }
+
+  .announcement-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .announcement-form-actions button {
+    width: 100%;
+  }
+
+}
