@@ -63311,102 +63311,126 @@ async function renderCustomerAnnouncements() {
     .order("created_at", { ascending: false });
 
   if (error) {
-
     container.innerHTML = `
       <p>Gagal mengambil pengumuman: ${
         escapeHTML(error.message)
       }</p>
     `;
-
     return;
-
   }
 
-  if (!data || data.length === 0) {
+  const categories = [
+    {
+      key: "INFO",
+      title: "Informasi",
+      empty: "Belum ada informasi terbaru."
+    },
+    {
+      key: "UPDATE",
+      title: "Update",
+      empty: "Belum ada pembaruan terbaru."
+    },
+    {
+      key: "REMINDER",
+      title: "Reminder",
+      empty: "Belum ada pengingat saat ini."
+    }
+  ];
 
-    container.innerHTML = `
-      <p>Belum ada pengumuman.</p>
-    `;
+  const announcements = data || [];
 
-    return;
+  container.innerHTML = `
+    <div class="announcement-category-grid">
 
-  }
+      ${categories.map(function(category) {
 
-  container.innerHTML = data.map(function(item) {
+        const items = announcements.filter(function(item) {
+          return String(item.category || "")
+            .trim()
+            .toUpperCase() === category.key;
+        });
 
-    return `
+        return `
+          <section class="announcement-category-card">
 
-      <div class="panel" style="margin-bottom:12px;">
+            <div class="announcement-category-heading">
+              <span class="badge">${category.key}</span>
+              <h3>${category.title}</h3>
+            </div>
 
-        <div style="
-          display:flex;
-          justify-content:space-between;
-          align-items:center;
-          gap:12px;
-          flex-wrap:wrap;
-        ">
+            ${
+              items.length
+                ? items.map(function(item) {
+                    return `
+                      <article class="announcement-admin-item">
 
-          <div>
+                        <div>
+                          <h4>${escapeHTML(item.title || "")}</h4>
 
-            <span class="badge">
-              ${escapeHTML(item.category)}
-            </span>
+                          <p>${escapeHTML(item.content || "")
+                            .replace(/\\n/g, "<br>")}</p>
 
-            <h3>
-              ${escapeHTML(item.title)}
-            </h3>
+                          <small>
+                            Urutan: ${Number(item.sort_order) || 0}
+                            ·
+                            ${item.is_active ? "Aktif" : "Tidak Aktif"}
+                          </small>
+                        </div>
 
-            <p>
-              ${escapeHTML(item.content)}
-            </p>
+                        <div class="announcement-admin-actions">
 
-            <small>
-              Urutan: ${item.sort_order}
-              ·
-              ${item.is_active ? "Aktif" : "Tidak Aktif"}
-            </small>
+                          <button
+                            type="button"
+                            data-edit-announcement="${item.id}"
+                          >
+                            ✏️ Edit
+                          </button>
 
-          </div>
+                          <button
+                            type="button"
+                            data-delete-announcement="${item.id}"
+                          >
+                            🗑️ Hapus
+                          </button>
 
-          <div style="
-            display:flex;
-            gap:8px;
-            flex-wrap:wrap;
-          ">
+                        </div>
+
+                      </article>
+                    `;
+                  }).join("")
+                : `
+                  <div class="announcement-admin-empty">
+                    <span>♡</span>
+                    <p>${category.empty}</p>
+                  </div>
+                `
+            }
 
             <button
               type="button"
-              data-edit-announcement="${item.id}"
+              class="announcement-add-category"
+              data-add-announcement="${category.key}"
             >
-              ✏️ Edit
+              + Tambah ${category.title}
             </button>
 
-            <button
-              type="button"
-              data-delete-announcement="${item.id}"
-            >
-              🗑️ Hapus
-            </button>
+          </section>
+        `;
 
-          </div>
+      }).join("")}
 
-        </div>
+    </div>
+  `;
 
-      </div>
-
-    `;
-
-  }).join("");
-
+  // EDIT
   container
     .querySelectorAll("[data-edit-announcement]")
     .forEach(function(button) {
 
       button.addEventListener("click", function() {
 
-        const item = data.find(function(row) {
-          return String(row.id) ===
-            button.dataset.editAnnouncement;
+        const item = announcements.find(function(row) {
+          return String(row.id) === button.dataset.editAnnouncement;
         });
 
         if (item) {
@@ -63417,6 +63441,7 @@ async function renderCustomerAnnouncements() {
 
     });
 
+  // HAPUS
   container
     .querySelectorAll("[data-delete-announcement]")
     .forEach(function(button) {
@@ -63435,11 +63460,8 @@ async function renderCustomerAnnouncements() {
           .eq("id", id);
 
         if (error) {
-
           alert("Gagal menghapus: " + error.message);
-
           return;
-
         }
 
         await renderCustomerAnnouncements();
@@ -63448,8 +63470,28 @@ async function renderCustomerAnnouncements() {
 
     });
 
-}
+  // TAMBAH SESUAI KATEGORI
+  container
+    .querySelectorAll("[data-add-announcement]")
+    .forEach(function(button) {
 
+      button.addEventListener("click", function() {
+
+        showAnnouncementForm();
+
+        const categoryInput = document.getElementById(
+          "announcementCategory"
+        );
+
+        if (categoryInput) {
+          categoryInput.value = button.dataset.addAnnouncement;
+        }
+
+      });
+
+    });
+
+}
 /* ============================================
    AKHIR ADMIN.JS
    ============================================ */
