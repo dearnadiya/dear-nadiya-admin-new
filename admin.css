@@ -15325,3 +15325,117 @@ strong {
   }
 
 }
+
+   /* =====================================
+   PENGELOMPOKAN PENGUMUMAN ADMIN
+===================================== */
+
+.announcement-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.announcement-category-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #eed9ed;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffaff, #fbf2ff);
+}
+
+.announcement-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.announcement-category-heading h3 {
+  margin: 0;
+  color: #59305f;
+  font-size: 17px;
+}
+
+.announcement-admin-item {
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #f0e3ef;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.announcement-admin-item h4 {
+  margin: 0 0 7px;
+  color: #39264c;
+}
+
+.announcement-admin-item p {
+  margin: 0 0 9px;
+  color: #65566e;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.announcement-admin-item small {
+  color: #95869d;
+  font-size: 11px;
+}
+
+.announcement-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.announcement-admin-actions button {
+  padding: 7px 10px;
+  border: 1px solid #ead8eb;
+  border-radius: 8px;
+  background: #fff8fd;
+  cursor: pointer;
+}
+
+.announcement-admin-empty {
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border: 1px dashed #e8cce5;
+  border-radius: 12px;
+  text-align: center;
+  color: #96849b;
+}
+
+.announcement-admin-empty span {
+  color: #d77abb;
+  font-size: 24px;
+}
+
+.announcement-admin-empty p {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+
+.announcement-add-category {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #e8c8e4;
+  border-radius: 10px;
+  background: #fff;
+  color: #9c398e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .announcement-category-grid {
+    grid-template-columns: 1fr;
+  }
+}
