@@ -63044,88 +63044,132 @@ function showAnnouncementForm(item = null) {
 
   if (!container) return;
 
+  
   container.innerHTML = `
+    <div class="panel announcement-form-panel">
 
-    <div class="panel" style="margin:20px 0;">
+      <div class="announcement-form-heading">
+        <div>
+          <span class="announcement-form-eyebrow">
+            DEAR NADIYA • CUSTOMER PORTAL
+          </span>
 
-      <h3>
-        ${item ? "Edit Pengumuman" : "Tambah Pengumuman"}
-      </h3>
+          <h3>
+            ${item ? "Edit Pengumuman" : "Tambah Pengumuman"}
+          </h3>
+
+          <p>
+            Atur informasi yang akan ditampilkan kepada customer.
+          </p>
+        </div>
+
+        <span class="announcement-heading-icon">📢</span>
+      </div>
 
       <form id="announcementForm">
 
-        <label>Kategori</label>
+        <div class="announcement-fields">
 
-        <select id="announcementCategory" required>
+          <div class="announcement-field">
+            <label for="announcementCategory">
+              Kategori Pengumuman
+            </label>
 
-          <option value="INFO">INFO</option>
-          <option value="UPDATE">UPDATE</option>
-          <option value="REMINDER">REMINDER</option>
+            <select id="announcementCategory" required>
+              <option value="INFO">INFO</option>
+              <option value="UPDATE">UPDATE</option>
+              <option value="REMINDER">REMINDER</option>
+            </select>
+          </div>
 
-        </select>
+          <div class="announcement-field">
+            <label for="announcementTitle">
+              Judul Pengumuman
+            </label>
 
-        <label>Judul</label>
+            <input
+              type="text"
+              id="announcementTitle"
+              placeholder="Contoh: Informasi Pengiriman"
+              required
+            >
+          </div>
 
-        <input
-          type="text"
-          id="announcementTitle"
-          placeholder="Contoh: Informasi Pengiriman"
-          required
-        >
+          <div class="announcement-field announcement-field-full">
+            <label for="announcementContent">
+              Isi Pengumuman
+            </label>
 
-        <label>Isi Pengumuman</label>
+            <textarea
+              id="announcementContent"
+              rows="5"
+              placeholder="Tuliskan informasi untuk customer..."
+              required
+            ></textarea>
 
-        <textarea
-          id="announcementContent"
-          rows="5"
-          placeholder="Tuliskan informasi untuk customer..."
-          required
-        ></textarea>
+            <small>
+              Tuliskan informasi secara jelas agar mudah dipahami customer.
+            </small>
+          </div>
 
-        <label>Urutan Tampilan</label>
+          <div class="announcement-field">
+            <label for="announcementOrder">
+              Urutan Tampilan
+            </label>
 
-        <input
-          type="number"
-          id="announcementOrder"
-          value="0"
-        >
+            <input
+              type="number"
+              id="announcementOrder"
+              value="0"
+              min="0"
+            >
+          </div>
 
-        <label class="checkbox-label">
+          <div class="announcement-field announcement-status-field">
+            <label>Status Tampilan</label>
 
-          <input
-            type="checkbox"
-            id="announcementActive"
-            checked
-          >
+            <label class="announcement-active-option">
+              <input
+                type="checkbox"
+                id="announcementActive"
+                checked
+              >
 
-          Tampilkan di Customer Portal
+              <span>
+                Tampilkan di Customer Portal
+              </span>
+            </label>
+          </div>
 
-        </label>
+        </div>
 
-        <div class="form-actions">
+        <p
+          id="announcementFormMessage"
+          class="announcement-form-message"
+        ></p>
+
+        <div class="announcement-form-actions">
 
           <button
             type="submit"
             class="primary-button"
           >
-            Simpan Pengumuman
+            ♥ Simpan Pengumuman
           </button>
 
           <button
             type="button"
             id="cancelAnnouncementButton"
+            class="secondary-button"
           >
             Batal
           </button>
 
         </div>
 
-        <p id="announcementFormMessage"></p>
-
       </form>
 
     </div>
-
   `;
 
   document.getElementById("announcementCategory").value =
