@@ -29346,12 +29346,40 @@ let totalPaid = 0;
 
     
     /* ======================================
-       ADA PAYMENT CONFIRMED
-       ====================================== */
+   PRIORITAS STATUS LUNAS
+   ====================================== */
 
-    if (
-      allocations.length > 0
-    ) {
+if (
+  String(
+    row.payment_status || ""
+  ).trim().toLowerCase() === "paid"
+) {
+
+  totalDpPaid =
+    minimumDp > 0
+      ? Math.min(minimumDp, price)
+      : Math.min(
+          Number(row.dp_amount) || 0,
+          price
+        );
+
+  totalPaid = price;
+
+  totalPelunasanPaid =
+    Math.max(
+      totalPaid - totalDpPaid,
+      0
+    );
+
+}
+
+/* ======================================
+   ADA PAYMENT CONFIRMED
+   ====================================== */
+
+else if (
+  allocations.length > 0
+) {
 
       allocations.forEach(
         function(allocation) {
