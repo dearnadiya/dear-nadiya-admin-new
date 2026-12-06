@@ -9418,12 +9418,11 @@ const versionHTML =
     .map(function(version) {
       return `
         <span class="dashboard-batch-customer-version">
-          ${version}
+          ${escapeHTML(version)}
         </span>
       `;
     })
-    .join("");
-                   
+    .join("");                   
                   /* =============================
                      WHATSAPP
                      ============================= */
@@ -9623,19 +9622,18 @@ Dear Nadiya`;
   )
 )}
 
-                </strong>
+                                </strong>
 
               </div>
-
             </div>
           `;
 
         }
-      )
-      .join("");
+      ).join("")}
+  </div>
+  `;
 
 }
-
    /* =====================================
    PELUNASAN
    DEADLINE BATCH + SISA TAGIHAN
@@ -10044,26 +10042,16 @@ const paymentBatchKeys =
                       )
                     ];
 
-
-                  const versionHTML =
-                    versions
-                      .map(
-                        function(version) {
-
-                          return `
-                            <span
-                              class="dashboard-batch-customer-version"
-                            >
-                              ${version}
-                            </span>
-                          `;
-
-                        }
-                      )
-                          ).join("")}
-  </div>
-`;
-
+const versionHTML =
+  versions
+    .map(function(version) {
+      return `
+        <span class="dashboard-batch-customer-version">
+          ${escapeHTML(version)}
+        </span>
+      `;
+    })
+    .join("");
 
                   /* =============================
                      WHATSAPP
@@ -10241,15 +10229,15 @@ Dear Nadiya`;
               <div
                 class="dashboard-batch-customer-list"
               >
-                ${customerHTML}
+                                ${customerHTML}
               </div>
-
             </div>
           `;
 
         }
-      )
-      .join("");
+      ).join("")}
+  </div>
+  `;
 
 }
 
