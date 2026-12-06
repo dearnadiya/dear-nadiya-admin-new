@@ -9412,26 +9412,18 @@ if (
                     ];
 
 
-                  const versionHTML =
-                    versions
-                      .map(
-                        function(version) {
-
-                          return `
-                            <span
-                              class="dashboard-batch-customer-version"
-                            >
-                              ${version}
-                            </span>
-                          `;
-
-                        }
-                      )
-                          ).join("")}
-  </div>
-`;
-
-
+                  
+const versionHTML =
+  versions
+    .map(function(version) {
+      return `
+        <span class="dashboard-batch-customer-version">
+          ${version}
+        </span>
+      `;
+    })
+    .join("");
+                   
                   /* =============================
                      WHATSAPP
                      ============================= */
