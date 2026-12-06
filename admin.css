@@ -15439,3 +15439,244 @@ strong {
     grid-template-columns: 1fr;
   }
 }
+
+   
+/* =========================================
+   DEAR NADIYA — SERENITY, ROSE QUARTZ & LILAC
+   THEME REFRESH
+   Tempelkan di bagian PALING BAWAH admin.css
+========================================= */
+
+:root {
+  --dn-serenity: #92A8D1;
+  --dn-serenity-light: #EAF0FA;
+
+  --dn-rose: #F7CAC9;
+  --dn-rose-light: #FFF0F0;
+
+  --dn-lilac: #C8A2C8;
+  --dn-lilac-light: #F3EAF7;
+
+  --dn-purple: #70428B;
+  --dn-purple-dark: #49245F;
+
+  --dn-text: #30243A;
+  --dn-muted: #81768A;
+
+  --dn-white: #FFFFFF;
+  --dn-border: #E9DDED;
+  --dn-background: #FCF8FD;
+
+  --dn-shadow:
+    0 8px 25px rgba(112, 66, 139, 0.08);
+}
+
+/* BACKGROUND */
+
+body,
+.admin-app {
+  background: var(--dn-background);
+  color: var(--dn-text);
+}
+
+/* LOGIN */
+
+.login-page {
+  background:
+    linear-gradient(
+      135deg,
+      #F3EAF7,
+      #FFF0F0,
+      #EAF0FA
+    );
+}
+
+.login-card {
+  border: 1px solid var(--dn-border);
+  box-shadow: var(--dn-shadow);
+}
+
+.login-label {
+  color: var(--dn-purple);
+}
+
+.login-card h1 {
+  color: var(--dn-purple-dark);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: rgba(255, 255, 255, 0.96);
+  border-right: 1px solid var(--dn-border);
+  box-shadow: 5px 0 25px rgba(112, 66, 139, 0.04);
+}
+
+.sidebar-brand h2 {
+  color: var(--dn-purple-dark);
+}
+
+.sidebar-brand small {
+  color: var(--dn-purple);
+}
+
+.menu-button {
+  color: var(--dn-text);
+  border-radius: 14px;
+  transition: 0.2s ease;
+}
+
+.menu-button:hover {
+  background: var(--dn-lilac-light);
+  color: var(--dn-purple);
+}
+
+.menu-button.active {
+  background:
+    linear-gradient(
+      110deg,
+      var(--dn-lilac-light),
+      var(--dn-rose-light)
+    );
+  color: var(--dn-purple-dark);
+  box-shadow: inset 3px 0 var(--dn-purple);
+}
+
+/* LOGOUT */
+
+.logout-button {
+  color: #C34F83;
+  border-radius: 12px;
+}
+
+.logout-button:hover {
+  background: var(--dn-rose-light);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  background: var(--dn-background);
+}
+
+.topbar small {
+  color: var(--dn-purple);
+}
+
+.topbar h1 {
+  color: var(--dn-purple-dark);
+}
+
+/* BUTTONS */
+
+.primary-button,
+.btn {
+  background:
+    linear-gradient(
+      120deg,
+      #8050A0,
+      #A36DB4
+    );
+  color: #FFFFFF;
+  border-radius: 13px;
+  box-shadow: 0 5px 14px rgba(112, 66, 139, 0.13);
+}
+
+.primary-button:hover,
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.btn-secondary,
+.refresh-button {
+  background: #FFFFFF;
+  color: var(--dn-purple-dark);
+  border: 1px solid var(--dn-border);
+  border-radius: 13px;
+}
+
+.btn-secondary:hover,
+.refresh-button:hover {
+  background: var(--dn-lilac-light);
+}
+
+/* PANELS & CARDS */
+
+.panel,
+.stat-card,
+.welcome-card,
+.product-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dn-border);
+  border-radius: 20px;
+  box-shadow: var(--dn-shadow);
+}
+
+.panel h2,
+.product-card h3 {
+  color: var(--dn-purple-dark);
+}
+
+.stat-card h2 {
+  color: var(--dn-purple);
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+  border-color: var(--dn-border);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--dn-lilac) !important;
+  box-shadow: 0 0 0 3px rgba(200, 162, 200, 0.18) !important;
+  outline: none;
+}
+
+/* TABLE */
+
+.table-wrapper {
+  border-color: var(--dn-border);
+  border-radius: 16px;
+  box-shadow: var(--dn-shadow);
+}
+
+.data-table th {
+  background: var(--dn-lilac-light);
+  color: var(--dn-purple-dark);
+}
+
+.data-table td {
+  color: var(--dn-text);
+}
+
+/* STATUS */
+
+.status-pending {
+  background: #FFF3D9;
+  color: #9B701E;
+}
+
+.status-approved {
+  background: #E8F4EC;
+  color: #31804B;
+}
+
+.status-rejected {
+  background: var(--dn-rose-light);
+  color: #B54D68;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 22px 18px;
+  }
+}
