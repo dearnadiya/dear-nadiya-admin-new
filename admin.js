@@ -9227,9 +9227,9 @@ if (
 
 } else {
 
-  dpList.innerHTML =
-    dpBatchKeys
-      .map(
+  dpList.innerHTML = `
+  <div class="dashboard-payment-grid">
+    ${dpBatchKeys.map(
         function(batchKey) {
 
           const batchRows =
@@ -9427,7 +9427,9 @@ if (
 
                         }
                       )
-                      .join("");
+                          ).join("")}
+  </div>
+`;
 
 
                   /* =============================
@@ -9877,9 +9879,9 @@ const paymentBatchKeys =
 
 } else {
 
-  paymentList.innerHTML =
-    paymentBatchKeys
-      .map(
+  paymentList.innerHTML = `
+  <div class="dashboard-payment-grid">
+    ${paymentBatchKeys.map(
         function(batchKey) {
 
           const batchRows =
@@ -10066,7 +10068,9 @@ const paymentBatchKeys =
 
                         }
                       )
-                      .join("");
+                          ).join("")}
+  </div>
+`;
 
 
                   /* =============================
@@ -10358,59 +10362,52 @@ if (
 ) {
 
   coList.innerHTML = `
-    <p>
-      Tidak ada customer yang
-      mendekati batas akhir CO.
-    </p>
-  `;
+  <div class="dashboard-co-grid">
 
-} else {
+    ${coCustomers.map(customer => `
+      <div
+        class="dashboard-co-item"
+        data-co-deadline="${customer.deadline}"
+      >
 
-  coList.innerHTML = `
-    <div class="dashboard-co-list">
+        <div class="dashboard-co-field">
+          <span>Nama Customer</span>
+          <strong class="dashboard-co-name">
+            ${customer.name}
+          </strong>
+        </div>
 
-      <div class="dashboard-co-header">
-        <span>Customer</span>
-        <span>Deadline CO</span>
-        <span>Hitung Mundur</span>
-      </div>
+        <div class="dashboard-co-field">
+          <span>Deadline Checkout</span>
+          <strong class="dashboard-co-deadline">
+            ${customer.deadline}
+          </strong>
+        </div>
 
-      ${coCustomers
-        .map(customer => `
-          <div
-            class="dashboard-co-item"
-            data-co-deadline="${customer.deadline}"
-          >
+        <div class="dashboard-co-field">
+          <span>Hitung Mundur</span>
+          <strong class="dashboard-co-countdown">
+            —
+          </strong>
+        </div>
 
-            <span class="dashboard-co-name">
-  ${customer.name}
-</span>
-
-<span class="dashboard-co-deadline">
-  ${customer.deadline}
-</span>
-
-<span class="dashboard-co-countdown">
-  —
-</span>
-
-<span>
-  ${
-    customerWhatsAppMap[
-      String(customer.customerId)
-    ]
-      ? `
-        <button
-          type="button"
-          class="secondary-button"
-          onclick='openCustomerWhatsApp(
-            ${JSON.stringify(
-              customerWhatsAppMap[
-                String(customer.customerId)
-              ]
-            )},
-            ${JSON.stringify(
-`Halo ${customer.name} ♥
+        <div class="dashboard-co-field dashboard-co-chat">
+          ${
+            customerWhatsAppMap[
+              String(customer.customerId)
+            ]
+              ? `
+                <button
+                  type="button"
+                  class="dashboard-wa-button"
+                  onclick='openCustomerWhatsApp(
+                    ${JSON.stringify(
+                      customerWhatsAppMap[
+                        String(customer.customerId)
+                      ]
+                    )},
+                    ${JSON.stringify(
+                      `Halo ${customer.name} ♥
 Pengingat dari Dear Nadiya, berikut pesanan yang perlu segera checkout:
 
 ${customer.orderLabels
@@ -10423,32 +10420,25 @@ ${customer.deadline}
 Mohon segera melakukan checkout ya.
 Terima kasih ♥
 Dear Nadiya`
-            )}
-          )'
-        >
-          💬 Chat
-        </button>
-      `
-      : `
-        <span
-          style="
-            color:#999;
-            font-size:13px;
-          "
-        >
-          WA belum tersedia
-        </span>
-      `
-  }
-</span>
+                    )}
+                  )'
+                >
+                  💬 Chat Customer
+                </button>
+              `
+              : `
+                <span class="dashboard-wa-unavailable">
+                  WA belum tersedia
+                </span>
+              `
+          }
+        </div>
 
-          </div>
-        `)
-        .join("")
-      }
+      </div>
+    `).join("")}
 
-    </div>
-  `;
+  </div>
+`;
 }
 
 /* =====================================
