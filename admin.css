@@ -16140,3 +16140,352 @@ textarea:focus {
     padding: 13px;
   }
 }
+
+   
+/* ==================================================
+   DASHBOARD DEADLINE — COMPACT CARD LAYOUT
+   SERENITY + ROSE QUARTZ
+================================================== */
+
+/* Susunan utama dashboard */
+.dn-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Banner, statistik, dan menu cepat memenuhi lebar */
+.dn-dashboard > .dn-dashboard-hero,
+.dn-dashboard > .dn-dashboard-stats,
+.dn-dashboard > .dn-dashboard-quick {
+  grid-column: 1 / -1;
+}
+
+/* DP dan pelunasan masing-masing satu kolom */
+.dn-dashboard-section:has(#dashboardDpList),
+.dn-dashboard-section:has(#dashboardPaymentList) {
+  grid-column: span 1;
+  min-width: 0;
+  padding: 18px;
+}
+
+/* Checkout memenuhi satu baris */
+.dn-dashboard-section:has(#dashboardCoDeadlineList) {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 18px;
+}
+
+/* Judul bagian lebih ringkas */
+.dn-dashboard-section .dn-section-heading {
+  margin-bottom: 13px;
+}
+
+.dn-dashboard-section .dn-section-heading h3 {
+  font-size: 17px;
+}
+
+.dn-dashboard-section .dn-section-heading p {
+  font-size: 12px;
+}
+
+/* ==================================================
+   KARTU BATCH DP DAN PELUNASAN
+================================================== */
+
+#dashboardDpList,
+#dashboardPaymentList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+#dashboardDpList > .dashboard-batch-payment-card,
+#dashboardPaymentList > .dashboard-batch-payment-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #DCE3F0;
+  border-radius: 14px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+/* Header batch menjadi lebih ringkas */
+.dashboard-batch-payment-header {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 8px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #E8EAF1;
+}
+
+.dashboard-batch-payment-header > div {
+  min-width: 0;
+}
+
+.dashboard-batch-payment-header > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.dashboard-batch-payment-header span {
+  display: block;
+  margin-bottom: 3px;
+  color: #7187B1;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+.dashboard-batch-payment-header strong {
+  display: block;
+  color: #354B70;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* Header kolom customer */
+.dashboard-batch-customer-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  padding: 9px 0 7px;
+  color: #A96F80;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.dashboard-batch-customer-header span:last-child {
+  text-align: right;
+}
+
+/* Baris customer */
+.dashboard-batch-customer-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  padding: 10px 0;
+  border-top: 1px solid #F0EAF0;
+}
+
+.dashboard-batch-customer-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dashboard-batch-customer-name strong {
+  color: #354B70;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-batch-customer-version-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dashboard-batch-customer-version {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #EDF2FA;
+  color: #526B98;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-batch-customer-total {
+  color: #A75F70;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.dashboard-wa-button,
+.dashboard-batch-customer-name .dashboard-wa-button {
+  padding: 5px 8px;
+  border: 1px solid #DCE3F0;
+  border-radius: 8px;
+  background: #F2F6FC;
+  color: #526B98;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.dashboard-batch-payment-total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 10px;
+  border-top: 1px solid #E8EAF1;
+  color: #354B70;
+  font-size: 12px;
+}
+
+/* ==================================================
+   PENGINGAT CHECKOUT — 3 KARTU
+================================================== */
+
+#dashboardCoDeadlineList .dashboard-co-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Hilangkan header tabel lama */
+#dashboardCoDeadlineList .dashboard-co-header {
+  display: none;
+}
+
+#dashboardCoDeadlineList .dashboard-co-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #F0DCE2;
+  border-radius: 13px;
+  background: #FFF8F8;
+}
+
+.dashboard-co-name {
+  color: #354B70;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-co-deadline {
+  color: #A75F70;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-co-countdown {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #FCE7EA;
+  color: #A75F70;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#dashboardCoDeadlineList .dashboard-co-item button {
+  padding: 6px 10px;
+  border: 1px solid #DCE3F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #526B98;
+  font-size: 10px;
+}
+
+/* ==================================================
+   TAMPILAN TABLET
+================================================== */
+
+@media (max-width: 1000px) {
+  .dn-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .dn-dashboard-section:has(#dashboardDpList),
+  .dn-dashboard-section:has(#dashboardPaymentList),
+  .dn-dashboard-section:has(#dashboardCoDeadlineList) {
+    grid-column: 1 / -1;
+  }
+
+  #dashboardDpList,
+  #dashboardPaymentList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #dashboardCoDeadlineList .dashboard-co-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================================================
+   TAMPILAN PONSEL
+================================================== */
+
+@media (max-width: 600px) {
+  .dn-dashboard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dn-dashboard-section:has(#dashboardDpList),
+  .dn-dashboard-section:has(#dashboardPaymentList),
+  .dn-dashboard-section:has(#dashboardCoDeadlineList) {
+    padding: 14px;
+  }
+
+  #dashboardDpList,
+  #dashboardPaymentList,
+  #dashboardCoDeadlineList .dashboard-co-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #dashboardDpList > .dashboard-batch-payment-card,
+  #dashboardPaymentList > .dashboard-batch-payment-card {
+    padding: 12px;
+  }
+
+  .dashboard-batch-payment-header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-batch-customer-header {
+    grid-template-columns: 1fr 1fr auto;
+    font-size: 8px;
+  }
+
+  .dashboard-co-item {
+    padding: 13px;
+  }
+}
+
+
+/* Kompatibilitas dashboard dengan markup welcome-card lama */
+
+#pageContent:has(#dashboardDpList) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#pageContent:has(#dashboardDpList) > .dashboard-stats {
+  grid-column: 1 / -1;
+}
+
+#pageContent:has(#dashboardDpList) > .welcome-card:has(#dashboardDpList) {
+  grid-column: 1;
+}
+
+#pageContent:has(#dashboardDpList) > .welcome-card:has(#dashboardPaymentList) {
+  grid-column: 2;
+}
+
+#pageContent:has(#dashboardDpList) > .welcome-card:has(#dashboardCoDeadlineList) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1000px) {
+  #pageContent:has(#dashboardDpList) {
+    grid-template-columns: 1fr;
+  }
+
+  #pageContent:has(#dashboardDpList) > .welcome-card {
+    grid-column: 1 / -1;
+  }
+}
