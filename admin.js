@@ -7966,41 +7966,166 @@ arrived_ina_at
 async function loadDashboard() {
   pageTitle.textContent = "Dashboard";
 
+  
   pageContent.innerHTML = `
-    <div class="dashboard-stats">
-      <div class="stat-card">
-        <p>Total Customer</p>
-        <h2 id="dashboardTotalCustomer">—</h2>
-      </div>
+    <div class="dn-dashboard">
 
-      <div class="stat-card">
-        <p>Total GO Aktif</p>
-        <h2 id="dashboardTotalGO">—</h2>
-      </div>
-    </div>
+      <!-- BANNER SAMBUTAN -->
+      <section class="dn-dashboard-hero">
+        <div class="dn-dashboard-hero-text">
+          <span class="dn-dashboard-eyebrow">
+            DEAR NADIYA ADMIN PANEL
+          </span>
 
-    <div class="welcome-card">
-      <h3>💰 Customer Jatuh Tempo DP</h3>
+          <h2>Halo, Admin! ♥</h2>
 
-      <div id="dashboardDpList">
-        <p>Memuat data...</p>
-      </div>
-    </div>
+          <p>
+            Kelola seluruh data dan operasional
+            Dear Nadiya dengan lebih mudah di sini.
+          </p>
 
-    <div class="welcome-card">
-      <h3>💳 Customer Jatuh Tempo Pelunasan</h3>
+          <span class="dn-dashboard-hero-note">
+            Have a lovely day managing your GO! ✨
+          </span>
+        </div>
 
-      <div id="dashboardPaymentList">
-        <p>Memuat data...</p>
-      </div>
-    </div>
+        <div class="dn-dashboard-hero-decoration">
+          <span>♥</span>
+          <span>✦</span>
+          <span>📦</span>
+        </div>
+      </section>
 
-    <div class="welcome-card">
-      <h3>🛒 Customer Mendekati Batas Akhir CO</h3>
 
-      <div id="dashboardCoDeadlineList">
-        <p>Memuat data...</p>
-      </div>
+      <!-- STATISTIK -->
+      <section class="dn-dashboard-stats">
+
+        <div class="dn-dashboard-stat dn-stat-serenity">
+          <div class="dn-stat-icon">👥</div>
+
+          <div class="dn-stat-info">
+            <p>Total Customer</p>
+            <h2 id="dashboardTotalCustomer">—</h2>
+            <small>Customer terdaftar</small>
+          </div>
+
+          <span class="dn-stat-decoration">✦</span>
+        </div>
+
+        <div class="dn-dashboard-stat dn-stat-rose">
+          <div class="dn-stat-icon">🛒</div>
+
+          <div class="dn-stat-info">
+            <p>Total GO Aktif</p>
+            <h2 id="dashboardTotalGO">—</h2>
+            <small>Batch yang masih berjalan</small>
+          </div>
+
+          <span class="dn-stat-decoration">♥</span>
+        </div>
+
+      </section>
+
+
+      <!-- DEADLINE DP -->
+      <section class="dn-dashboard-section">
+        <div class="dn-section-heading">
+          <div>
+            <span class="dn-section-eyebrow">
+              PAYMENT MONITORING
+            </span>
+            <h3>💰 Customer Jatuh Tempo DP</h3>
+            <p>Pantau customer yang memiliki kewajiban pembayaran DP.</p>
+          </div>
+        </div>
+
+        <div id="dashboardDpList">
+          <p>Memuat data...</p>
+        </div>
+      </section>
+
+
+      <!-- DEADLINE PELUNASAN -->
+      <section class="dn-dashboard-section dn-section-rose">
+        <div class="dn-section-heading">
+          <div>
+            <span class="dn-section-eyebrow">
+              PAYMENT MONITORING
+            </span>
+            <h3>💳 Customer Jatuh Tempo Pelunasan</h3>
+            <p>Pantau sisa pembayaran customer.</p>
+          </div>
+        </div>
+
+        <div id="dashboardPaymentList">
+          <p>Memuat data...</p>
+        </div>
+      </section>
+
+
+      <!-- DEADLINE CHECKOUT -->
+      <section class="dn-dashboard-section dn-section-lilac">
+        <div class="dn-section-heading">
+          <div>
+            <span class="dn-section-eyebrow">
+              CHECKOUT MONITORING
+            </span>
+            <h3>🛒 Customer Mendekati Batas Akhir CO</h3>
+            <p>Pantau customer yang mendekati batas checkout.</p>
+          </div>
+        </div>
+
+        <div id="dashboardCoDeadlineList">
+          <p>Memuat data...</p>
+        </div>
+      </section>
+
+
+      <!-- MENU CEPAT -->
+      <section class="dn-dashboard-quick">
+        <div class="dn-section-heading">
+          <div>
+            <span class="dn-section-eyebrow">
+              QUICK ACCESS
+            </span>
+            <h3>⚡ Menu Cepat</h3>
+            <p>Akses fitur admin yang sering digunakan.</p>
+          </div>
+        </div>
+
+        <div class="dn-quick-grid">
+
+          <button type="button"
+            onclick="showPage('customers')">
+            <span>👤</span>
+            <strong>Data Customer</strong>
+            <small>Kelola customer</small>
+          </button>
+
+          <button type="button"
+            onclick="showPage('recap')">
+            <span>📋</span>
+            <strong>Buat Rekap GO</strong>
+            <small>Kelola pembelian GO</small>
+          </button>
+
+          <button type="button"
+            onclick="showPage('payments')">
+            <span>💳</span>
+            <strong>Input Pembayaran</strong>
+            <small>Konfirmasi transfer</small>
+          </button>
+
+          <button type="button"
+            onclick="showPage('co-report')">
+            <span>🛒</span>
+            <strong>Laporan CO</strong>
+            <small>Pantau checkout</small>
+          </button>
+
+        </div>
+      </section>
+
     </div>
   `;
 
