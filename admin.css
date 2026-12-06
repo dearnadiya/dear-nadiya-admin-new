@@ -16489,3 +16489,337 @@ textarea:focus {
     grid-column: 1 / -1;
   }
 }
+
+   
+/* ==================================================
+   DEAR NADIYA — DASHBOARD DEADLINE FINAL
+   SERENITY + ROSE QUARTZ
+   Responsive Laptop, Tablet, dan Mobile
+================================================== */
+
+/* Pastikan area dashboard tidak melebar ke kanan */
+#pageContent:has(#dashboardDpList) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Statistik memenuhi satu baris */
+#pageContent:has(#dashboardDpList) > .dashboard-stats {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Panel DP dan Pelunasan */
+#pageContent:has(#dashboardDpList) > .welcome-card:has(#dashboardDpList),
+#pageContent:has(#dashboardDpList) > .welcome-card:has(#dashboardPaymentList) {
+  grid-column: span 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid #DCE5F2;
+  border-radius: 18px;
+  background: #FFFFFF;
+}
+
+/* Checkout memenuhi satu baris */
+#pageContent:has(#dashboardDpList) > .welcome-card:has(#dashboardCoDeadlineList) {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid #F0DCE2;
+  border-radius: 18px;
+  background: #FFFAFB;
+}
+
+/* Judul panel */
+#pageContent:has(#dashboardDpList) > .welcome-card h3 {
+  color: #354B70;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  margin-bottom: 7px;
+}
+
+#pageContent:has(#dashboardDpList) > .welcome-card > p {
+  color: #71819B;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+/* Dua kartu tagihan dalam satu baris */
+#dashboardDpList,
+#dashboardPaymentList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+/* Kartu batch */
+#dashboardDpList > .dashboard-batch-payment-card,
+#dashboardPaymentList > .dashboard-batch-payment-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #DCE5F2;
+  border-radius: 13px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+/* Header batch: kode, barang, deadline */
+.dashboard-batch-payment-header {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+  padding: 0 0 10px;
+  background: #F1F5FB;
+  border-radius: 9px;
+  border-bottom: 1px solid #DCE5F2;
+}
+
+.dashboard-batch-payment-header > div {
+  min-width: 0;
+  padding: 7px;
+}
+
+.dashboard-batch-payment-header > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.dashboard-batch-payment-header span {
+  display: block;
+  margin-bottom: 4px;
+  color: #7187B1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+.dashboard-batch-payment-header strong {
+  display: block;
+  color: #354B70;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Header customer disembunyikan karena baris customer
+   ditampilkan bertumpuk agar tidak ada judul terpotong */
+.dashboard-batch-customer-header {
+  display: none !important;
+}
+
+/* Informasi customer */
+.dashboard-batch-customer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px 2px;
+  border-bottom: 1px solid #E8EDF5;
+}
+
+.dashboard-batch-customer-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dashboard-batch-customer-name strong {
+  color: #354B70;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-batch-customer-version-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dashboard-batch-customer-version {
+  max-width: 100%;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #F0F3FA;
+  color: #657B9F;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-batch-customer-total {
+  color: #A75F70;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Total tagihan */
+.dashboard-batch-payment-total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid #E8EDF5;
+  color: #354B70;
+  font-size: 12px;
+}
+
+/* Tombol chat */
+.dashboard-wa-button {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border: 1px solid #DCE5F2;
+  border-radius: 8px;
+  background: #F1F5FB;
+  color: #526B98;
+  font-size: 10px;
+}
+
+/* ==================================================
+   CHECKOUT — TIGA PENGINGAT BERDAMPINGAN
+================================================== */
+
+#dashboardCoDeadlineList,
+#dashboardCoDeadlineList .dashboard-co-list {
+  width: 100%;
+  min-width: 0;
+}
+
+#dashboardCoDeadlineList .dashboard-co-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#dashboardCoDeadlineList .dashboard-co-header {
+  display: none !important;
+}
+
+#dashboardCoDeadlineList .dashboard-co-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #F0DCE2;
+  border-radius: 13px;
+  background: #FFF8FA;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-co-name {
+  color: #354B70;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-co-deadline {
+  color: #A75F70;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-co-countdown {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #FCE7EA;
+  color: #A75F70;
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 1000px) {
+  #pageContent:has(#dashboardDpList) {
+    grid-template-columns: 1fr;
+  }
+
+  #pageContent:has(#dashboardDpList) > .welcome-card {
+    grid-column: 1 / -1 !important;
+  }
+
+  #dashboardDpList,
+  #dashboardPaymentList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #dashboardCoDeadlineList .dashboard-co-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================================================
+   PONSEL
+================================================== */
+
+@media (max-width: 600px) {
+  #pageContent:has(#dashboardDpList) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 0;
+  }
+
+  #pageContent:has(#dashboardDpList) > .welcome-card {
+    grid-column: 1 / -1 !important;
+    padding: 14px;
+  }
+
+  #dashboardDpList,
+  #dashboardPaymentList,
+  #dashboardCoDeadlineList .dashboard-co-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  #dashboardDpList > .dashboard-batch-payment-card,
+  #dashboardPaymentList > .dashboard-batch-payment-card {
+    padding: 12px;
+  }
+
+  .dashboard-batch-payment-header {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-batch-payment-header strong {
+    font-size: 11px;
+  }
+
+  #dashboardCoDeadlineList .dashboard-co-item {
+    padding: 13px;
+  }
+}
