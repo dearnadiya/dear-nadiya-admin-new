@@ -15440,243 +15440,377 @@ strong {
   }
 }
 
-   
-/* =========================================
-   DEAR NADIYA — SERENITY, ROSE QUARTZ & LILAC
-   THEME REFRESH
-   Tempelkan di bagian PALING BAWAH admin.css
-========================================= */
+
+/* =====================================================
+   DEAR NADIYA ADMIN
+   MAIN THEME: SERENITY + ROSE QUARTZ
+   ACCENT: LILAC
+===================================================== */
 
 :root {
+  /* WARNA UTAMA */
   --dn-serenity: #92A8D1;
-  --dn-serenity-light: #EAF0FA;
+  --dn-serenity-dark: #647FAF;
+  --dn-serenity-soft: #EAF0FA;
 
   --dn-rose: #F7CAC9;
-  --dn-rose-light: #FFF0F0;
+  --dn-rose-dark: #D98F9D;
+  --dn-rose-soft: #FFF0F0;
 
+  /* WARNA TAMBAHAN */
   --dn-lilac: #C8A2C8;
-  --dn-lilac-light: #F3EAF7;
+  --dn-lilac-soft: #F3EAF5;
 
-  --dn-purple: #70428B;
-  --dn-purple-dark: #49245F;
-
-  --dn-text: #30243A;
-  --dn-muted: #81768A;
-
+  /* WARNA NETRAL */
+  --dn-text: #30364A;
+  --dn-muted: #777D8C;
   --dn-white: #FFFFFF;
-  --dn-border: #E9DDED;
-  --dn-background: #FCF8FD;
+  --dn-border: #DCE3F0;
 
   --dn-shadow:
-    0 8px 25px rgba(112, 66, 139, 0.08);
+    0 8px 24px rgba(100, 127, 175, 0.10);
 }
 
-/* BACKGROUND */
+/* =========================
+   BACKGROUND UTAMA
+========================= */
 
 body,
-.admin-app {
-  background: var(--dn-background);
+.admin-app,
+.main-content {
+  background:
+    linear-gradient(
+      135deg,
+      #F4F7FC 0%,
+      #FFF5F5 55%,
+      #F8F5FA 100%
+    ) !important;
+
   color: var(--dn-text);
 }
 
-/* LOGIN */
+/* =========================
+   LOGIN
+========================= */
 
 .login-page {
   background:
     linear-gradient(
       135deg,
-      #F3EAF7,
-      #FFF0F0,
-      #EAF0FA
-    );
+      var(--dn-serenity-soft),
+      var(--dn-rose-soft)
+    ) !important;
 }
 
 .login-card {
+  background: var(--dn-white);
   border: 1px solid var(--dn-border);
   box-shadow: var(--dn-shadow);
 }
 
 .login-label {
-  color: var(--dn-purple);
+  color: var(--dn-serenity-dark);
 }
 
 .login-card h1 {
-  color: var(--dn-purple-dark);
+  color: var(--dn-text);
 }
 
-/* SIDEBAR */
+.primary-button {
+  background:
+    linear-gradient(
+      110deg,
+      var(--dn-serenity-dark),
+      var(--dn-serenity)
+    ) !important;
+
+  color: white;
+}
+
+/* =========================
+   NAVIGASI / SIDEBAR
+========================= */
 
 .sidebar {
-  background: rgba(255, 255, 255, 0.96);
+  background:
+    linear-gradient(
+      180deg,
+      #EAF0FA,
+      #F8F4FA 65%,
+      #FFF0F0
+    ) !important;
+
   border-right: 1px solid var(--dn-border);
-  box-shadow: 5px 0 25px rgba(112, 66, 139, 0.04);
+}
+
+.sidebar-brand {
+  border-bottom-color: #D8E1F1;
 }
 
 .sidebar-brand h2 {
-  color: var(--dn-purple-dark);
+  color: var(--dn-text);
 }
 
 .sidebar-brand small {
-  color: var(--dn-purple);
+  color: var(--dn-serenity-dark);
 }
 
 .menu-button {
   color: var(--dn-text);
-  border-radius: 14px;
-  transition: 0.2s ease;
+  border-radius: 13px;
 }
 
 .menu-button:hover {
-  background: var(--dn-lilac-light);
-  color: var(--dn-purple);
+  background: var(--dn-rose-soft) !important;
+  color: var(--dn-rose-dark) !important;
 }
 
 .menu-button.active {
   background:
     linear-gradient(
-      110deg,
-      var(--dn-lilac-light),
-      var(--dn-rose-light)
-    );
-  color: var(--dn-purple-dark);
-  box-shadow: inset 3px 0 var(--dn-purple);
+      100deg,
+      #DCE6F6,
+      #FCE1E3
+    ) !important;
+
+  color: #354B70 !important;
+  box-shadow: inset 4px 0 var(--dn-serenity-dark);
 }
 
-/* LOGOUT */
+.sidebar-bottom a:hover {
+  background: var(--dn-serenity-soft);
+}
 
 .logout-button {
-  color: #C34F83;
-  border-radius: 12px;
+  color: var(--dn-rose-dark);
 }
 
 .logout-button:hover {
-  background: var(--dn-rose-light);
+  background: var(--dn-rose-soft);
 }
 
-/* MAIN CONTENT */
-
-.main-content {
-  background: var(--dn-background);
-}
+/* =========================
+   JUDUL HALAMAN
+========================= */
 
 .topbar small {
-  color: var(--dn-purple);
+  color: var(--dn-serenity-dark);
 }
 
 .topbar h1 {
-  color: var(--dn-purple-dark);
+  color: var(--dn-text);
 }
 
-/* BUTTONS */
+.refresh-button {
+  background: white;
+  color: var(--dn-serenity-dark);
+  border: 1px solid var(--dn-border);
+}
 
-.primary-button,
-.btn {
+.refresh-button:hover {
+  background: var(--dn-serenity-soft);
+}
+
+/* =========================
+   STATISTIK DASHBOARD
+========================= */
+
+.stat-card {
   background:
     linear-gradient(
-      120deg,
-      #8050A0,
-      #A36DB4
+      135deg,
+      #FFFFFF,
+      #EDF2FB
     );
-  color: #FFFFFF;
-  border-radius: 13px;
-  box-shadow: 0 5px 14px rgba(112, 66, 139, 0.13);
+
+  border: 1px solid #D8E2F2;
+  box-shadow: var(--dn-shadow);
 }
 
-.primary-button:hover,
-.btn:hover {
-  filter: brightness(1.05);
+.stat-card:nth-child(even) {
+  background:
+    linear-gradient(
+      135deg,
+      #FFFFFF,
+      #FFF0F0
+    );
+
+  border-color: #F2D9DC;
 }
 
-.btn-secondary,
-.refresh-button {
-  background: #FFFFFF;
-  color: var(--dn-purple-dark);
-  border: 1px solid var(--dn-border);
-  border-radius: 13px;
+.stat-card p {
+  color: var(--dn-muted);
 }
 
-.btn-secondary:hover,
-.refresh-button:hover {
-  background: var(--dn-lilac-light);
+.stat-card h2 {
+  color: var(--dn-serenity-dark);
 }
 
-/* PANELS & CARDS */
+/* =========================
+   PANEL DAN CARD
+========================= */
 
 .panel,
-.stat-card,
 .welcome-card,
 .product-card {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--dn-border);
-  border-radius: 20px;
   box-shadow: var(--dn-shadow);
 }
 
 .panel h2,
+.welcome-card h2,
 .product-card h3 {
-  color: var(--dn-purple-dark);
+  color: var(--dn-text);
 }
 
-.stat-card h2 {
-  color: var(--dn-purple);
+.welcome-card {
+  background:
+    linear-gradient(
+      110deg,
+      #EAF0FA,
+      #FFF0F0
+    );
+
+  border-color: #E2DCEB;
 }
 
-/* INPUTS */
+/* =========================
+   TOMBOL UTAMA
+========================= */
 
+.btn {
+  background:
+    linear-gradient(
+      110deg,
+      var(--dn-serenity-dark),
+      var(--dn-serenity)
+    ) !important;
+
+  color: white !important;
+  border: none;
+}
+
+.btn:hover {
+  filter: brightness(1.04);
+}
+
+/* TOMBOL SEKUNDER */
+
+.btn-secondary,
+.btn-edit-product {
+  background: white;
+  color: var(--dn-serenity-dark);
+  border: 1px solid var(--dn-border);
+}
+
+.btn-secondary:hover,
+.btn-edit-product:hover {
+  background: var(--dn-serenity-soft);
+}
+
+/* TOMBOL HAPUS */
+
+.btn-delete-product {
+  background: var(--dn-rose-soft);
+  color: #B65D72;
+  border-color: #F1D2D7;
+}
+
+/* =========================
+   FORM INPUT
+========================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea,
 input,
 select,
 textarea {
   border-color: var(--dn-border);
 }
 
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--dn-lilac) !important;
-  box-shadow: 0 0 0 3px rgba(200, 162, 200, 0.18) !important;
+  border-color: var(--dn-serenity) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(146, 168, 209, 0.18) !important;
+
   outline: none;
 }
 
-/* TABLE */
+/* =========================
+   TABEL
+========================= */
 
 .table-wrapper {
   border-color: var(--dn-border);
-  border-radius: 16px;
   box-shadow: var(--dn-shadow);
 }
 
 .data-table th {
-  background: var(--dn-lilac-light);
-  color: var(--dn-purple-dark);
+  background: var(--dn-serenity-soft);
+  color: #435B83;
 }
 
 .data-table td {
   color: var(--dn-text);
 }
 
-/* STATUS */
+.data-table tr:hover td {
+  background: #FFF8F8;
+}
+
+/* =========================
+   STATUS
+========================= */
 
 .status-pending {
-  background: #FFF3D9;
+  background: #FFF1D9;
   color: #9B701E;
 }
 
 .status-approved {
-  background: #E8F4EC;
+  background: #E7F3EB;
   color: #31804B;
 }
 
 .status-rejected {
-  background: var(--dn-rose-light);
+  background: var(--dn-rose-soft);
   color: #B54D68;
 }
 
-/* MOBILE */
+/* =========================
+   AKSEN LILAC
+   HANYA UNTUK DETAIL KECIL
+========================= */
+
+.empty-state::first-letter,
+.loading-state::first-letter {
+  color: var(--dn-lilac);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 900px) {
   .main-content {
-    width: 100%;
-    margin-left: 0;
-    padding: 22px 18px;
+    background: transparent !important;
+  }
+
+  .sidebar {
+    border-color: var(--dn-border);
+  }
+
+  .panel,
+  .stat-card,
+  .welcome-card {
+    border-radius: 18px;
   }
 }
