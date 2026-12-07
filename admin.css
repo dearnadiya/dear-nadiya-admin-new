@@ -17792,3 +17792,257 @@ textarea:focus {
     min-height: 170px;
   }
 }
+
+
+/* ==========================================
+   DEAR NADIYA - PEMBAYARAN
+   SERENITY • ROSE QUARTZ • LILAC
+========================================== */
+
+/* MAIN PAYMENT SECTION */
+#pageContent:has(#paymentsContainer) > .panel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px;
+  border: 1px solid #e9e2ef;
+  border-radius: 20px;
+  background: #fffdfd;
+  box-shadow: 0 5px 20px rgba(112, 91, 143, .06);
+}
+
+#pageContent:has(#paymentsContainer) .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+#pageContent:has(#paymentsContainer) .panel-header h2 {
+  color: #594174;
+  font-size: 23px;
+  font-weight: 750;
+  margin: 0 0 6px;
+}
+
+#pageContent:has(#paymentsContainer) .panel-header p {
+  color: #8b8497;
+  font-size: 13px;
+  margin: 0;
+}
+
+#pageContent:has(#paymentsContainer) #openManualCustomerPayment {
+  min-height: 40px;
+  padding: 10px 16px !important;
+  border: 1px solid #e6a7c9 !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #e9b5d2, #d995bd) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+/* SECTION */
+#pageContent:has(#paymentsContainer) .payment-section {
+  margin-top: 22px;
+  padding: 17px;
+  border: 1px solid #e7eaf2;
+  border-radius: 16px;
+  background: #fff;
+}
+
+#pageContent:has(#paymentsContainer) .payment-section-header {
+  margin-bottom: 17px;
+}
+
+#pageContent:has(#paymentsContainer) .payment-section-header h3 {
+  margin: 0 0 5px;
+  color: #594174;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+#pageContent:has(#paymentsContainer) .payment-section-header p {
+  margin: 0;
+  color: #9690a1;
+  font-size: 12px;
+}
+
+/* PAYMENT TABLE WRAPPER */
+#paymentsContainer .product-table-wrapper,
+#paymentArchiveContainer .product-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e6e9f1;
+  border-radius: 13px;
+  background: #fff;
+}
+
+/* TABLE */
+#paymentsContainer .product-table,
+#paymentArchiveContainer .product-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: none !important;
+  font-size: 12px;
+}
+
+#paymentsContainer .product-table thead th,
+#paymentArchiveContainer .product-table thead th {
+  padding: 14px 12px !important;
+  background: #eaf4ff !important;
+  color: #526b91 !important;
+  font-size: 12px;
+  font-weight: 700;
+  border: none !important;
+  border-bottom: 2px solid #d9e9fb !important;
+  white-space: nowrap;
+}
+
+#paymentsContainer .product-table tbody td,
+#paymentArchiveContainer .product-table tbody td {
+  padding: 14px 12px !important;
+  color: #625b70;
+  background: #fff;
+  border: none !important;
+  border-bottom: 1px solid #f0eaf1 !important;
+  vertical-align: middle;
+}
+
+#paymentsContainer .product-table tbody tr:nth-child(even) td,
+#paymentArchiveContainer .product-table tbody tr:nth-child(even) td {
+  background: #fff9fc;
+}
+
+#paymentsContainer .product-table tbody tr:hover td,
+#paymentArchiveContainer .product-table tbody tr:hover td {
+  background: #f1f7ff;
+}
+
+#paymentsContainer .product-table tbody tr:last-child td,
+#paymentArchiveContainer .product-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* PAYMENT STATUS */
+#paymentsContainer .status,
+#paymentArchiveContainer .status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fff0f6;
+  color: #b56e91;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* PAYMENT ACTION BUTTONS */
+#paymentsContainer .detail-payment-button,
+#paymentsContainer .confirm-payment-button,
+#paymentsContainer .reject-payment-button {
+  min-height: 33px;
+  margin: 3px !important;
+  padding: 7px 11px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+
+#paymentsContainer .detail-payment-button {
+  background: #edf5ff !important;
+  border: 1px solid #dce8f8 !important;
+  color: #58769e !important;
+}
+
+#paymentsContainer .confirm-payment-button {
+  background: #e9f7ef !important;
+  border: 1px solid #d0eadb !important;
+  color: #438c65 !important;
+}
+
+#paymentsContainer .reject-payment-button {
+  background: #fff0f5 !important;
+  border: 1px solid #f0dce5 !important;
+  color: #b47791 !important;
+}
+
+/* ARCHIVE */
+#pageContent:has(#paymentArchiveContainer) .payment-archive-section {
+  background: #fffafd;
+  border-color: #eee3ef;
+}
+
+#paymentArchiveContainer .payment-archive-toggle {
+  min-height: 39px;
+  padding: 9px 15px !important;
+  border: 1px solid #e5d9ed !important;
+  border-radius: 10px !important;
+  background: #f4efff !important;
+  color: #8069a5 !important;
+  font-weight: 700;
+  font-size: 12px !important;
+}
+
+#paymentArchiveContainer .payment-archive-content {
+  margin-top: 15px;
+}
+
+#paymentArchiveContainer .payment-archive-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#paymentArchiveContainer .payment-archive-filter input,
+#paymentArchiveContainer .payment-archive-filter select {
+  min-height: 40px;
+  padding: 9px 12px !important;
+  border: 1px solid #e1e2ed !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #625b70;
+}
+
+/* EMPTY STATE */
+#paymentsContainer > .panel,
+#paymentArchiveContainer .payment-archive-empty {
+  padding: 25px;
+  border: 1px dashed #e5ddec;
+  border-radius: 13px;
+  background: #fffafd;
+  color: #92899e;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  #pageContent:has(#paymentsContainer) > .panel {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  #pageContent:has(#paymentsContainer) .payment-section {
+    padding: 12px;
+  }
+
+  #pageContent:has(#paymentsContainer) .panel-header {
+    align-items: flex-start;
+  }
+
+  #pageContent:has(#paymentsContainer) #openManualCustomerPayment {
+    width: 100%;
+  }
+
+  #paymentsContainer .product-table,
+  #paymentArchiveContainer .product-table {
+    min-width: 850px;
+  }
+}
