@@ -14343,7 +14343,7 @@ ${paymentTypeDisplay}
           color:#604752;
         "
       >
-        Alokasi ke Barang
+        Alokasi Pembayaran
       </div>
 
 
@@ -14351,34 +14351,53 @@ ${paymentTypeDisplay}
         ${itemsHTML}
       </div>
 
-<div
-  style="
-    margin-top:15px;
-  "
->
+<div style="
+  margin-top:15px;
+  display:grid;
+  gap:9px;
+">
+
   <button
     type="button"
-    id="autoAllocatePayment"
+    id="matchPaymentAll"
     class="primary-button"
     style="
       width:100%;
+      background:linear-gradient(110deg,#6F8FBD,#91A9D2);
+      color:white;
+      border:0;
+      border-radius:11px;
+      padding:13px;
+      font-weight:700;
     "
   >
-    ⚡ Auto Alokasikan Pembayaran
+    ✓ Pembayaran Sesuai
   </button>
 
-  <div
+  <button
+    type="button"
+    id="autoAllocatePayment"
+    class="secondary-button"
     style="
-      margin-top:6px;
-      font-size:11px;
-      color:#8a737d;
-      line-height:1.5;
+      width:100%;
+      border-radius:11px;
+      padding:11px;
     "
   >
-    Sistem akan membagi nominal pembayaran
-    secara otomatis ke barang yang dipilih.
-    Hasil tetap dapat diedit manual.
+    Atur Alokasi Manual
+  </button>
+
+  <div style="
+    font-size:11px;
+    color:#8a8493;
+    line-height:1.5;
+  ">
+    Pembayaran Sesuai akan mengisi seluruh tagihan
+    secara otomatis jika nominal transfer cocok.
+    Atur Alokasi Manual digunakan untuk pembayaran
+    sebagian atau nominal yang berbeda.
   </div>
+
 </div>
 
       <div
@@ -15018,6 +15037,186 @@ if (paymentVerifiedDisplay) {
   }
 }
 
+   
+/* ==========================================
+   PEMBAYARAN SESUAI
+   Isi semua alokasi sekaligus jika nominal cocok
+========================================== */
+
+function applyMatchingPayment() {
+
+  // Tabungan tetap menggunakan alur alokasi yang sudah ada.
+  if (isTabunganPayment) {
+    alert(
+      "Untuk pembayaran Tabungan, gunakan pengaturan alokasi yang tersedia."
+    );
+    return;
+  }
+
+  const verifiedAmountElement =
+    document.getElementById("paymentVerifiedAmount");
+
+  const paymentAmount =
+    verifiedAmountElement
+      ? parseNominalInput(verifiedAmountElement.value)
+      : Number(payment.amount) || 0;
+
+  if (paymentAmount <= 0) {
+    alert("Nominal pembayaran harus lebih dari 0.");
+    return;
+  }
+
+  const inputs = Array.from(
+    modal.querySelectorAll(".payment-allocation-input")
+  );
+
+  if (!inputs.length) {
+    alert("Tidak ada tagihan yang dapat dialokasikan.");
+    return;
+  }
+
+  const allocationPlan = [];
+  let totalTarget = 0;
+
+  for (const input of inputs) {
+
+    const recapId = input.dataset.recapId;
+
+    const partSelect = modal.querySelector(
+      `.payment-allocation-part[data-recap-id="${recapId}"]`
+    );
+
+    const statusSelect = modal.querySelector(
+      `.payment-allocation-status-select[data-recap-id="${recapId}"]`
+    );
+
+    if (!partSelect || !statusSelect) {
+      continue;
+    }
+
+    const price =
+      Number(input.dataset.price) || 0;
+
+    const dpPaid =
+      Number(input.dataset.dp) || 0;
+
+    const minimumDp =
+      Number(input.dataset.minimumDp) || 0;
+
+    const remaining =
+      Number(input.dataset.remaining) || 0;
+
+    let target = 0;
+
+    if (partSelect.value === "dp") {
+
+      target = Math.max(
+        minimumDp - dpPaid,
+        0
+      );
+
+    } else if (partSelect.value === "pelunasan") {
+
+      target = Math.max(
+        remaining,
+        0
+      );
+
+    } else if (partSelect.value === "both") {
+
+      target = Math.max(
+        price,
+        0
+      );
+
+    }
+
+    if (target <= 0) {
+      continue;
+    }
+
+    allocationPlan.push({
+      input: input,
+      statusSelect: statusSelect,
+      target: Math.round(target)
+    });
+
+    totalTarget += Math.round(target);
+  }
+
+  if (!allocationPlan.length) {
+    alert("Tidak ditemukan tagihan yang perlu dibayar.");
+    return;
+  }
+
+  /* ======================================
+     VALIDASI NOMINAL HARUS SAMA PERSIS
+  ====================================== */
+
+  const difference =
+    paymentAmount - totalTarget;
+
+  if (difference !== 0) {
+
+    alert(
+      "Nominal pembayaran belum sesuai.\n\n" +
+      "Nominal diterima: " +
+      formatRupiah(paymentAmount) +
+      "\nTotal tagihan: " +
+      formatRupiah(totalTarget) +
+      "\n\n" +
+      (
+        difference > 0
+          ? "Kelebihan: " + formatRupiah(difference)
+          : "Kekurangan: " + formatRupiah(Math.abs(difference))
+      ) +
+      "\n\nSilakan gunakan Atur Alokasi Manual."
+    );
+
+    return;
+  }
+
+  /* ======================================
+     ISI SELURUH STATUS DAN NOMINAL
+  ====================================== */
+
+  allocationPlan.forEach(function(item) {
+
+    item.input.value =
+      item.target.toLocaleString("id-ID");
+
+    item.statusSelect.value =
+      "sudah_dibayar";
+
+    updateItemAllocationStatus(
+      item.input.dataset.recapId
+    );
+
+  });
+
+  updateAllocationTotal();
+
+  alert(
+    "Pembayaran sesuai!\n\n" +
+    allocationPlan.length +
+    " tagihan berhasil disiapkan untuk dibayar.\n" +
+    "Total: " +
+    formatRupiah(totalTarget) +
+    "\n\nTekan Lanjutkan untuk menyimpan dan mengonfirmasi pembayaran."
+  );
+}
+
+/* ======================================
+   EVENT PEMBAYARAN SESUAI
+====================================== */
+
+document
+  .getElementById("matchPaymentAll")
+  ?.addEventListener(
+    "click",
+    applyMatchingPayment
+  );
+
    /* ================================
    AUTO ALOKASI PEMBAYARAN
    ================================ */
@@ -15608,8 +15807,16 @@ if (
   part === "dp"
 ) {
 
-  target =
-    dp;
+  const minimumDp =
+    Number(
+      input.dataset.minimumDp ||
+      dp
+    ) || 0;
+
+  target = Math.max(
+    minimumDp - dp,
+    0
+  );
 
 } else if (
   part === "pelunasan"
