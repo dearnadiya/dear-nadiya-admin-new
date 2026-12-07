@@ -17002,3 +17002,120 @@ textarea:focus {
     font-size: 10px;
   }
 }
+
+   
+/* ==========================================
+   MASTER MEMBER - INPUT BANYAK
+   ========================================== */
+
+#memberBulkRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+  margin-top: 12px;
+}
+
+#memberBulkRows .member-bulk-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2.5fr) minmax(100px, 0.8fr) 42px !important;
+  gap: 12px !important;
+  align-items: center;
+  width: 100%;
+}
+
+#memberBulkRows .member-bulk-row input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0;
+  height: 44px !important;
+  padding: 10px 13px !important;
+
+  border: 1px solid #d9ddec !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+
+  color: #34415c !important;
+  font-family: inherit;
+  font-size: 14px !important;
+
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#memberBulkRows .member-bulk-row input:focus {
+  border-color: #8da9d8 !important;
+  box-shadow: 0 0 0 3px rgba(141, 169, 216, .16);
+}
+
+#memberBulkRows .member-bulk-row input::placeholder {
+  color: #a0a6b5;
+}
+
+#memberBulkRows .remove-member-row {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+
+  border: 1px solid #efd5df !important;
+  border-radius: 9px !important;
+  background: #fff1f5 !important;
+
+  color: #bd718b !important;
+  font-size: 17px !important;
+  cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+#memberBulkRows .remove-member-row:hover {
+  background: #f9dfe8 !important;
+  border-color: #e7b9cb !important;
+  transform: translateY(-1px);
+}
+
+/* Tombol tambah baris */
+#addMemberRowButton {
+  min-height: 40px;
+  padding: 9px 15px !important;
+  margin-top: 14px !important;
+
+  border: 1px solid #d9e3f3 !important;
+  border-radius: 9px !important;
+  background: #edf3fc !important;
+
+  color: #55749f !important;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+
+/* Tombol simpan dan batal */
+#saveMemberButton,
+#cancelMemberButton {
+  min-height: 43px;
+  padding: 10px 20px !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+}
+
+/* Tampilan mobile */
+@media (max-width: 600px) {
+  #memberBulkRows .member-bulk-row {
+    grid-template-columns: minmax(0, 1fr) 75px 36px !important;
+    gap: 7px !important;
+  }
+
+  #memberBulkRows .member-bulk-row input {
+    height: 42px !important;
+    padding: 8px !important;
+    font-size: 13px !important;
+  }
+
+  #memberBulkRows .remove-member-row {
+    width: 36px !important;
+    height: 38px !important;
+  }
+}
