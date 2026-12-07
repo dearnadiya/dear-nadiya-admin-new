@@ -16683,3 +16683,322 @@ textarea:focus {
     padding: 12px;
   }
 }
+
+
+/* =====================================================
+   DEAR NADIYA — MASTER MEMBER / VERSI
+   VISUAL ONLY — TIDAK MENGUBAH FUNGSI
+===================================================== */
+
+/* Panel utama */
+#pageContent:has(#memberListContainer) > .panel {
+  width: 100%;
+  max-width: 100%;
+  padding: 24px;
+  border: 1px solid #E9E5EF;
+  border-radius: 20px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 20px rgba(49, 52, 83, 0.045);
+}
+
+/* Header */
+#pageContent:has(#memberListContainer) .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+#pageContent:has(#memberListContainer) .panel-header h2 {
+  color: #303958;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+#pageContent:has(#memberListContainer) .panel-header p {
+  color: #858294;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Tombol tambah */
+#pageContent:has(#memberListContainer) #addMemberButton {
+  width: auto;
+  min-width: 150px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #DCE8FA;
+  color: #405D8B;
+  border: 1px solid #C9D9F1;
+  box-shadow: none;
+}
+
+#pageContent:has(#memberListContainer) #addMemberButton:hover {
+  background: #C9DAF4;
+  transform: translateY(-2px);
+}
+
+/* Panel daftar Group */
+#memberListContainer > .panel {
+  padding: 20px;
+  border: 1px solid #EEE8F0;
+  border-radius: 18px;
+  background: #FCFBFD;
+  box-shadow: none;
+}
+
+#memberListContainer .panel-header {
+  margin-bottom: 18px;
+}
+
+#memberListContainer .panel-header h3 {
+  color: #343B59;
+  font-size: 17px;
+}
+
+#memberListContainer .panel-header p {
+  color: #858294;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Grid kartu Group */
+#memberGroupButtons {
+  grid-template-columns:
+    repeat(auto-fit, minmax(190px, 1fr)) !important;
+  gap: 14px !important;
+}
+
+/* Kartu Group */
+#memberGroupButtons .member-group-card {
+  min-height: 145px !important;
+  padding: 20px !important;
+  border: 1px solid #E2E8F3 !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg, #F1F5FC, #FFFFFF) !important;
+  box-shadow: 0 3px 12px rgba(54, 73, 111, .045);
+  transition: all .2s ease;
+}
+
+#memberGroupButtons .member-group-card:nth-child(even) {
+  background: linear-gradient(145deg, #FDF1F6, #FFFFFF) !important;
+  border-color: #F0DDE6 !important;
+}
+
+#memberGroupButtons .member-group-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(54, 73, 111, .09);
+  border-color: #B8CBEA !important;
+}
+
+/* Form tambah/edit */
+#memberFormContainer > .panel {
+  padding: 22px;
+  border: 1px solid #E9DFEA;
+  border-radius: 18px;
+  background: #FFFCFE;
+  box-shadow: 0 5px 18px rgba(80, 53, 84, .05);
+}
+
+#memberFormContainer .panel-header h3 {
+  color: #343B59;
+  font-size: 18px;
+}
+
+#memberFormContainer .panel-header p {
+  color: #858294;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+#memberFormContainer .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+#memberFormContainer .form-group label {
+  display: block;
+  color: #514B61;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+#memberFormContainer .form-group input,
+#memberFormContainer .form-group select {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #DEDCE9;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #343348;
+  outline: none;
+}
+
+#memberFormContainer .form-group input:focus,
+#memberFormContainer .form-group select:focus {
+  border-color: #B8CBEA;
+  box-shadow: 0 0 0 3px rgba(184, 203, 234, .2);
+}
+
+/* Tombol form */
+#memberFormContainer #saveMemberButton,
+#memberFormContainer #cancelMemberButton {
+  width: auto;
+  min-width: 115px;
+  padding: 11px 20px;
+  border-radius: 11px;
+}
+
+#memberFormContainer #saveMemberButton {
+  background: #DCE8FA;
+  color: #405D8B;
+  border: 1px solid #C9D9F1;
+}
+
+#memberFormContainer #cancelMemberButton {
+  background: #F8EAF0;
+  color: #A65E7D;
+  border: 1px solid #EED6E1;
+}
+
+/* Halaman daftar nama dalam Group */
+#memberListContainer table {
+  width: 100% !important;
+  min-width: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid #EAE7EF;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+#memberListContainer table thead th {
+  padding: 14px 16px !important;
+  background: #EDF2FA;
+  color: #485C7D;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #E2E8F2;
+}
+
+#memberListContainer table tbody td {
+  padding: 13px 16px !important;
+  color: #49465A;
+  font-size: 13px;
+  border-bottom: 1px solid #F0EDF3;
+}
+
+#memberListContainer table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#memberListContainer table tbody tr:hover {
+  background: #FCF8FB;
+}
+
+/* Tombol kembali */
+#memberListContainer #backToMemberGroupsButton {
+  width: auto;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #EDF2FA;
+  color: #485C7D;
+  border: 1px solid #D9E3F2;
+}
+
+/* Tombol Edit dan Hapus */
+#memberListContainer table .secondary-button {
+  width: auto;
+  min-width: 82px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  background: #EDF2FA;
+  color: #485C7D;
+  border: 1px solid #D9E3F2;
+}
+
+#memberListContainer table .secondary-button:last-child {
+  background: #FBEFF3;
+  color: #A65E7D;
+  border-color: #F0DCE5;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  #pageContent:has(#memberListContainer) > .panel {
+    padding: 18px;
+  }
+
+  #memberGroupButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #pageContent:has(#memberListContainer) > .panel {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  #pageContent:has(#memberListContainer) .panel-header {
+    align-items: stretch;
+  }
+
+  #pageContent:has(#memberListContainer) #addMemberButton {
+    width: 100%;
+  }
+
+  #memberListContainer > .panel {
+    padding: 14px;
+  }
+
+  #memberGroupButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+
+  #memberGroupButtons .member-group-card {
+    min-height: 120px !important;
+    padding: 12px !important;
+  }
+
+  #memberFormContainer > .panel {
+    padding: 15px;
+  }
+
+  #memberFormContainer .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #memberFormContainer #saveMemberButton,
+  #memberFormContainer #cancelMemberButton {
+    flex: 1;
+  }
+
+  #memberListContainer > div[style*="overflow-x:auto"] {
+    overflow-x: visible !important;
+  }
+
+  #memberListContainer table {
+    min-width: 0 !important;
+  }
+
+  #memberListContainer table thead th,
+  #memberListContainer table tbody td {
+    padding: 9px 6px !important;
+    font-size: 11px;
+  }
+
+  #memberListContainer table .secondary-button {
+    min-width: 0;
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+}
