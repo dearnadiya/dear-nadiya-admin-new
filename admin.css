@@ -17119,3 +17119,224 @@ textarea:focus {
     height: 38px !important;
   }
 }
+
+
+/* ==========================================
+   DEAR NADIYA - DATA CUSTOMER REDESIGN
+   Serenity • Rose Quartz • Lilac
+========================================== */
+
+#pageContent:has(#customerListContainer) > .panel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px;
+  border: 1px solid #e8e1f0;
+  border-radius: 20px;
+  background: #fffdfd;
+  box-shadow: 0 5px 20px rgba(112, 91, 143, .06);
+}
+
+/* HEADER */
+#pageContent:has(#customerListContainer) .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+#pageContent:has(#customerListContainer) .panel-header h2 {
+  margin: 0 0 6px;
+  color: #49346f;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+#pageContent:has(#customerListContainer) .panel-header p {
+  margin: 0;
+  color: #858095;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ACTION BUTTONS */
+#pageContent:has(#customerListContainer) .panel-header button {
+  min-height: 38px;
+  padding: 9px 13px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+#pageContent:has(#customerListContainer) #addCustomerButton {
+  background: linear-gradient(135deg, #e9a9d0, #d98abd) !important;
+  border: 1px solid #e6a0c8 !important;
+  color: #fff !important;
+}
+
+#pageContent:has(#customerListContainer) #syncOldCustomersButton,
+#pageContent:has(#customerListContainer) #auditCustomerIdButton,
+#pageContent:has(#customerListContainer) #auditHistoricalCustomerButton,
+#pageContent:has(#customerListContainer) #showUnidentifiedCustomerButton,
+#pageContent:has(#customerListContainer) #repairCustomerIdButton {
+  background: #edf5ff !important;
+  border: 1px solid #d8e6f8 !important;
+  color: #58769e !important;
+}
+
+#pageContent:has(#customerListContainer) .panel-header button:hover {
+  transform: translateY(-1px);
+  filter: brightness(.98);
+}
+
+/* SEARCH */
+#pageContent:has(#customerListContainer) #customerSearchInput {
+  width: 100%;
+  min-height: 43px;
+  box-sizing: border-box;
+  padding: 11px 15px !important;
+  border: 1px solid #dce2ef !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #493e60;
+  font-size: 13px;
+  outline: none;
+  transition: .2s ease;
+}
+
+#pageContent:has(#customerListContainer) #customerSearchInput:focus {
+  border-color: #a9c9ef !important;
+  box-shadow: 0 0 0 3px rgba(169, 201, 239, .2);
+}
+
+/* TABLE WRAPPER */
+#pageContent:has(#customerListContainer) #customerListContainer {
+  width: 100%;
+  min-width: 0;
+}
+
+#pageContent:has(#customerListContainer) #customerListContainer > div {
+  border: 1px solid #e8e5ef;
+  border-radius: 13px;
+  background: #fff;
+}
+
+/* CUSTOMER TABLE */
+#pageContent:has(#customerListContainer) #customerListContainer table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+#pageContent:has(#customerListContainer) #customerListContainer thead th {
+  padding: 14px 12px !important;
+  background: #eaf3fd !important;
+  color: #4d6387 !important;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid #dce7f5;
+}
+
+#pageContent:has(#customerListContainer) #customerListContainer tbody td {
+  padding: 13px 12px !important;
+  color: #514b60;
+  border-bottom: 1px solid #f0edf3;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+#pageContent:has(#customerListContainer) #customerListContainer tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#pageContent:has(#customerListContainer) #customerListContainer tbody tr:hover {
+  background: #fff8fc;
+}
+
+#pageContent:has(#customerListContainer) #customerListContainer tbody td strong {
+  color: #70528f;
+  font-weight: 700;
+}
+
+/* EDIT BUTTON */
+#pageContent:has(#customerListContainer) .edit-customer-button {
+  min-height: 34px;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  background: #edf4fd !important;
+  border: 1px solid #d9e6f6 !important;
+  color: #58769e !important;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+/* CUSTOMER FORM */
+#pageContent:has(#customerFormContainer) #customerFormContainer .panel {
+  border: 1px solid #e8ddec !important;
+  border-radius: 16px !important;
+  background: #fffafd !important;
+  padding: 20px !important;
+}
+
+#pageContent:has(#customerFormContainer) #customerForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+#pageContent:has(#customerFormContainer) #customerForm label,
+#pageContent:has(#customerFormContainer) #customerForm small,
+#pageContent:has(#customerFormContainer) #customerForm > div {
+  grid-column: 1 / -1;
+}
+
+#pageContent:has(#customerFormContainer) #customerForm input {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 10px 12px !important;
+  border: 1px solid #dedfeb !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  #pageContent:has(#customerListContainer) > .panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  #pageContent:has(#customerListContainer) .panel-header {
+    align-items: flex-start;
+  }
+
+  #pageContent:has(#customerListContainer) .panel-header button {
+    flex: 1 1 calc(50% - 8px);
+    white-space: normal;
+  }
+
+  #pageContent:has(#customerListContainer) #customerListContainer > div {
+    overflow-x: auto;
+  }
+
+  #pageContent:has(#customerListContainer) #customerListContainer table {
+    min-width: 680px;
+  }
+}
+
+@media (max-width: 480px) {
+  #pageContent:has(#customerFormContainer) #customerForm {
+    grid-template-columns: 1fr;
+  }
+
+  #pageContent:has(#customerListContainer) .panel-header button {
+    flex: 1 1 100%;
+  }
+}
