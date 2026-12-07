@@ -19552,3 +19552,295 @@ textarea:focus {
     flex: 1;
   }
 }
+
+   
+/* =====================================================
+   DEAR NADIYA — PEMBAYARAN MANUAL CUSTOMER
+   Serenity Blue • Rose Quartz • Lilac
+===================================================== */
+
+/* OVERLAY */
+#manualCustomerPaymentModal {
+  background: rgba(35, 43, 65, 0.48) !important;
+  backdrop-filter: blur(5px);
+  padding: 18px !important;
+}
+
+/* MODAL UTAMA */
+#manualCustomerPaymentModal > div {
+  width: 100% !important;
+  max-width: 720px !important;
+  max-height: 88vh !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  padding: 26px !important;
+  border: 1px solid #edf0f8;
+  border-radius: 22px !important;
+  box-shadow: 0 22px 65px rgba(35, 43, 65, 0.18);
+  box-sizing: border-box;
+}
+
+/* HEADER */
+#manualCustomerPaymentModal h3 {
+  color: #34415f;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+#manualCustomerPaymentModal h3::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 3px;
+  margin-top: 9px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #91a9dc, #d9a8c4);
+}
+
+/* TOMBOL TUTUP */
+#manualCustomerPaymentModal #closeManualCustomerPayment {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid #e8eaf2;
+  border-radius: 11px;
+  background: #f7f8fc;
+  color: #66718a;
+  font-size: 17px;
+  transition: .2s ease;
+}
+
+#manualCustomerPaymentModal #closeManualCustomerPayment:hover {
+  background: #fceef4;
+  color: #b76e91;
+}
+
+/* LABEL PENCARIAN */
+#manualCustomerPaymentModal > div > label {
+  color: #58647d;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px !important;
+}
+
+/* INPUT PENCARIAN */
+#manualCustomerPaymentModal #manualCustomerSearch {
+  min-height: 46px;
+  padding: 12px 15px !important;
+  border: 1px solid #dfe5f2 !important;
+  border-radius: 13px !important;
+  background: #fafbff;
+  color: #35415d;
+  font-size: 14px;
+  outline: none;
+  transition: .2s ease;
+}
+
+#manualCustomerPaymentModal #manualCustomerSearch:focus {
+  border-color: #9aaddb !important;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(145, 169, 220, .15);
+}
+
+/* HASIL PENCARIAN CUSTOMER */
+#manualCustomerPaymentModal #manualCustomerResults {
+  max-height: 150px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding-right: 3px;
+}
+
+#manualCustomerPaymentModal #manualCustomerResults button {
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 15px !important;
+  margin-bottom: 8px !important;
+  border: 1px solid #e8eaf2 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: #39445f;
+  transition: .2s ease;
+}
+
+#manualCustomerPaymentModal #manualCustomerResults button:hover {
+  border-color: #a8b9e3 !important;
+  background: #f7f9ff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(90, 110, 160, .08);
+}
+
+#manualCustomerPaymentModal #manualCustomerResults button strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#manualCustomerPaymentModal #manualCustomerResults button div {
+  color: #929bb0 !important;
+  font-size: 11px !important;
+}
+
+/* AREA TAGIHAN */
+#manualCustomerPaymentModal #manualCustomerBills {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 16px !important;
+  padding: 17px 3px 5px 0;
+  border-top: 1px solid #edf0f6;
+  scrollbar-width: thin;
+  scrollbar-color: #c8d2e8 transparent;
+}
+
+#manualCustomerPaymentModal #manualCustomerBills h4 {
+  color: #39445f;
+  font-size: 17px;
+  font-weight: 750;
+  margin-bottom: 5px !important;
+}
+
+#manualCustomerPaymentModal #manualCustomerBills p {
+  color: #8b94a8 !important;
+  font-size: 12px !important;
+  margin: 0 0 13px !important;
+}
+
+/* KARTU TAGIHAN */
+#manualCustomerPaymentModal #manualCustomerBills label:has(.manual-customer-bill) {
+  position: relative;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 15px 16px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid #e8ebf3 !important;
+  border-radius: 15px !important;
+  background: #fff;
+  transition: .2s ease;
+}
+
+#manualCustomerPaymentModal #manualCustomerBills label:has(.manual-customer-bill):hover {
+  border-color: #aabbe2 !important;
+  background: #f9faff;
+  box-shadow: 0 5px 16px rgba(100, 120, 170, .07);
+}
+
+/* CHECKBOX */
+#manualCustomerPaymentModal .manual-customer-bill {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 3px 0 0 !important;
+  accent-color: #829bd0;
+  cursor: pointer;
+}
+
+#manualCustomerPaymentModal #manualCustomerBills label:has(.manual-customer-bill:checked) {
+  border-color: #91a9dc !important;
+  background: #f5f7ff;
+  box-shadow: 0 0 0 2px rgba(145, 169, 220, .12);
+}
+
+/* NAMA PRODUK */
+#manualCustomerPaymentModal #manualCustomerBills label strong {
+  display: block;
+  color: #35415d;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+/* DETAIL BATCH */
+#manualCustomerPaymentModal #manualCustomerBills label span span {
+  line-height: 1.6;
+}
+
+/* HARGA DAN SISA TAGIHAN */
+#manualCustomerPaymentModal #manualCustomerBills label span span:nth-of-type(2) {
+  display: inline-block !important;
+  margin-top: 8px !important;
+  color: #68748e;
+  font-weight: 550;
+}
+
+#manualCustomerPaymentModal #manualCustomerBills label span span:nth-of-type(3) {
+  display: inline-block !important;
+  margin-top: 3px !important;
+  color: #bd7798 !important;
+  font-weight: 700;
+}
+
+/* TOMBOL LANJUT */
+#manualCustomerPaymentModal #continueManualCustomerBills {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px !important;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #829bd0, #a6a9d8);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(115, 139, 195, .22);
+  transition: .2s ease;
+}
+
+#manualCustomerPaymentModal #continueManualCustomerBills:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+#manualCustomerPaymentModal #continueManualCustomerBills:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+/* SCROLLBAR */
+#manualCustomerPaymentModal #manualCustomerBills::-webkit-scrollbar,
+#manualCustomerPaymentModal #manualCustomerResults::-webkit-scrollbar {
+  width: 5px;
+}
+
+#manualCustomerPaymentModal #manualCustomerBills::-webkit-scrollbar-thumb,
+#manualCustomerPaymentModal #manualCustomerResults::-webkit-scrollbar-thumb {
+  background: #d5dced;
+  border-radius: 10px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #manualCustomerPaymentModal {
+    padding: 10px !important;
+    align-items: center !important;
+  }
+
+  #manualCustomerPaymentModal > div {
+    max-height: 92vh !important;
+    padding: 19px !important;
+    border-radius: 18px !important;
+  }
+
+  #manualCustomerPaymentModal h3 {
+    font-size: 18px;
+  }
+
+  #manualCustomerPaymentModal #manualCustomerBills {
+    padding-top: 13px;
+  }
+
+  #manualCustomerPaymentModal #manualCustomerBills label:has(.manual-customer-bill) {
+    padding: 13px !important;
+    gap: 10px !important;
+  }
+
+  #manualCustomerPaymentModal #manualCustomerBills label strong {
+    font-size: 13px;
+  }
+}
