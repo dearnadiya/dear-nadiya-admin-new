@@ -63324,6 +63324,13 @@ async function renderCustomerAnnouncements() {
 
   const announcements = data || [];
 
+  
+  const carouselIndexes = {
+    INFO: 0,
+    UPDATE: 0,
+    REMINDER: 0
+  };
+
   container.innerHTML = `
     <div class="announcement-category-grid">
 
@@ -63341,48 +63348,106 @@ async function renderCustomerAnnouncements() {
             <div class="announcement-category-heading">
               <span class="badge">${category.key}</span>
               <h3>${category.title}</h3>
+              <span class="announcement-count">
+                ${items.length} pengumuman
+              </span>
             </div>
 
             ${
               items.length
-                ? items.map(function(item) {
-                    return `
-                      <article class="announcement-admin-item">
+                ? `
+                  <div class="announcement-carousel"
+                       data-carousel="${category.key}">
 
-                        <div>
-                          <h4>${escapeHTML(item.title || "")}</h4>
+                    <div class="announcement-carousel-viewport">
 
-                          <p>${escapeHTML(item.content || "")
-                            .replace(/\\n/g, "<br>")}</p>
+                      <div class="announcement-carousel-track">
 
-                          <small>
-                            Urutan: ${Number(item.sort_order) || 0}
-                            ·
-                            ${item.is_active ? "Aktif" : "Tidak Aktif"}
-                          </small>
-                        </div>
+                        ${items.map(function(item, index) {
+                          return `
+                            <article class="announcement-admin-item announcement-carousel-slide">
 
-                        <div class="announcement-admin-actions">
+                              <div class="announcement-admin-content">
 
-                          <button
-                            type="button"
-                            data-edit-announcement="${item.id}"
-                          >
-                            ✏️ Edit
-                          </button>
+                                <h4>${escapeHTML(item.title || "")}</h4>
 
-                          <button
-                            type="button"
-                            data-delete-announcement="${item.id}"
-                          >
-                            🗑️ Hapus
-                          </button>
+                                <p>${escapeHTML(item.content || "")
+                                  .replace(/\n/g, "<br>")}</p>
 
-                        </div>
+                                <div class="announcement-admin-meta">
+                                  <span>
+                                    Urutan: ${Number(item.sort_order) || 0}
+                                  </span>
 
-                      </article>
-                    `;
-                  }).join("")
+                                  <span class="${item.is_active
+                                    ? "announcement-status-active"
+                                    : "announcement-status-inactive"}">
+                                    ${item.is_active ? "● Aktif" : "● Tidak Aktif"}
+                                  </span>
+                                </div>
+
+                              </div>
+
+                              <div class="announcement-admin-actions">
+
+                                <button
+                                  type="button"
+                                  data-edit-announcement="${item.id}"
+                                >
+                                  ✏️ Edit
+                                </button>
+
+                                <button
+                                  type="button"
+                                  data-delete-announcement="${item.id}"
+                                >
+                                  🗑️ Hapus
+                                </button>
+
+                              </div>
+
+                            </article>
+                          `;
+                        }).join("")}
+
+                      </div>
+
+                    </div>
+
+                    ${
+                      items.length > 1
+                        ? `
+                          <div class="announcement-carousel-navigation">
+
+                            <button
+                              type="button"
+                              class="announcement-carousel-prev"
+                              data-carousel-prev="${category.key}"
+                              aria-label="Pengumuman sebelumnya"
+                            >
+                              ‹
+                            </button>
+
+                            <span class="announcement-carousel-counter">
+                              1 / ${items.length}
+                            </span>
+
+                            <button
+                              type="button"
+                              class="announcement-carousel-next"
+                              data-carousel-next="${category.key}"
+                              aria-label="Pengumuman berikutnya"
+                            >
+                              ›
+                            </button>
+
+                          </div>
+                        `
+                        : ""
+                    }
+
+                  </div>
+                `
                 : `
                   <div class="announcement-admin-empty">
                     <span>♡</span>
@@ -63406,6 +63471,83 @@ async function renderCustomerAnnouncements() {
 
     </div>
   `;
+
+  // NAVIGASI CAROUSEL
+  function updateAnnouncementCarousel(categoryKey) {
+
+    const carousel = container.querySelector(
+      `[data-carousel="${categoryKey}"]`
+    );
+
+    if (!carousel) return;
+
+    const track = carousel.querySelector(
+      ".announcement-carousel-track"
+    );
+
+    const counter = carousel.querySelector(
+      ".announcement-carousel-counter"
+    );
+
+    const slides = carousel.querySelectorAll(
+      ".announcement-carousel-slide"
+    );
+
+    const total = slides.length;
+    const current = carouselIndexes[categoryKey] || 0;
+
+    if (track) {
+      track.style.transform =
+        `translateX(-${current * 100}%)`;
+    }
+
+    if (counter) {
+      counter.textContent = `${current + 1} / ${total}`;
+    }
+  }
+
+  container
+    .querySelectorAll("[data-carousel-prev]")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const key = button.dataset.carouselPrev;
+
+        const total = announcements.filter(item =>
+          String(item.category || "").trim().toUpperCase() === key
+        ).length;
+
+        carouselIndexes[key] =
+          ((carouselIndexes[key] || 0) - 1 + total) % total;
+
+        updateAnnouncementCarousel(key);
+
+      });
+
+    });
+
+  container
+    .querySelectorAll("[data-carousel-next]")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const key = button.dataset.carouselNext;
+
+        const total = announcements.filter(item =>
+          String(item.category || "").trim().toUpperCase() === key
+        ).length;
+
+        carouselIndexes[key] =
+          ((carouselIndexes[key] || 0) + 1) % total;
+
+        updateAnnouncementCarousel(key);
+
+      });
+
+    });
+
 
   // EDIT
   container
