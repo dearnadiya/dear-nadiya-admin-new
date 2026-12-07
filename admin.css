@@ -18813,3 +18813,86 @@ textarea:focus {
     width: 100%;
   }
 }
+
+   
+/* PAYMENT CARD - FINAL LAYOUT REFINEMENT */
+
+/* Desktop card layout */
+@media (min-width: 901px) {
+  #paymentsContainer .product-table tbody tr {
+    grid-template-columns:
+      55px
+      minmax(130px, 1fr)
+      minmax(150px, 1.2fr)
+      minmax(120px, .9fr)
+      minmax(105px, .8fr)
+      230px;
+
+    grid-template-areas:
+      "id customer product amount status actions"
+      "wa wa version date date actions";
+
+    gap: 10px 14px;
+    padding: 17px;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) {
+    grid-area: actions;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 7px;
+    padding: 0 0 0 12px !important;
+    border-top: none !important;
+    border-left: 1px solid #f0eaf2 !important;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) button {
+    width: 100%;
+    min-height: 34px;
+  }
+}
+
+/* Compact and balanced card */
+#paymentsContainer .product-table tbody tr {
+  border-radius: 15px;
+  background: linear-gradient(120deg, #ffffff 65%, #fbf8ff 100%) !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(1) {
+  color: #68418b !important;
+  font-size: 18px !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(6) {
+  padding: 10px !important;
+  border-radius: 10px;
+  background: #f8effa !important;
+  color: #9d648e !important;
+  text-align: center;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(8) .status {
+  background: #fff0f6;
+  color: #b36f94;
+  padding: 6px 12px;
+}
+
+/* Tablet and mobile keep vertical actions */
+@media (max-width: 900px) {
+  #paymentsContainer .product-table tbody tr {
+    grid-template-areas:
+      "id customer"
+      "product version"
+      "amount date"
+      "wa status"
+      "actions actions";
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) {
+    border-left: none !important;
+    border-top: 1px solid #f0eaf2 !important;
+    padding-top: 10px !important;
+  }
+}
