@@ -18548,3 +18548,268 @@ textarea:focus {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+
+/* ==========================================
+   DEAR NADIYA - PAYMENT CARD FIX
+   Visual only
+========================================== */
+
+#paymentsContainer {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Wrapper */
+#paymentsContainer .product-table-wrapper {
+  width: 100%;
+  overflow: visible !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Table */
+#paymentsContainer .product-table {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  border: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+#paymentsContainer .product-table thead {
+  display: none !important;
+}
+
+#paymentsContainer .product-table tbody {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Card */
+#paymentsContainer .product-table tbody tr {
+  display: grid !important;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.2fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  grid-template-areas:
+    "id customer amount status"
+    "wa product version date"
+    "actions actions actions actions";
+  align-items: center;
+  gap: 10px 14px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px;
+  margin: 0;
+  border: 1px solid #e7e4ef !important;
+  border-radius: 15px;
+  background: #fff !important;
+  box-shadow: 0 3px 12px rgba(91, 72, 120, .05);
+}
+
+#paymentsContainer .product-table tbody tr:hover {
+  border-color: #c9def6 !important;
+  background: #fbfcff !important;
+}
+
+/* Reset cell */
+#paymentsContainer .product-table tbody td {
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 3px 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: #655e70 !important;
+  font-size: 12px !important;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+}
+
+/* Position each column */
+#paymentsContainer .product-table tbody td:nth-child(1) {
+  grid-area: id;
+  color: #67428b !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(2) {
+  grid-area: customer;
+  color: #4f3b69 !important;
+  font-weight: 750 !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(3) {
+  grid-area: wa;
+  color: #8b8496 !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(4) {
+  grid-area: product;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(5) {
+  grid-area: version;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(6) {
+  grid-area: amount;
+  color: #b36f94 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(7) {
+  grid-area: date;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(8) {
+  grid-area: status;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(9) {
+  grid-area: actions;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 11px !important;
+  border-top: 1px solid #f0eaf2 !important;
+}
+
+/* Status */
+#paymentsContainer .product-table tbody td:nth-child(8) .status {
+  display: inline-flex;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #fff0f6;
+  color: #b36f94;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Buttons */
+#paymentsContainer .product-table tbody td:nth-child(9) button {
+  min-height: 35px;
+  padding: 8px 14px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+#paymentsContainer .detail-payment-button {
+  background: #edf5ff !important;
+  border: 1px solid #d8e6f7 !important;
+  color: #58769e !important;
+}
+
+#paymentsContainer .confirm-payment-button {
+  background: #68418b !important;
+  border: 1px solid #68418b !important;
+  color: #fff !important;
+}
+
+#paymentsContainer .reject-payment-button {
+  background: #fff0f6 !important;
+  border: 1px solid #efd7e4 !important;
+  color: #ad6d91 !important;
+}
+
+/* Archive remains a table */
+#paymentArchiveContainer .product-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e9e5ef !important;
+  border-radius: 12px !important;
+}
+
+#paymentArchiveContainer .product-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 800px;
+  border-collapse: collapse !important;
+}
+
+#paymentArchiveContainer .product-table thead {
+  display: table-header-group !important;
+}
+
+#paymentArchiveContainer .product-table tbody {
+  display: table-row-group !important;
+}
+
+#paymentArchiveContainer .product-table tbody tr {
+  display: table-row !important;
+}
+
+#paymentArchiveContainer .product-table tbody td {
+  display: table-cell !important;
+  padding: 12px !important;
+  border-bottom: 1px solid #f0eaf1 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  #paymentsContainer .product-table tbody tr {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    grid-template-areas:
+      "id customer"
+      "product version"
+      "amount date"
+      "wa status"
+      "actions actions";
+    gap: 9px 12px;
+    padding: 14px;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) {
+    justify-content: stretch;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) button {
+    flex: 1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  #paymentsContainer .product-table tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "id"
+      "customer"
+      "product"
+      "version"
+      "amount"
+      "date"
+      "wa"
+      "status"
+      "actions";
+    gap: 7px;
+    padding: 13px;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) {
+    display: grid !important;
+    grid-template-columns: 1fr;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) button {
+    width: 100%;
+  }
+}
