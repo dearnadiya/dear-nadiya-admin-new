@@ -18046,3 +18046,222 @@ textarea:focus {
     min-width: 850px;
   }
 }
+
+
+/* ==========================================
+   DEAR NADIYA - PEMBAYARAN CLEAN REDESIGN
+========================================== */
+
+/* PANEL UTAMA */
+#pageContent:has(#paymentsContainer) > .panel {
+  padding: 24px !important;
+  border: 1px solid #e8e7f0 !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 22px rgba(105, 104, 145, .05) !important;
+}
+
+/* HEADER */
+#pageContent:has(#paymentsContainer) .panel-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 15px;
+  margin-bottom: 25px !important;
+}
+
+#pageContent:has(#paymentsContainer) .panel-header h2 {
+  margin: 0 0 6px !important;
+  color: #594174 !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+}
+
+#pageContent:has(#paymentsContainer) .panel-header p {
+  margin: 0 !important;
+  color: #918b9c !important;
+  font-size: 12px !important;
+}
+
+/* TOMBOL PEMBAYARAN MANUAL */
+#pageContent:has(#paymentsContainer) #openManualCustomerPayment {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 190px;
+  min-height: 39px;
+  padding: 9px 16px !important;
+  margin: 0 !important;
+  border: 1px solid #e8c6da !important;
+  border-radius: 10px !important;
+  background: #fff0f6 !important;
+  color: #ad6d8d !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+/* PEMBAYARAN AKTIF & ARSIP */
+#pageContent:has(#paymentsContainer) .payment-section {
+  margin-top: 22px !important;
+  padding: 18px !important;
+  border: 1px solid #e9eaf1 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+}
+
+#pageContent:has(#paymentsContainer) .payment-section-header {
+  margin-bottom: 15px !important;
+}
+
+#pageContent:has(#paymentsContainer) .payment-section-header h3 {
+  margin: 0 0 5px !important;
+  color: #594174 !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+}
+
+#pageContent:has(#paymentsContainer) .payment-section-header p {
+  margin: 0 !important;
+  color: #9690a0 !important;
+  font-size: 12px !important;
+}
+
+/* AKSEN KATEGORI */
+#pageContent:has(#paymentsContainer) .payment-section:first-of-type {
+  border-top: 3px solid #c6def8 !important;
+}
+
+#pageContent:has(#paymentsContainer) .payment-archive-section {
+  border-top: 3px solid #efd2e2 !important;
+  background: #fffafd !important;
+}
+
+/* TABEL */
+#paymentsContainer .product-table-wrapper,
+#paymentArchiveContainer .product-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e9eaf1 !important;
+  border-radius: 11px !important;
+  background: #fff;
+}
+
+#paymentsContainer .product-table,
+#paymentArchiveContainer .product-table {
+  width: 100% !important;
+  min-width: 850px;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: none !important;
+  font-size: 12px !important;
+}
+
+#paymentsContainer .product-table thead th,
+#paymentArchiveContainer .product-table thead th {
+  padding: 12px 13px !important;
+  background: #edf5ff !important;
+  color: #597397 !important;
+  border: none !important;
+  border-bottom: 1px solid #dce8f7 !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  white-space: nowrap;
+}
+
+#paymentsContainer .product-table tbody td,
+#paymentArchiveContainer .product-table tbody td {
+  padding: 13px !important;
+  background: #fff !important;
+  color: #625c6d !important;
+  border: none !important;
+  border-bottom: 1px solid #f0edf2 !important;
+  vertical-align: middle;
+}
+
+#paymentsContainer .product-table tbody tr:nth-child(even) td,
+#paymentArchiveContainer .product-table tbody tr:nth-child(even) td {
+  background: #fff9fc !important;
+}
+
+#paymentsContainer .product-table tbody tr:hover td,
+#paymentArchiveContainer .product-table tbody tr:hover td {
+  background: #f4f8ff !important;
+}
+
+#paymentsContainer .product-table tbody tr:last-child td,
+#paymentArchiveContainer .product-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* NOMINAL */
+#paymentsContainer .product-table tbody td:nth-child(6),
+#paymentArchiveContainer .product-table tbody td:nth-child(6) {
+  color: #b56e91 !important;
+  font-weight: 750 !important;
+  white-space: nowrap;
+}
+
+/* TOMBOL AKSI */
+#paymentsContainer button {
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  box-shadow: none !important;
+}
+
+/* ARSIP */
+#paymentArchiveContainer .payment-archive-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 14px !important;
+  border: 1px solid #e9d9e7 !important;
+  border-radius: 9px !important;
+  background: #fff1f7 !important;
+  color: #ad6d8d !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+#paymentArchiveContainer .payment-archive-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 !important;
+}
+
+#paymentArchiveContainer .payment-archive-filter input,
+#paymentArchiveContainer .payment-archive-filter select {
+  min-height: 38px;
+  padding: 8px 11px !important;
+  border: 1px solid #e3e2ec !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  font-size: 12px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  #pageContent:has(#paymentsContainer) > .panel {
+    padding: 15px !important;
+  }
+
+  #pageContent:has(#paymentsContainer) .panel-header {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  #pageContent:has(#paymentsContainer) #openManualCustomerPayment {
+    width: 100% !important;
+  }
+
+  #pageContent:has(#paymentsContainer) .payment-section {
+    padding: 13px !important;
+  }
+
+  #paymentsContainer .product-table,
+  #paymentArchiveContainer .product-table {
+    min-width: 850px;
+  }
+}
