@@ -19049,3 +19049,263 @@ textarea:focus {
     padding: 9px !important;
   }
 }
+
+   
+/* ==========================================
+   DEAR NADIYA - PAYMENT CONFIRMATION MODAL
+   Visual only
+========================================== */
+
+/* OVERLAY */
+#paymentAllocationModal {
+  background: rgba(48, 35, 65, .42) !important;
+  backdrop-filter: blur(4px);
+  padding: 16px !important;
+  box-sizing: border-box;
+}
+
+/* MAIN MODAL */
+#paymentAllocationModal > div {
+  width: min(760px, 100%) !important;
+  max-width: 760px !important;
+  max-height: 92vh !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+  border: 1px solid #e9e1f0 !important;
+  border-radius: 20px !important;
+  background: #fffdfd !important;
+  box-shadow: 0 20px 60px rgba(67, 48, 91, .18) !important;
+  scrollbar-width: thin;
+  scrollbar-color: #d9c7e9 #faf7fc;
+}
+
+/* MODAL TITLE */
+#paymentAllocationModal h3 {
+  color: #593b79 !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.3px;
+}
+
+#paymentAllocationModal h3::before {
+  content: "💳 ";
+}
+
+#paymentAllocationModal > div > div:first-child > div:first-child > div {
+  color: #8298b9 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px;
+}
+
+#paymentAllocationModal #closePaymentAllocation {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px !important;
+  background: #fff0f6 !important;
+  color: #b36f94 !important;
+  font-size: 21px !important;
+}
+
+/* CUSTOMER INFORMATION */
+#paymentAllocationModal > div > div:nth-child(2) {
+  padding: 17px !important;
+  border: 1px solid #f0dfeb !important;
+  border-radius: 15px !important;
+  background: linear-gradient(120deg, #fff5fa, #f4f8ff) !important;
+  color: #62566f !important;
+  line-height: 1.8 !important;
+}
+
+#paymentAllocationModal > div > div:nth-child(2) strong {
+  color: #593b79 !important;
+  font-size: 15px !important;
+}
+
+/* VERIFIED AMOUNT */
+#paymentAllocationModal #paymentVerifiedAmount {
+  min-height: 45px;
+  border: 1px solid #d7e5f6 !important;
+  border-radius: 11px !important;
+  background: #f8fbff !important;
+  color: #593b79 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  padding: 12px !important;
+}
+
+#paymentAllocationModal label {
+  color: #6c5685 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* TRANSFER PROOF */
+#paymentAllocationModal #paymentProofPreview {
+  min-height: 160px !important;
+  padding: 10px;
+  border: 1px solid #e8e3ef !important;
+  border-radius: 13px !important;
+  background: #f7f9fd !important;
+}
+
+#paymentAllocationModal #paymentProofPreview img {
+  display: block;
+  max-width: 100% !important;
+  max-height: 420px !important;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+/* SECTION TITLE */
+#paymentAllocationModal > div > div:has(.payment-allocation-item) {
+  margin-top: 10px;
+}
+
+#paymentAllocationModal .payment-allocation-item {
+  margin-top: 13px !important;
+  padding: 17px !important;
+  border: 1px solid #e4e8f2 !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #ffffff, #f8faff) !important;
+  box-shadow: 0 3px 12px rgba(91, 72, 120, .045);
+}
+
+#paymentAllocationModal .payment-allocation-item > div:first-child {
+  color: #593b79 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+/* PRODUCT DETAILS */
+#paymentAllocationModal .payment-allocation-item strong {
+  color: #654889;
+}
+
+#paymentAllocationModal .payment-allocation-item select,
+#paymentAllocationModal .payment-allocation-item input {
+  width: 100% !important;
+  min-height: 42px;
+  padding: 10px 12px !important;
+  border: 1px solid #dce5f3 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #554568 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  box-sizing: border-box !important;
+}
+
+#paymentAllocationModal .payment-allocation-item select:focus,
+#paymentAllocationModal .payment-allocation-item input:focus,
+#paymentAllocationModal #paymentVerifiedAmount:focus {
+  outline: none !important;
+  border-color: #9dbbe2 !important;
+  box-shadow: 0 0 0 3px rgba(157, 187, 226, .18) !important;
+}
+
+/* ALLOCATION STATUS */
+#paymentAllocationModal .payment-allocation-status {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f5effa;
+  color: #8064a0 !important;
+  font-size: 11px !important;
+}
+
+/* AUTO ALLOCATION BUTTON */
+#paymentAllocationModal #autoAllocatePayment {
+  min-height: 46px;
+  margin-top: 15px;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(100deg, #6f8fbd, #91a9d2) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(111, 143, 189, .16);
+}
+
+/* TOTAL SUMMARY */
+#paymentAllocationModal #paymentVerifiedDisplay,
+#paymentAllocationModal #paymentAllocationTotal,
+#paymentAllocationModal #paymentAllocationRemaining {
+  color: #654389 !important;
+  font-weight: 800 !important;
+}
+
+#paymentAllocationModal #paymentAllocationTotal,
+#paymentAllocationModal #paymentAllocationRemaining {
+  font-size: 14px;
+}
+
+#paymentAllocationModal > div > div:has(#paymentAllocationTotal) {
+  margin-top: 17px !important;
+  padding: 16px !important;
+  border: 1px solid #e8dff0 !important;
+  border-radius: 13px;
+  background: #f8f4fb;
+  line-height: 2 !important;
+}
+
+/* FOOTER BUTTONS */
+#paymentAllocationModal #cancelPaymentAllocation,
+#paymentAllocationModal #savePaymentAllocation {
+  min-height: 44px;
+  padding: 10px 22px !important;
+  border-radius: 11px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+#paymentAllocationModal #cancelPaymentAllocation {
+  border: 1px solid #efd8e5 !important;
+  background: #fff0f6 !important;
+  color: #ad6d91 !important;
+}
+
+#paymentAllocationModal #savePaymentAllocation {
+  min-width: 180px;
+  border: 0 !important;
+  background: linear-gradient(100deg, #6f8fbd, #91a9d2) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(111, 143, 189, .15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  #paymentAllocationModal {
+    padding: 8px !important;
+    align-items: center !important;
+  }
+
+  #paymentAllocationModal > div {
+    width: 100% !important;
+    max-height: 94vh !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  #paymentAllocationModal h3 {
+    font-size: 18px !important;
+  }
+
+  #paymentAllocationModal .payment-allocation-item {
+    padding: 13px !important;
+  }
+
+  #paymentAllocationModal > div > div:last-child {
+    display: flex !important;
+    gap: 8px !important;
+  }
+
+  #paymentAllocationModal #cancelPaymentAllocation {
+    flex: 0 0 90px;
+  }
+
+  #paymentAllocationModal #savePaymentAllocation {
+    flex: 1;
+    min-width: 0;
+  }
+}
