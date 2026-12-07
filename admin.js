@@ -61928,192 +61928,111 @@ async function loadMembers() {
    FORM TAMBAH / EDIT MEMBER
    ============================================ */
 
+
 function showMemberForm(member = null) {
 
-  const container =
-    document.getElementById(
-      "memberFormContainer"
-    );
+  const container = document.getElementById(
+    "memberFormContainer"
+  );
 
   if (!container) return;
 
-
   const isEdit = !!member;
 
-
   container.style.display = "block";
-
 
   container.innerHTML = `
     <div class="panel" style="margin-bottom:20px;">
 
       <div class="panel-header">
-
         <div>
           <h3>
-            ${
-              isEdit
-                ? "✏️ Edit Member / Versi"
-                : "➕ Tambah Member / Versi"
+            ${isEdit
+              ? "✏️ Edit Member / Versi"
+              : "➕ Tambah Banyak Member / Versi"
             }
           </h3>
 
           <p>
-            ${
-              isEdit
-                ? "Perbarui data member / versi."
-                : "Tambahkan member / versi baru ke master data."
+            ${isEdit
+              ? "Perbarui data member / versi."
+              : "Masukkan beberapa nama sekaligus, lalu simpan semuanya."
             }
           </p>
         </div>
-
       </div>
 
-
-      <div
-        class="form-grid"
+      <div class="form-grid"
         style="
           display:grid;
-          grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+          grid-template-columns:repeat(2,minmax(0,1fr));
           gap:16px;
         "
       >
 
-        <!-- GROUP -->
         <div class="form-group">
-
-          <label>
-            Group
-          </label>
-
+          <label>Group</label>
           <input
             type="text"
             id="memberGroupName"
             placeholder="Contoh: Treasure"
-            value="${
-              isEdit
-                ? escapeHTML(
-                    member.group_name || ""
-                  )
-                : ""
+            value="${isEdit
+              ? escapeHTML(member.group_name || "")
+              : ""
             }"
-          />
-
+          >
         </div>
 
-
-        <!-- MEMBER / VERSI -->
         <div class="form-group">
+          <label>Jenis</label>
 
-          <label>
-            Member / Versi
-          </label>
+          <select id="memberEntryType">
+            <option value="member"
+              ${isEdit && member.entry_type === "member" ? "selected" : ""}
+            >Member</option>
 
-          <input
-            type="text"
-            id="memberName"
-            placeholder="Contoh: Hyunsuk"
-            value="${
-              isEdit
-                ? escapeHTML(
-                    member.member_name || ""
-                  )
-                : ""
-            }"
-          />
+            <option value="character"
+              ${isEdit && member.entry_type === "character" ? "selected" : ""}
+            >Character</option>
 
-        </div>
-
-        <!-- JENIS -->
-<div class="form-group">
-  <label>
-    Jenis
-  </label>
-
-  <select id="memberEntryType">
-
-    <option
-      value="member"
-      ${
-        isEdit &&
-        member.entry_type === "member"
-          ? "selected"
-          : ""
-      }
-    >
-      Member
-    </option>
-
-    <option
-      value="character"
-      ${
-        isEdit &&
-        member.entry_type === "character"
-          ? "selected"
-          : ""
-      }
-    >
-      Character
-    </option>
-
-    <option
-      value="version"
-      ${
-        isEdit &&
-        member.entry_type === "version"
-          ? "selected"
-          : ""
-      }
-    >
-      Version
-    </option>
-
-  </select>
-</div>
-
-
-        <!-- URUTAN -->
-        <div class="form-group">
-
-          <label>
-            Urutan
-          </label>
-
-          <input
-            type="number"
-            id="memberSortOrder"
-            min="0"
-            value="${
-              isEdit
-                ? Number(
-                    member.sort_order || 0
-                  )
-                : 0
-            }"
-          />
-
+            <option value="version"
+              ${isEdit && member.entry_type === "version" ? "selected" : ""}
+            >Version</option>
+          </select>
         </div>
 
       </div>
 
+      <div style="margin-top:18px;">
+        <label style="display:block;margin-bottom:10px;">
+          Daftar Nama Member / Versi
+        </label>
 
-      <div
-        style="
-          display:flex;
-          gap:10px;
-          margin-top:20px;
-        "
-      >
+        <div id="memberBulkRows"
+          style="display:flex;flex-direction:column;gap:10px;"
+        ></div>
+
+        ${!isEdit ? `
+          <button
+            type="button"
+            class="secondary-button"
+            id="addMemberRowButton"
+            style="margin-top:12px;"
+          >
+            ➕ Tambah Baris
+          </button>
+        ` : ""}
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
 
         <button
           type="button"
           class="primary-button"
           id="saveMemberButton"
         >
-          💾 Simpan
+          💾 ${isEdit ? "Simpan Perubahan" : "Simpan Semua"}
         </button>
-
 
         <button
           type="button"
@@ -62128,264 +62047,235 @@ function showMemberForm(member = null) {
     </div>
   `;
 
+  const rowsContainer = document.getElementById(
+    "memberBulkRows"
+  );
 
-  const saveButton =
-    document.getElementById(
-      "saveMemberButton"
+  function addMemberRow(name = "", order = null) {
+
+    const row = document.createElement("div");
+
+    row.className = "member-bulk-row";
+
+    row.style.cssText = `
+      display:grid;
+      grid-template-columns:minmax(0,2fr) minmax(80px,1fr) auto;
+      gap:10px;
+      align-items:center;
+    `;
+
+    const nextOrder = order !== null
+      ? order
+      : rowsContainer.children.length + 1;
+
+    row.innerHTML = `
+      <input
+        type="text"
+        class="member-bulk-name"
+        placeholder="Nama member / versi"
+        value="${escapeHTML(name)}"
+      >
+
+      <input
+        type="number"
+        class="member-bulk-order"
+        min="0"
+        value="${nextOrder}"
+        placeholder="Urutan"
+      >
+
+      ${!isEdit ? `
+        <button
+          type="button"
+          class="secondary-button remove-member-row"
+          title="Hapus baris"
+        >
+          ✕
+        </button>
+      ` : ""}
+    `;
+
+    rowsContainer.appendChild(row);
+
+    const removeButton = row.querySelector(
+      ".remove-member-row"
     );
 
-  const cancelButton =
-    document.getElementById(
-      "cancelMemberButton"
-    );
-
-
-  if (saveButton) {
-
-    saveButton.addEventListener(
-      "click",
-      function () {
-
-        saveMember(
-          member
-        );
-
-      }
-    );
-
+    if (removeButton) {
+      removeButton.addEventListener("click", function() {
+        row.remove();
+      });
+    }
   }
 
-
-  if (cancelButton) {
-
-    cancelButton.addEventListener(
-      "click",
-      function () {
-
-        container.style.display =
-          "none";
-
-        container.innerHTML = "";
-
-      }
+  if (isEdit) {
+    addMemberRow(
+      member.member_name || "",
+      Number(member.sort_order || 0)
     );
-
+  } else {
+    addMemberRow();
+    addMemberRow();
+    addMemberRow();
   }
 
+  const addButton = document.getElementById(
+    "addMemberRowButton"
+  );
 
-  setTimeout(function () {
+  if (addButton) {
+    addButton.addEventListener("click", function() {
+      addMemberRow();
+    });
+  }
 
+  document.getElementById("saveMemberButton")
+    .addEventListener("click", function() {
+      saveMember(member);
+    });
+
+  document.getElementById("cancelMemberButton")
+    .addEventListener("click", function() {
+      container.style.display = "none";
+      container.innerHTML = "";
+    });
+
+  setTimeout(function() {
     container.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
-
   }, 50);
-
 }
 
 /* ============================================
    SIMPAN MEMBER / VERSI
    ============================================ */
 
+
 async function saveMember(member = null) {
 
-  const groupInput =
-    document.getElementById(
-      "memberGroupName"
-    );
+  const groupInput = document.getElementById(
+    "memberGroupName"
+  );
 
-  const memberInput =
-    document.getElementById(
-      "memberName"
-    );
-
-  const sortInput =
-    document.getElementById(
-      "memberSortOrder"
-    );
-
-   const entryTypeInput =
-  document.getElementById(
+  const entryTypeInput = document.getElementById(
     "memberEntryType"
   );
 
-
-  const groupName =
-    groupInput?.value.trim() || "";
-
-  const memberName =
-    memberInput?.value.trim() || "";
-
-  const sortOrder =
-    Number(
-      sortInput?.value || 0
-    );
-
-   const entryType =
-  entryTypeInput?.value ||
-  "member";
-
-
-  /* ------------------------------------------
-     VALIDASI
-     ------------------------------------------ */
+  const groupName = groupInput?.value.trim() || "";
+  const entryType = entryTypeInput?.value || "member";
 
   if (!groupName) {
-
-    alert(
-      "Group belum diisi."
-    );
-
+    alert("Group belum diisi.");
     groupInput?.focus();
-
     return;
-
   }
 
+  const rows = Array.from(
+    document.querySelectorAll(".member-bulk-row")
+  );
 
-  if (!memberName) {
+  const memberDataList = [];
 
-    alert(
-      "Member / Versi belum diisi."
+  for (let i = 0; i < rows.length; i++) {
+
+    const name = rows[i]
+      .querySelector(".member-bulk-name")
+      ?.value.trim() || "";
+
+    const order = Number(
+      rows[i].querySelector(".member-bulk-order")?.value || 0
     );
 
-    memberInput?.focus();
+    if (!name) {
+      alert("Nama pada baris " + (i + 1) + " belum diisi.");
+      rows[i].querySelector(".member-bulk-name")?.focus();
+      return;
+    }
 
-    return;
-
+    memberDataList.push({
+      group_name: groupName,
+      member_name: name,
+      entry_type: entryType,
+      sort_order: order
+    });
   }
 
+  if (!memberDataList.length) {
+    alert("Belum ada nama yang dimasukkan.");
+    return;
+  }
 
-  /* ------------------------------------------
-     DATA YANG DISIMPAN
-     ------------------------------------------ */
+  const saveButton = document.getElementById(
+    "saveMemberButton"
+  );
 
-  const memberData = {
-
-  group_name:
-    groupName,
-
-  member_name:
-    memberName,
-
-  entry_type:
-    entryType,
-
-  sort_order:
-    sortOrder
-
-};
-
+  if (saveButton) {
+    saveButton.disabled = true;
+    saveButton.textContent = "Menyimpan...";
+  }
 
   try {
 
     let result;
 
-
-    /* ----------------------------------------
-       EDIT DATA
-       ---------------------------------------- */
-
     if (member?.id) {
 
-      result =
-        await supabaseClient
-          .from("po_members")
-          .update(
-            memberData
-          )
-          .eq(
-            "id",
-            member.id
-          )
-          .select();
+      result = await supabaseClient
+        .from("po_members")
+        .update(memberDataList[0])
+        .eq("id", member.id)
+        .select();
 
+    } else {
 
-    }
-
-    /* ----------------------------------------
-       TAMBAH DATA BARU
-       ---------------------------------------- */
-
-    else {
-
-      result =
-        await supabaseClient
-          .from("po_members")
-          .insert(
-            memberData
-          )
-          .select();
+      result = await supabaseClient
+        .from("po_members")
+        .insert(memberDataList)
+        .select();
 
     }
-
-
-    /* ----------------------------------------
-       CEK ERROR
-       ---------------------------------------- */
 
     if (result.error) {
-
-      console.error(
-        "Gagal menyimpan member:",
-        result.error
-      );
-
-      alert(
-        "Gagal menyimpan data member.\n\n" +
-        result.error.message
-      );
-
-      return;
-
+      throw result.error;
     }
-
-
-    /* ----------------------------------------
-       BERHASIL
-       ---------------------------------------- */
 
     alert(
       member?.id
         ? "Member berhasil diperbarui."
-        : "Member berhasil ditambahkan."
+        : memberDataList.length +
+          " data berhasil disimpan."
     );
 
-
-    const container =
-      document.getElementById(
-        "memberFormContainer"
-      );
-
+    const container = document.getElementById(
+      "memberFormContainer"
+    );
 
     if (container) {
-
-      container.style.display =
-        "none";
-
+      container.style.display = "none";
       container.innerHTML = "";
-
     }
-
 
     await renderMemberList();
 
-  }
+  } catch (error) {
 
-  catch (error) {
-
-    console.error(
-      "Error saveMember:",
-      error
-    );
+    console.error("Error saveMember:", error);
 
     alert(
-      "Terjadi kesalahan saat menyimpan data."
+      "Gagal menyimpan data member.\n\n" +
+      error.message
     );
 
-  }
+    if (saveButton) {
+      saveButton.disabled = false;
+      saveButton.textContent = member?.id
+        ? "💾 Simpan Perubahan"
+        : "💾 Simpan Semua";
+    }
 
+  }
 }
 
 /* ============================================
