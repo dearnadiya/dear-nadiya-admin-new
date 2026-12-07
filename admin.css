@@ -18896,3 +18896,156 @@ textarea:focus {
     padding-top: 10px !important;
   }
 }
+
+   
+/* =========================================
+   PAYMENT CARD - FIELD LABEL & CUSTOMER
+========================================= */
+
+@media (min-width: 901px) {
+  #paymentsContainer .product-table tbody tr {
+    grid-template-columns:
+      65px
+      minmax(145px, 1fr)
+      minmax(150px, 1.2fr)
+      minmax(125px, .9fr)
+      minmax(115px, .8fr)
+      190px;
+
+    grid-template-areas:
+      "id customer-name product amount status actions"
+      "wa customer-wa version date date actions";
+
+    gap: 12px 14px;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(1) {
+    grid-area: id;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(2) {
+    grid-area: customer-name;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(3) {
+    grid-area: customer-wa;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(4) {
+    grid-area: product;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(5) {
+    grid-area: version;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(6) {
+    grid-area: amount;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(7) {
+    grid-area: date;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(8) {
+    grid-area: status;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) {
+    grid-area: actions;
+  }
+}
+
+/* LABELS */
+#paymentsContainer .product-table tbody td::before {
+  display: block;
+  margin-bottom: 5px;
+  color: #9290a1;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+
+/* ID */
+#paymentsContainer .product-table tbody td:nth-child(1)::before {
+  content: "ID Pembayaran";
+}
+
+/* CUSTOMER NAME */
+#paymentsContainer .product-table tbody td:nth-child(2)::before {
+  content: "Nama Customer";
+}
+
+/* WHATSAPP */
+#paymentsContainer .product-table tbody td:nth-child(3)::before {
+  content: "Nomor WhatsApp";
+}
+
+/* PRODUCT */
+#paymentsContainer .product-table tbody td:nth-child(4)::before {
+  content: "Kode Produk";
+}
+
+/* VERSION */
+#paymentsContainer .product-table tbody td:nth-child(5)::before {
+  content: "Versi";
+}
+
+/* AMOUNT */
+#paymentsContainer .product-table tbody td:nth-child(6)::before {
+  content: "Nominal Transfer";
+}
+
+/* DATE */
+#paymentsContainer .product-table tbody td:nth-child(7)::before {
+  content: "Tanggal Transfer";
+}
+
+/* STATUS */
+#paymentsContainer .product-table tbody td:nth-child(8)::before {
+  content: "Status";
+}
+
+/* ACTION */
+#paymentsContainer .product-table tbody td:nth-child(9)::before {
+  content: "Aksi";
+}
+
+/* Customer name and WhatsApp visually grouped */
+#paymentsContainer .product-table tbody td:nth-child(2),
+#paymentsContainer .product-table tbody td:nth-child(3) {
+  background: #f7faff !important;
+  padding: 9px 10px !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(2) {
+  border-radius: 9px 9px 0 0;
+  padding-bottom: 2px !important;
+}
+
+#paymentsContainer .product-table tbody td:nth-child(3) {
+  border-radius: 0 0 9px 9px;
+  padding-top: 2px !important;
+}
+
+/* Mobile layout */
+@media (max-width: 900px) {
+  #paymentsContainer .product-table tbody tr {
+    grid-template-areas:
+      "id customer"
+      "product version"
+      "amount date"
+      "wa status"
+      "actions actions";
+  }
+
+  #paymentsContainer .product-table tbody td::before {
+    font-size: 10px;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(2),
+  #paymentsContainer .product-table tbody td:nth-child(3) {
+    background: #f7faff !important;
+    padding: 9px !important;
+  }
+}
