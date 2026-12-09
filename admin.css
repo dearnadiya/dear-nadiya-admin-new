@@ -20119,3 +20119,394 @@ textarea:focus {
   }
 
 }
+
+   
+/* =====================================================
+   DEAR NADIYA - REKAP GO DESIGN REFERENCE
+   CATEGORY & TYPE SELECTION
+   ===================================================== */
+
+:root {
+  --dn-serenity: #7898cc;
+  --dn-rose: #e7bfd4;
+  --dn-lilac: #ead8f5;
+  --dn-purple: #552b78;
+  --dn-ink: #302044;
+  --dn-muted: #777087;
+  --dn-border: #e5d9ed;
+}
+
+/* Panel utama */
+#pageContent:has(#recapTypeButtons) > .panel {
+  padding: 24px !important;
+  border: 1px solid #eee4f3 !important;
+  border-radius: 24px !important;
+  background: #fffaff !important;
+  box-shadow: 0 5px 22px rgba(90, 55, 120, .06) !important;
+}
+
+/* Header halaman */
+#pageContent:has(#recapTypeButtons) .panel-header {
+  align-items: center !important;
+  margin-bottom: 16px !important;
+}
+
+#pageContent:has(#recapTypeButtons) .panel-header h2 {
+  color: var(--dn-purple) !important;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+}
+
+#pageContent:has(#recapTypeButtons) .panel-header p {
+  color: var(--dn-muted) !important;
+  font-size: 15px !important;
+}
+
+/* Banner */
+#recapLandingBanner {
+  width: 100% !important;
+  margin: 14px 0 16px !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+}
+
+#recapLandingBanner img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* =====================================================
+   PILIHAN JENIS REKAP
+   ===================================================== */
+
+#recapTypeButtons {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 14px 0 22px !important;
+}
+
+#recapTypeButtons button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  min-height: 76px !important;
+  padding: 12px 8px !important;
+  border: 1px solid #e8ddeb !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  color: var(--dn-ink) !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  box-shadow: 0 3px 8px rgba(75, 45, 100, .05) !important;
+  transition: .2s ease !important;
+}
+
+#recapTypeButtons button.active {
+  background: #f1ddfa !important;
+  border: 2px solid #c68ce0 !important;
+  color: var(--dn-purple) !important;
+  box-shadow: 0 4px 12px rgba(150, 95, 190, .12) !important;
+}
+
+/* =====================================================
+   HEADER KATEGORI
+   ===================================================== */
+
+#recapCategoryContainer {
+  width: 100% !important;
+  padding: 0 !important;
+  margin-top: 12px !important;
+  box-sizing: border-box !important;
+}
+
+#recapCategoryContainer .recap-navigation {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+  padding: 4px 8px !important;
+}
+
+#recapCategoryContainer .recap-current-title {
+  order: 1 !important;
+  flex: 1 !important;
+  margin: 0 !important;
+  color: var(--dn-purple) !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+}
+
+#recapCategoryContainer .recap-back-button {
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  padding: 10px 18px !important;
+  border: 1px solid #e4d5ed !important;
+  border-radius: 30px !important;
+  background: #fff !important;
+  color: var(--dn-purple) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 7px rgba(70, 40, 90, .07) !important;
+}
+
+/* =====================================================
+   GRID KATEGORI - DESKTOP 4 KOLOM
+   ===================================================== */
+
+#recapCategoryContainer .recap-category-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 14px 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+#recapCategoryContainer .recap-category-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  padding: 10px !important;
+  border: 1px solid var(--dn-border) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #fffaff, #f8f2fc) !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 3px 9px rgba(80, 45, 110, .04) !important;
+}
+
+/* Kartu kategori */
+#recapCategoryContainer .recap-category-card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 104px !important;
+  height: auto !important;
+  padding: 5px 24px 8px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: var(--dn-ink) !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+
+#recapCategoryContainer .recap-category-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 36px !important;
+  margin: 0 0 5px !important;
+  font-size: 31px !important;
+  line-height: 1 !important;
+}
+
+#recapCategoryContainer .recap-category-name {
+  width: 100% !important;
+  color: var(--dn-ink) !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Panah kategori */
+#recapCategoryContainer .recap-category-arrow {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 30px !important;
+  border: 1px solid #e5d5ed !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  color: var(--dn-purple) !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+}
+
+/* Tombol edit dan hapus */
+#recapCategoryContainer .recap-category-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+
+#recapCategoryContainer .recap-category-actions button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  padding: 6px 5px !important;
+  border: 1px solid #e8ddeb !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  color: var(--dn-ink) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+
+/* Tambah kategori */
+#recapCategoryContainer #addRecapCategoryButton {
+  width: 100% !important;
+  min-height: 46px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--dn-purple) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+   ===================================================== */
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  #recapTypeButtons {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #recapCategoryContainer .recap-category-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+  #pageContent:has(#recapTypeButtons) > .panel {
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  #pageContent:has(#recapTypeButtons) .panel-header {
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  #pageContent:has(#recapTypeButtons) .panel-header h2 {
+    font-size: 24px !important;
+  }
+
+  #recapLandingBanner {
+    margin: 12px 0 !important;
+    border-radius: 14px !important;
+  }
+
+  /* Jenis rekap bisa digeser horizontal */
+  #recapTypeButtons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 9px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 4px 2px 12px !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #recapTypeButtons::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  #recapTypeButtons button {
+    flex: 0 0 145px !important;
+    width: 145px !important;
+    min-width: 145px !important;
+    min-height: 68px !important;
+    font-size: 13px !important;
+  }
+
+  /* Header kategori */
+  #recapCategoryContainer .recap-navigation {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    padding: 4px 2px !important;
+  }
+
+  #recapCategoryContainer .recap-current-title {
+    font-size: 20px !important;
+  }
+
+  #recapCategoryContainer .recap-back-button {
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+
+  /* Dua kartu kategori per baris di ponsel */
+  #recapCategoryContainer .recap-category-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    overflow: visible !important;
+  }
+
+  #recapCategoryContainer .recap-category-wrapper {
+    padding: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  #recapCategoryContainer .recap-category-card {
+    min-height: 100px !important;
+    padding: 5px 22px 8px !important;
+  }
+
+  #recapCategoryContainer .recap-category-icon {
+    min-height: 30px !important;
+    font-size: 26px !important;
+  }
+
+  #recapCategoryContainer .recap-category-name {
+    font-size: 12px !important;
+  }
+
+  #recapCategoryContainer .recap-category-arrow {
+    width: 28px !important;
+    height: 25px !important;
+    font-size: 16px !important;
+  }
+
+  #recapCategoryContainer .recap-category-actions {
+    gap: 5px !important;
+  }
+
+  #recapCategoryContainer .recap-category-actions button {
+    min-height: 32px !important;
+    font-size: 10px !important;
+  }
+
+  #recapCategoryContainer #addRecapCategoryButton {
+    min-height: 44px !important;
+    font-size: 13px !important;
+  }
+}
