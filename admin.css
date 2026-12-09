@@ -6951,7 +6951,7 @@ a {
 
     box-sizing: border-box !important;
 
-    background: #fff !important;
+    background: #F8E5EF !important;
 
     border: none !important;
   }
@@ -20511,31 +20511,31 @@ textarea:focus {
   }
 }
 
-   
 /* ==========================================
    REKAP GO - ROSE QUARTZ BATCH CARD
    ========================================== */
 
-/* Warna dasar setiap kotak/baris batch */
-#recapCarouselTrack .recap-batch-card {
+/* Warna dasar setiap kartu/baris batch */
+#recapListContainer .recap-batch-card {
   background: #F8E5EF !important;
-  border-bottom: 1px solid #EBC8D9 !important;
+  border: 1px solid #EBC8D9 !important;
+  border-radius: 14px !important;
   transition: background .2s ease !important;
 }
 
+/* Pastikan area header batch ikut Rose Quartz */
+#recapListContainer .recap-batch-card .recap-batch-header {
+  background: #F8E5EF !important;
+}
+
 /* Efek saat diarahkan kursor */
-#recapCarouselTrack .recap-batch-card:hover {
+#recapListContainer .recap-batch-card:hover,
+#recapListContainer .recap-batch-card:hover .recap-batch-header {
   background: #F2D6E4 !important;
 }
 
-/* Header daftar batch */
-#recapCarouselTrack .recap-batch-table-header {
+/* Header tabel daftar batch */
+#recapListContainer .recap-batch-table-header {
   background: #F1D4E3 !important;
   border-bottom: 1px solid #E5BBD0 !important;
-}
-
-/* Garis pemisah kolom */
-#recapCarouselTrack .recap-batch-table-name,
-#recapCarouselTrack .recap-batch-table-arrow {
-  border-color: #E8C5D7 !important;
 }
