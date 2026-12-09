@@ -20510,3 +20510,32 @@ textarea:focus {
     font-size: 13px !important;
   }
 }
+
+   
+/* ==========================================
+   REKAP GO - ROSE QUARTZ BATCH CARD
+   ========================================== */
+
+/* Warna dasar setiap kotak/baris batch */
+#recapCarouselTrack .recap-batch-card {
+  background: #F8E5EF !important;
+  border-bottom: 1px solid #EBC8D9 !important;
+  transition: background .2s ease !important;
+}
+
+/* Efek saat diarahkan kursor */
+#recapCarouselTrack .recap-batch-card:hover {
+  background: #F2D6E4 !important;
+}
+
+/* Header daftar batch */
+#recapCarouselTrack .recap-batch-table-header {
+  background: #F1D4E3 !important;
+  border-bottom: 1px solid #E5BBD0 !important;
+}
+
+/* Garis pemisah kolom */
+#recapCarouselTrack .recap-batch-table-name,
+#recapCarouselTrack .recap-batch-table-arrow {
+  border-color: #E8C5D7 !important;
+}
