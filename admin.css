@@ -19988,3 +19988,134 @@ textarea:focus {
   }
 
 }
+
+   
+/* ==========================================
+   FIX PEMBAYARAN MULTI BARANG / MULTI BATCH
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  #paymentsContainer,
+  #paymentsContainer .product-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  #paymentsContainer .product-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border: 0 !important;
+  }
+
+  #paymentsContainer .product-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  #paymentsContainer .product-table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    gap: 0 !important;
+  }
+
+  #paymentsContainer .product-table tbody tr td {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 9px 8px !important;
+    margin: 0 !important;
+    gap: 5px !important;
+    text-align: left !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf0f6 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  /* Label informasi */
+  #paymentsContainer .product-table tbody td::before {
+    display: block !important;
+    width: 100% !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    color: #8990a1 !important;
+    white-space: normal !important;
+  }
+
+  /* Nilai informasi */
+  #paymentsContainer .product-table tbody td {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    color: #625b70 !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    white-space: normal !important;
+  }
+
+  /* Kode produk dan versi multi item */
+  #paymentsContainer .product-table tbody td:nth-child(4),
+  #paymentsContainer .product-table tbody td:nth-child(5) {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    background: #faf7fc !important;
+    border-radius: 9px !important;
+    margin-top: 5px !important;
+  }
+
+  /* Nominal */
+  #paymentsContainer .product-table tbody td:nth-child(6) {
+    color: #a46591 !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+  }
+
+  /* Status */
+  #paymentsContainer .product-table tbody td:nth-child(8) {
+    border-bottom: 1px solid #eee7f1 !important;
+  }
+
+  /* Aksi */
+  #paymentsContainer .product-table tbody td:nth-child(9) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    padding: 13px 0 2px !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9)::before {
+    content: "Aksi" !important;
+    text-align: center !important;
+    margin-bottom: 4px !important;
+  }
+
+  #paymentsContainer .product-table tbody td:nth-child(9) button {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+}
