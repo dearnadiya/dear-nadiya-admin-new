@@ -21041,3 +21041,115 @@ textarea:focus {
     flex: 1 1 auto !important;
   }
 }
+
+   
+/* =========================================
+   DEAR NADIYA — COMPACT BATCH FORMS
+   DESKTOP ONLY — MOBILE TETAP
+   ========================================= */
+
+@media (min-width: 901px) {
+
+  /* Area ketiga form */
+  #recapFormContainer .recap-form,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form {
+    padding: 20px 22px !important;
+    border-radius: 18px;
+  }
+
+  /* Judul dan deskripsi */
+  #recapFormContainer .recap-form h2,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  #recapFormContainer .recap-form p,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Input dibuat 3 kolom */
+  #recapFormContainer .recap-form .form-grid,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form .form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px 14px !important;
+  }
+
+  /* Jarak antar input */
+  #recapFormContainer .recap-form .form-group,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+  }
+
+  /* Label */
+  #recapFormContainer .recap-form .form-group label,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form .form-group label {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  /* Ukuran input */
+  #recapFormContainer .recap-form input,
+  #recapFormContainer .recap-form select,
+  #recapFormContainer .recap-form textarea,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form input,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form select,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form textarea {
+    padding: 9px 11px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  /* Area daftar barang */
+  #recapFormContainer .recap-form .batch-item {
+    padding: 13px;
+    margin-top: 10px;
+    border-radius: 13px;
+  }
+
+  #recapFormContainer .recap-form .batch-item-header {
+    margin-bottom: 9px;
+  }
+
+  /* Tombol tambah barang */
+  #recapFormContainer .recap-form #addBatchItemButton {
+    padding: 9px 13px;
+    font-size: 12px;
+    margin-top: 12px;
+  }
+
+  /* Tombol aksi */
+  #recapFormContainer .recap-form .form-actions,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form .form-actions {
+    margin-top: 15px;
+    gap: 9px;
+  }
+
+  #recapFormContainer .recap-form .form-actions button,
+  #recapListContainer
+  .edit-batch-inline-container .recap-form .form-actions button {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  /* Pesan informasi */
+  #recapFormContainer .recap-form [id$="Message"],
+  #recapListContainer
+  .edit-batch-inline-container .recap-form [id$="Message"] {
+    margin-top: 9px;
+    font-size: 12px;
+  }
+}
