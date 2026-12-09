@@ -21043,113 +21043,213 @@ textarea:focus {
 }
 
    
+
 /* =========================================
-   DEAR NADIYA — COMPACT BATCH FORMS
-   DESKTOP ONLY — MOBILE TETAP
+   DEAR NADIYA — COMPACT RECAP FORMS
+   Berlaku untuk:
+   1. Tambah Rekap GO
+   2. Edit Batch
+   3. Tambah Member / Versi
    ========================================= */
 
-@media (min-width: 901px) {
+@media (min-width: 768px) {
 
-  /* Area ketiga form */
+  /* PANEL UTAMA KETIGA FORM */
   #recapFormContainer .recap-form,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form {
-    padding: 20px 22px !important;
-    border-radius: 18px;
+  #recapListContainer .edit-batch-inline-container .recap-form {
+    padding: 18px 22px !important;
+    border-radius: 15px !important;
+    box-sizing: border-box;
   }
 
-  /* Judul dan deskripsi */
-  #recapFormContainer .recap-form h2,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form h2 {
-    font-size: 20px;
-    margin-bottom: 5px;
+  #recapFormContainer .recap-form > h3,
+  #recapListContainer .edit-batch-inline-container .recap-form > h3 {
+    margin: 0 0 8px !important;
+    font-size: 18px !important;
   }
 
-  #recapFormContainer .recap-form p,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form p {
-    font-size: 13px;
-    line-height: 1.45;
+  #recapFormContainer .recap-form > p,
+  #recapListContainer .edit-batch-inline-container .recap-form > p {
+    margin: 5px 0 12px !important;
+    font-size: 12px !important;
   }
 
-  /* Input dibuat 3 kolom */
-  #recapFormContainer .recap-form .form-grid,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form .form-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 12px 14px !important;
+  /* LABEL */
+  #recapFormContainer .recap-form label,
+  #recapListContainer .edit-batch-inline-container .recap-form label {
+    display: block;
+    margin: 9px 0 4px !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    color: #607f91;
   }
 
-  /* Jarak antar input */
-  #recapFormContainer .recap-form .form-group,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form .form-group {
-    margin-bottom: 0;
-    min-width: 0;
-  }
-
-  /* Label */
-  #recapFormContainer .recap-form .form-group label,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form .form-group label {
-    font-size: 12px;
-    margin-bottom: 5px;
-  }
-
-  /* Ukuran input */
-  #recapFormContainer .recap-form input,
+  /* INPUT, SELECT, TEXTAREA */
+  #recapFormContainer .recap-form input:not([type="hidden"]),
   #recapFormContainer .recap-form select,
   #recapFormContainer .recap-form textarea,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form input,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form select,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form textarea {
-    padding: 9px 11px;
-    font-size: 13px;
-    border-radius: 9px;
+  #recapListContainer .edit-batch-inline-container .recap-form input:not([type="hidden"]),
+  #recapListContainer .edit-batch-inline-container .recap-form select,
+  #recapListContainer .edit-batch-inline-container .recap-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px 10px !important;
+    box-sizing: border-box;
+    border: 1px solid #d8e3e9;
+    border-radius: 8px;
+    font-size: 12px !important;
+    background: #fff;
   }
 
-  /* Area daftar barang */
-  #recapFormContainer .recap-form .batch-item {
-    padding: 13px;
-    margin-top: 10px;
-    border-radius: 13px;
+  #recapFormContainer .recap-form input:focus,
+  #recapFormContainer .recap-form select:focus,
+  #recapListContainer .edit-batch-inline-container .recap-form input:focus,
+  #recapListContainer .edit-batch-inline-container .recap-form select:focus {
+    outline: none;
+    border-color: #9bbdce;
+    box-shadow: 0 0 0 3px rgba(175, 203, 217, .22);
   }
 
-  #recapFormContainer .recap-form .batch-item-header {
-    margin-bottom: 9px;
-  }
-
-  /* Tombol tambah barang */
-  #recapFormContainer .recap-form #addBatchItemButton {
-    padding: 9px 13px;
-    font-size: 12px;
+  /* FORM TAMBAH REKAP GO */
+  #recapFormContainer #batchRecapForm {
     margin-top: 12px;
   }
 
-  /* Tombol aksi */
+  #recapFormContainer #batchRecapForm > hr,
+  #recapFormContainer .recap-form > hr {
+    margin: 14px 0 !important;
+    border: 0;
+    border-top: 1px solid #e7edf0;
+  }
+
+  #recapFormContainer #batchRecapForm h3 {
+    margin: 10px 0 6px !important;
+    font-size: 15px !important;
+  }
+
+  #recapFormContainer #batchRecapForm small,
+  #recapListContainer .edit-batch-inline-container .recap-form small {
+    display: block;
+    margin: 5px 0 9px;
+    font-size: 11px !important;
+    line-height: 1.5;
+    color: #82939c;
+  }
+
+  /* FORM EDIT BATCH */
+  #recapListContainer .edit-batch-inline-container .recap-form form {
+    margin-top: 12px;
+  }
+
+  /* FORM TAMBAH MEMBER / VERSI */
+  #recapFormContainer .recap-form .form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 12px !important;
+    margin: 12px 0;
+  }
+
+  #recapFormContainer .recap-form .form-grid .form-group {
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  #recapFormContainer .recap-form .form-grid label {
+    margin-top: 0 !important;
+  }
+
+  /* KARTU CUSTOMER / MEMBER */
+  #recapFormContainer .recap-form .batch-item {
+    margin: 12px 0 !important;
+    padding: 13px !important;
+    border: 1px solid #e4dce8 !important;
+    border-radius: 12px !important;
+    background: #fcfaff;
+    box-sizing: border-box;
+  }
+
+  #recapFormContainer .recap-form .batch-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px !important;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee6f0;
+  }
+
+  #recapFormContainer .recap-form .batch-item-header strong {
+    font-size: 12px;
+    color: #66899d;
+  }
+
+  #recapFormContainer .recap-form .batch-item label {
+    margin-top: 7px !important;
+  }
+
+  #recapFormContainer .recap-form .batch-item input,
+  #recapFormContainer .recap-form .batch-item select {
+    min-height: 34px;
+  }
+
+  /* TOMBOL TAMBAH ITEM */
+  #recapFormContainer .recap-form #addBatchItemButton,
+  #recapFormContainer .recap-form #addRecapMemberItemButton {
+    margin-top: 9px;
+    padding: 9px 14px !important;
+    font-size: 12px !important;
+    border-radius: 9px;
+  }
+
+  /* AREA TOMBOL SIMPAN DAN BATAL */
   #recapFormContainer .recap-form .form-actions,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form .form-actions {
-    margin-top: 15px;
+  #recapListContainer .edit-batch-inline-container .recap-form .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     gap: 9px;
+    margin-top: 15px !important;
+    flex-wrap: wrap;
   }
 
   #recapFormContainer .recap-form .form-actions button,
-  #recapListContainer
-  .edit-batch-inline-container .recap-form .form-actions button {
-    padding: 10px 16px;
-    font-size: 13px;
+  #recapListContainer .edit-batch-inline-container .recap-form .form-actions button {
+    min-height: 35px;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    border-radius: 9px;
   }
 
-  /* Pesan informasi */
-  #recapFormContainer .recap-form [id$="Message"],
-  #recapListContainer
-  .edit-batch-inline-container .recap-form [id$="Message"] {
-    margin-top: 9px;
+  /* WARNA TOMBOL */
+  #recapFormContainer .recap-form .primary-button,
+  #recapListContainer .edit-batch-inline-container .recap-form .primary-button {
+    background: #a9c8d8;
+    border-color: #a9c8d8;
+    color: #304d5c;
+  }
+
+  #recapFormContainer .recap-form .secondary-button,
+  #recapListContainer .edit-batch-inline-container .recap-form .secondary-button {
+    background: #f3e4e8;
+    border-color: #e9c0ca;
+    color: #956d79;
+  }
+
+  /* PESAN STATUS */
+  #recapFormContainer .recap-form #batchFormMessage,
+  #recapFormContainer .recap-form #addRecapMemberMessage,
+  #recapListContainer .edit-batch-inline-container .recap-form #editBatchHeaderMessage {
     font-size: 12px;
+    margin-top: 10px;
+  }
+
+}
+
+/* LAYAR DESKTOP LEBAR */
+@media (min-width: 1100px) {
+  #recapFormContainer .recap-form,
+  #recapListContainer .edit-batch-inline-container .recap-form {
+    padding: 22px 26px !important;
   }
 }
