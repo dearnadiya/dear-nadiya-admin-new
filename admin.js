@@ -19537,11 +19537,20 @@ function loadRecap() {
     ➕ Tambah Rekap
   </button>
 </div>
+</div>
 
       <!-- =====================================
            TYPE REKAP
            ===================================== -->
 
+      <!-- BANNER REKAP GO -->
+<div class="recap-landing-banner" id="recapLandingBanner">
+  <img
+    src="mascot-rekap.png"
+    alt="Rekap GO Dear Nadiya"
+    class="recap-landing-image"
+  >
+</div>
       <div
         class="recap-category-buttons"
         id="recapTypeButtons"
@@ -19579,11 +19588,11 @@ function loadRecap() {
           📦 Rekap Jastip
         </button>
 
-        <button
+  <button
   type="button"
   data-recap-type="Reseller"
 >
-  🛍️ Rekap Jajan Bareng
+  🎀 Rekap Jajan Barang
 </button>
 
       </div>
@@ -20086,11 +20095,15 @@ function showRecapTypeSelection() {
 
 
   if (typeContainer) {
+  typeContainer.style.display = "grid";
+}
 
-    typeContainer.style.display =
-      "flex";
+const landingBanner =
+  document.getElementById("recapLandingBanner");
 
-  }
+if (landingBanner) {
+  landingBanner.style.display = "flex";
+}
 
 
   if (categoryContainer) {
@@ -20165,10 +20178,17 @@ function showRecapCategories(recapType) {
 
   container.style.display = "block";
 
-  if (typeContainer) {
-    typeContainer.style.display = "none";
-  }
+if (typeContainer) {
+  typeContainer.style.display = "none";
+}
 
+const landingBanner =
+  document.getElementById("recapLandingBanner");
+
+if (landingBanner) {
+  landingBanner.style.display = "none";
+}
+   
   if (listContainer) {
     listContainer.style.display = "none";
     listContainer.innerHTML = "";
@@ -20232,19 +20252,26 @@ function showRecapCategories(recapType) {
         </button>
 
         <h3 class="recap-current-title">
-          ${
-            recapType === "Treasure"
-              ? "💎"
-              : recapType === "Multi Group"
-                ? "👥"
-                : recapType === "Tabungan"
-                  ? "💰"
-                  : "📦"
-          }
+          
+${
+  recapType === "Treasure"
+    ? "💎"
+    : recapType === "Multi Group"
+      ? "👥"
+      : recapType === "Tabungan"
+        ? "💰"
+        : recapType === "Jastip"
+          ? "📦"
+          : recapType === "Reseller"
+            ? "🎀"
+            : "📦"
+}
 
-          Rekap ${escapeHTML(
-            recapType
-          )}
+Rekap ${
+  recapType === "Reseller"
+    ? "Jajan Barang"
+    : escapeHTML(recapType)
+}
         </h3>
 
       </div>
@@ -20367,40 +20394,16 @@ function showRecapCategories(recapType) {
        ========================================== */
 
     const backTypeButton =
-      document.getElementById(
-        "recapBackType"
-      );
+  document.getElementById("recapBackType");
 
-    if (backTypeButton) {
-
-      backTypeButton.addEventListener(
-        "click",
-        function() {
-
-          container.style.display =
-            "none";
-
-          container.innerHTML =
-            "";
-
-          if (listContainer) {
-            listContainer.style.display =
-              "none";
-
-            listContainer.innerHTML =
-              "";
-          }
-
-          if (typeContainer) {
-            typeContainer.style.display =
-              "grid";
-          }
-
-        }
-      );
-
+if (backTypeButton) {
+  backTypeButton.addEventListener(
+    "click",
+    function() {
+      showRecapTypeSelection();
     }
-
+  );
+}
 
     /* ==========================================
        KLIK KATEGORI
