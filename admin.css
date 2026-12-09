@@ -20539,3 +20539,505 @@ textarea:focus {
   background: #F1D4E3 !important;
   border-bottom: 1px solid #E5BBD0 !important;
 }
+
+   
+/* =========================================================
+   DEAR NADIYA — BATCH FORM BEAUTIFICATION
+   Khusus:
+   1. Tambah Batch Baru
+   2. Edit Batch
+   3. Tambah Member / Versi
+
+   CSS ONLY — tidak mengubah fungsi JavaScript.
+   ========================================================= */
+
+/* PALETTE KHUSUS FORM */
+:root {
+  --dn-form-serenity: #AFCBD9;
+  --dn-form-serenity-dark: #66899D;
+  --dn-form-rose: #E9C0CA;
+  --dn-form-rose-dark: #A87583;
+  --dn-form-lilac: #D9CFE8;
+  --dn-form-text: #526471;
+  --dn-form-muted: #8996A0;
+  --dn-form-border: #E5EBEF;
+  --dn-form-white: #FFFFFF;
+  --dn-form-bg: #F8FBFD;
+}
+
+/* =========================================================
+   1. PANEL FORM UTAMA
+   ========================================================= */
+
+#recapFormContainer .recap-form,
+#recapListContainer .edit-batch-inline-container .recap-form {
+  position: relative !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+
+  padding: 28px !important;
+  margin: 16px 0 !important;
+
+  border: 1px solid #DCE8ED !important;
+  border-radius: 20px !important;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(217,207,232,.30),
+      transparent 32%
+    ),
+    linear-gradient(
+      145deg,
+      #FFFFFF,
+      #F8FBFD
+    ) !important;
+
+  box-shadow:
+    0 8px 25px rgba(102,137,157,.09) !important;
+
+  color: var(--dn-form-text) !important;
+}
+
+/* Aksen warna bagian atas */
+#recapFormContainer .recap-form::before,
+#recapListContainer .edit-batch-inline-container .recap-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 5px;
+
+  border-radius: 0 0 10px 10px;
+
+  background: linear-gradient(
+    90deg,
+    var(--dn-form-serenity),
+    var(--dn-form-rose),
+    var(--dn-form-lilac)
+  );
+}
+
+/* =========================================================
+   2. JUDUL DAN DESKRIPSI
+   ========================================================= */
+
+#recapFormContainer .recap-form h3,
+#recapListContainer .edit-batch-inline-container .recap-form h3 {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+
+  color: var(--dn-form-serenity-dark) !important;
+
+  font-size: 20px !important;
+  font-weight: 750 !important;
+  line-height: 1.4 !important;
+}
+
+#recapFormContainer .recap-form p,
+#recapListContainer .edit-batch-inline-container .recap-form p {
+  color: var(--dn-form-muted) !important;
+
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+#recapFormContainer .recap-form p strong,
+#recapListContainer .edit-batch-inline-container .recap-form p strong {
+  color: var(--dn-form-rose-dark) !important;
+}
+
+/* =========================================================
+   3. LABEL
+   ========================================================= */
+
+#recapFormContainer .recap-form label,
+#recapListContainer .edit-batch-inline-container .recap-form label {
+  display: block !important;
+
+  margin-top: 13px !important;
+  margin-bottom: 6px !important;
+
+  color: #667C89 !important;
+
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+/* =========================================================
+   4. INPUT, SELECT, TEXTAREA
+   ========================================================= */
+
+#recapFormContainer .recap-form input:not([type="checkbox"]):not([type="radio"]),
+#recapFormContainer .recap-form select,
+#recapFormContainer .recap-form textarea,
+#recapListContainer .edit-batch-inline-container .recap-form input:not([type="checkbox"]):not([type="radio"]),
+#recapListContainer .edit-batch-inline-container .recap-form select,
+#recapListContainer .edit-batch-inline-container .recap-form textarea {
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+
+  min-height: 44px !important;
+  height: auto !important;
+
+  box-sizing: border-box !important;
+
+  padding: 11px 13px !important;
+
+  border: 1px solid #DCE6EC !important;
+  border-radius: 11px !important;
+
+  background: #FFFFFF !important;
+  color: var(--dn-form-text) !important;
+
+  font-family: inherit !important;
+  font-size: 14px !important;
+
+  outline: none !important;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease !important;
+}
+
+/* Focus */
+#recapFormContainer .recap-form input:focus,
+#recapFormContainer .recap-form select:focus,
+#recapFormContainer .recap-form textarea:focus,
+#recapListContainer .edit-batch-inline-container .recap-form input:focus,
+#recapListContainer .edit-batch-inline-container .recap-form select:focus,
+#recapListContainer .edit-batch-inline-container .recap-form textarea:focus {
+  border-color: var(--dn-form-serenity-dark) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(175,203,217,.30) !important;
+
+  background: #FCFEFF !important;
+}
+
+/* Placeholder */
+#recapFormContainer .recap-form input::placeholder,
+#recapFormContainer .recap-form textarea::placeholder,
+#recapListContainer .edit-batch-inline-container .recap-form input::placeholder,
+#recapListContainer .edit-batch-inline-container .recap-form textarea::placeholder {
+  color: #AAB5BC !important;
+}
+
+/* Input disabled */
+#recapFormContainer .recap-form input:disabled,
+#recapListContainer .edit-batch-inline-container .recap-form input:disabled {
+  background: #F0F5F7 !important;
+  color: #84939D !important;
+  cursor: not-allowed;
+}
+
+/* Textarea */
+#recapFormContainer .recap-form textarea,
+#recapListContainer .edit-batch-inline-container .recap-form textarea {
+  min-height: 85px !important;
+  resize: vertical !important;
+}
+
+/* Checkbox dan radio tetap proporsional */
+#recapFormContainer .recap-form input[type="checkbox"],
+#recapFormContainer .recap-form input[type="radio"],
+#recapListContainer .edit-batch-inline-container .recap-form input[type="checkbox"],
+#recapListContainer .edit-batch-inline-container .recap-form input[type="radio"] {
+  width: auto !important;
+  min-height: auto !important;
+  height: auto !important;
+  accent-color: var(--dn-form-serenity-dark);
+}
+
+/* =========================================================
+   5. GRID INFORMASI BATCH
+   ========================================================= */
+
+#recapFormContainer .recap-form .form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+  gap: 14px !important;
+  align-items: start !important;
+
+  margin: 18px 0 !important;
+}
+
+#recapFormContainer .recap-form .form-group {
+  min-width: 0 !important;
+}
+
+/* =========================================================
+   6. PEMISAH DAN KETERANGAN
+   ========================================================= */
+
+#recapFormContainer .recap-form hr,
+#recapListContainer .edit-batch-inline-container .recap-form hr {
+  border: 0 !important;
+  border-top: 1px solid #E7EEF1 !important;
+
+  margin: 22px 0 !important;
+}
+
+#recapFormContainer .recap-form small,
+#recapListContainer .edit-batch-inline-container .recap-form small {
+  display: block !important;
+
+  margin-top: 6px !important;
+
+  color: var(--dn-form-muted) !important;
+
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+
+/* =========================================================
+   7. KARTU MEMBER / VERSI
+   ========================================================= */
+
+#recapFormContainer .recap-form .batch-item,
+#recapListContainer .edit-batch-inline-container .recap-form .batch-item {
+  position: relative !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  box-sizing: border-box !important;
+
+  padding: 18px !important;
+  margin: 14px 0 !important;
+
+  border: 1px solid #E5DDEB !important;
+  border-radius: 16px !important;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #FBF8FC
+  ) !important;
+
+  box-shadow:
+    0 4px 14px rgba(102,137,157,.06) !important;
+}
+
+/* Header kartu member */
+#recapFormContainer .recap-form .batch-item-header,
+#recapListContainer .edit-batch-inline-container .recap-form .batch-item-header {
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+
+  margin-bottom: 12px !important;
+  padding-bottom: 10px !important;
+
+  border-bottom: 1px solid #EDF0F3 !important;
+}
+
+#recapFormContainer .recap-form .batch-item-header strong,
+#recapFormContainer .recap-form .batch-item-header h4,
+#recapListContainer .edit-batch-inline-container .recap-form .batch-item-header strong,
+#recapListContainer .edit-batch-inline-container .recap-form .batch-item-header h4 {
+  color: var(--dn-form-serenity-dark) !important;
+
+  font-size: 14px !important;
+  font-weight: 750 !important;
+}
+
+/* Area harga dan pembayaran */
+#recapFormContainer .recap-form .different-price-fields,
+#recapFormContainer .recap-form .batch-payment-fields,
+#recapListContainer .edit-batch-inline-container .recap-form .different-price-fields,
+#recapListContainer .edit-batch-inline-container .recap-form .batch-payment-fields {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Tombol hapus member */
+#recapFormContainer .recap-form .remove-batch-item,
+#recapListContainer .edit-batch-inline-container .recap-form .remove-batch-item {
+  min-height: 34px !important;
+
+  padding: 7px 12px !important;
+
+  border: 1px solid #F0D5DE !important;
+  border-radius: 9px !important;
+
+  background: #FFF3F5 !important;
+  color: #A87583 !important;
+
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* =========================================================
+   8. TOMBOL TAMBAH MEMBER / VERSI
+   ========================================================= */
+
+#recapFormContainer .recap-form #addBatchItemButton {
+  width: 100% !important;
+  min-height: 46px !important;
+
+  margin-top: 14px !important;
+
+  border: 1px dashed #9EBCCB !important;
+  border-radius: 12px !important;
+
+  background: #F0F7FA !important;
+  color: #66899D !important;
+
+  font-weight: 750 !important;
+}
+
+/* =========================================================
+   9. TOMBOL SIMPAN DAN BATAL
+   ========================================================= */
+
+#recapFormContainer .recap-form .form-actions,
+#recapListContainer .edit-batch-inline-container .recap-form .form-actions {
+  display: flex !important;
+
+  flex-wrap: wrap !important;
+  gap: 11px !important;
+
+  margin-top: 22px !important;
+}
+
+#recapFormContainer .recap-form .form-actions button,
+#recapListContainer .edit-batch-inline-container .recap-form .form-actions button {
+  min-height: 44px !important;
+
+  padding: 11px 18px !important;
+
+  border-radius: 11px !important;
+
+  font-size: 13px !important;
+  font-weight: 750 !important;
+
+  transition: .2s ease !important;
+}
+
+/* Simpan */
+#recapFormContainer .recap-form .form-actions .primary-button,
+#recapListContainer .edit-batch-inline-container .recap-form .form-actions .primary-button {
+  flex: 1 1 180px !important;
+
+  border: 0 !important;
+
+  background: linear-gradient(
+    110deg,
+    #AFCBD9,
+    #C9DFE8
+  ) !important;
+
+  color: #405C6C !important;
+
+  box-shadow:
+    0 4px 12px rgba(102,137,157,.16) !important;
+}
+
+/* Batal */
+#recapFormContainer .recap-form .form-actions button:not(.primary-button),
+#recapListContainer .edit-batch-inline-container .recap-form .form-actions button:not(.primary-button) {
+  border: 1px solid #EAD4DC !important;
+
+  background: #FBF0F3 !important;
+  color: #A87583 !important;
+}
+
+/* Hover */
+#recapFormContainer .recap-form .form-actions button:hover,
+#recapListContainer .edit-batch-inline-container .recap-form .form-actions button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+/* =========================================================
+   10. PESAN FORM
+   ========================================================= */
+
+#recapFormContainer .recap-form #batchFormMessage,
+#recapFormContainer .recap-form #addRecapMemberMessage,
+#recapListContainer .edit-batch-inline-container .recap-form #editBatchHeaderMessage {
+  margin-top: 14px !important;
+
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+
+  overflow-wrap: anywhere !important;
+}
+
+/* =========================================================
+   11. RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  #recapFormContainer .recap-form,
+  #recapListContainer .edit-batch-inline-container .recap-form {
+    padding: 22px !important;
+  }
+}
+
+/* =========================================================
+   12. RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  #recapFormContainer .recap-form,
+  #recapListContainer .edit-batch-inline-container .recap-form {
+    padding: 17px !important;
+    border-radius: 16px !important;
+  }
+
+  #recapFormContainer .recap-form h3,
+  #recapListContainer .edit-batch-inline-container .recap-form h3 {
+    font-size: 18px !important;
+  }
+
+  /* Informasi batch satu kolom */
+  #recapFormContainer .recap-form .form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Kartu member */
+  #recapFormContainer .recap-form .batch-item,
+  #recapListContainer .edit-batch-inline-container .recap-form .batch-item {
+    padding: 13px !important;
+    border-radius: 13px !important;
+  }
+
+  /* Input nyaman disentuh */
+  #recapFormContainer .recap-form input:not([type="checkbox"]):not([type="radio"]),
+  #recapFormContainer .recap-form select,
+  #recapFormContainer .recap-form textarea,
+  #recapListContainer .edit-batch-inline-container .recap-form input:not([type="checkbox"]):not([type="radio"]),
+  #recapListContainer .edit-batch-inline-container .recap-form select,
+  #recapListContainer .edit-batch-inline-container .recap-form textarea {
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  /* Tombol bertumpuk */
+  #recapFormContainer .recap-form .form-actions,
+  #recapListContainer .edit-batch-inline-container .recap-form .form-actions {
+    flex-direction: column !important;
+  }
+
+  #recapFormContainer .recap-form .form-actions button,
+  #recapListContainer .edit-batch-inline-container .recap-form .form-actions button {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+}
