@@ -29057,17 +29057,17 @@ async function showShopeeCOListBuilder() {
     "shopeeCOListModalOverlay";
 
   overlay.style.cssText = `
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.55);
-    z-index:99999;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    box-sizing:border-box;
-  `;
-
+  position:fixed;
+  inset:0;
+  background:rgba(58,48,76,.35);
+  backdrop-filter:blur(5px);
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  box-sizing:border-box;
+`;
 
   const modal =
     document.createElement(
@@ -29075,179 +29075,237 @@ async function showShopeeCOListBuilder() {
     );
 
   modal.style.cssText = `
-    width:min(900px, 100%);
-    max-height:90vh;
-    overflow:auto;
-    background:#fff;
-    border-radius:14px;
-    padding:20px;
+  width:min(860px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f7faff 48%,
+    #fff3f7 100%
+  );
+  border:1px solid #ead8e9;
+  border-radius:20px;
+  padding:22px;
+  box-sizing:border-box;
+  box-shadow:0 18px 55px rgba(117,91,135,.18);
+`;
+
+
+modal.innerHTML = `
+<style>
+  .dn-shopee-field {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    min-width:0;
+  }
+
+  .dn-shopee-field label {
+    font-size:13px;
+    font-weight:600;
+    color:#637e96;
+  }
+
+  .dn-shopee-field input {
+    width:100%;
     box-sizing:border-box;
-    box-shadow:0 20px 60px rgba(0,0,0,.25);
-  `;
+    padding:12px 14px;
+    border:1px solid #dce2ed;
+    border-radius:11px;
+    background:#fff;
+    color:#52677f;
+    font-size:13px;
+    outline:none;
+    transition:.2s;
+  }
 
+  .dn-shopee-field input:focus {
+    border-color:#c9a9d7;
+    box-shadow:0 0 0 3px rgba(215,185,222,.18);
+  }
 
-  modal.innerHTML = `
+  .dn-shopee-preview {
+    width:100%;
+    min-height:340px;
+    resize:vertical;
+    box-sizing:border-box;
+    padding:15px;
+    border:1px solid #e4d9ed;
+    border-radius:13px;
+    background:linear-gradient(
+      145deg,#fff,#f8f7fc
+    );
+    color:#53677f;
+    font-family:Arial,sans-serif;
+    font-size:13px;
+    line-height:1.7;
+    outline:none;
+  }
 
-    <div
-      style="
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:10px;
-        margin-bottom:18px;
-      "
+  .dn-shopee-close {
+    width:36px;
+    height:36px;
+    border:1px solid #f0d4e0;
+    border-radius:11px;
+    background:#fff3f7;
+    color:#bd7d96;
+    font-size:21px;
+    cursor:pointer;
+  }
+
+  .dn-shopee-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:16px;
+  }
+
+  .dn-shopee-actions button {
+    min-height:43px;
+    padding:10px 20px;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  #cancelShopeeCOListModal {
+    background:#fff2f5;
+    border:1px solid #f0d1dc;
+    color:#b8758d;
+  }
+
+  #copyShopeeCOListMessage {
+    background:linear-gradient(
+      100deg,#a9cbd9,#e8c9dd
+    );
+    border:1px solid transparent;
+    color:#536d86;
+    flex:1;
+    max-width:300px;
+  }
+
+  @media(max-width:600px) {
+    .dn-shopee-fields {
+      grid-template-columns:1fr !important;
+    }
+
+    .dn-shopee-preview {
+      min-height:280px;
+    }
+
+    .dn-shopee-actions {
+      flex-direction:column-reverse;
+    }
+
+    .dn-shopee-actions button {
+      width:100%;
+      max-width:none !important;
+    }
+  }
+</style>
+
+<div style="
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:15px;
+  margin-bottom:18px;
+  border-bottom:1px solid #eadfea;
+">
+  <div>
+    <h3 style="
+      margin:0;
+      font-size:19px;
+      color:#637f98;
+      font-weight:700;
+    ">
+      🛒 List CO Shopee
+    </h3>
+    <small style="color:#a17f96;">
+      Buat daftar barang yang siap checkout.
+    </small>
+  </div>
+
+  <button
+    type="button"
+    id="closeShopeeCOListModal"
+    class="dn-shopee-close"
+  >×</button>
+</div>
+
+<div
+  class="dn-shopee-fields"
+  style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:20px;
+  "
+>
+  <div class="dn-shopee-field">
+    <label>Event Shopee</label>
+    <input
+      type="text"
+      id="shopeeCOEventName"
+      placeholder="Contoh: 9.9"
     >
+  </div>
 
-      <h3
-        style="
-          margin:0;
-          font-size:18px;
-        "
-      >
-        🛒 List CO Shopee
-      </h3>
-
-      <button
-        type="button"
-        id="closeShopeeCOListModal"
-        style="
-          border:none;
-          background:transparent;
-          font-size:22px;
-          cursor:pointer;
-        "
-      >
-        ×
-      </button>
-
-    </div>
-
-
-    <!-- EVENT -->
-
-    <div
-      style="
-        margin-bottom:14px;
-      "
+  <div class="dn-shopee-field">
+    <label>Link Shopee</label>
+    <input
+      type="url"
+      id="shopeeCOPrimaryLink"
+      placeholder="Tempel link checkout Shopee..."
     >
+  </div>
+</div>
 
-      <label
-        style="
-          display:block;
-          font-weight:600;
-          margin-bottom:6px;
-        "
-      >
-        Event Shopee
-      </label>
+<div style="
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:9px;
+">
+  <strong style="
+    color:#637f98;
+    font-size:14px;
+  ">
+    📋 Preview Pesan
+  </strong>
 
-      <input
-        type="text"
-        id="shopeeCOEventName"
-        placeholder="Contoh: 9.9"
-        style="
-          width:100%;
-          box-sizing:border-box;
-          padding:10px 12px;
-          border:1px solid #ddd;
-          border-radius:8px;
-        "
-      >
+  <small style="color:#a18ba5;">
+    Pesan siap disalin
+  </small>
+</div>
 
-    </div>
+<textarea
+  id="shopeeCOMessagePreview"
+  class="dn-shopee-preview"
+  readonly
+></textarea>
 
+<div class="dn-shopee-actions">
+  <button
+    type="button"
+    id="cancelShopeeCOListModal"
+    class="secondary-button"
+  >
+    Tutup
+  </button>
 
-    <!-- LINK SHOPEE -->
-
-    <div
-      style="
-        margin-bottom:18px;
-      "
-    >
-
-      <label
-        style="
-          display:block;
-          font-weight:600;
-          margin-bottom:6px;
-        "
-      >
-        Link Shopee
-      </label>
-
-      <input
-        type="url"
-        id="shopeeCOPrimaryLink"
-        placeholder="Tempel link checkout Shopee di sini"
-        style="
-          width:100%;
-          box-sizing:border-box;
-          padding:10px 12px;
-          border:1px solid #ddd;
-          border-radius:8px;
-        "
-      >
-
-    </div>
-
-
-    <!-- PREVIEW -->
-
-    <div
-      style="
-        margin-bottom:10px;
-        font-weight:600;
-      "
-    >
-      Preview Pesan
-    </div>
-
-
-    <textarea
-      id="shopeeCOMessagePreview"
-      readonly
-      style="
-        width:100%;
-        min-height:420px;
-        resize:vertical;
-        box-sizing:border-box;
-        padding:12px;
-        border:1px solid #ddd;
-        border-radius:8px;
-        font-family:Arial,sans-serif;
-        line-height:1.5;
-      "
-    ></textarea>
-
-
-    <div
-      style="
-        display:flex;
-        justify-content:flex-end;
-        gap:8px;
-        margin-top:14px;
-      "
-    >
-
-      <button
-        type="button"
-        id="cancelShopeeCOListModal"
-        class="secondary-button"
-      >
-        Tutup
-      </button>
-
-      <button
-        type="button"
-        id="copyShopeeCOListMessage"
-        class="primary-button"
-      >
-        📋 Copy Pesan
-      </button>
-
-    </div>
-
-  `;
+  <button
+    type="button"
+    id="copyShopeeCOListMessage"
+    class="primary-button"
+  >
+    📋 Copy Pesan
+  </button>
+</div>
+`;
 
 
   overlay.appendChild(
