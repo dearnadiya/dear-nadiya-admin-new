@@ -24099,3 +24099,214 @@ textarea:focus {
   }
 
 }
+
+
+   
+/* =====================================================
+   LAPORAN CO - GRID CUSTOMER & DAFTAR BARANG
+   FIX NOMOR CUSTOMER + RESPONSIVE
+===================================================== */
+
+/* =========================================
+   1. GRID CUSTOMER
+========================================= */
+
+/* Wadah daftar customer */
+#coReportContainer > div[style*="flex-direction:column"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 15px !important;
+  width: 100%;
+}
+
+/* Kartu customer */
+#coReportContainer .co-customer-button {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  min-width: 0 !important;
+  min-height: 68px !important;
+  padding: 12px 14px !important;
+  gap: 10px !important;
+}
+
+/* Bagian nomor dan nama */
+#coReportContainer .co-customer-button > div:first-child {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* HILANGKAN LINGKARAN NOMOR */
+#coReportContainer .co-customer-button > div:first-child > strong {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: auto !important;
+  height: auto !important;
+  min-width: 20px !important;
+
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+
+  color: #9273A8 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Nama customer */
+#coReportContainer .co-customer-button > div:first-child > div {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#coReportContainer .co-customer-button > div:first-child > div strong {
+  display: block !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+
+/* Kode pesanan */
+#coReportContainer .co-customer-button > div:first-child > div span {
+  display: block;
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+
+/* Jumlah barang */
+#coReportContainer .co-customer-button > span {
+  flex-shrink: 0 !important;
+  font-size: 11px !important;
+  padding: 7px 9px !important;
+}
+
+/* =========================================
+   2. GRID DAFTAR BARANG
+========================================= */
+
+/* Wadah barang */
+#coReportContainer:has(.co-item-checkbox) > div:nth-child(3) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100%;
+  margin-top: 15px !important;
+}
+
+/* Kartu barang */
+#coReportContainer:has(.co-item-checkbox)
+label:has(.co-item-checkbox) {
+  display: flex !important;
+  align-items: flex-start !important;
+  min-width: 0 !important;
+  min-height: 95px !important;
+  padding: 13px !important;
+  gap: 9px !important;
+  border-radius: 12px !important;
+}
+
+/* Checkbox */
+#coReportContainer .co-item-checkbox {
+  flex: 0 0 17px !important;
+  margin-top: 3px !important;
+}
+
+/* Konten barang */
+#coReportContainer label:has(.co-item-checkbox) > div {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* Nama barang */
+#coReportContainer label:has(.co-item-checkbox) strong {
+  display: block !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Batch dan status */
+#coReportContainer label:has(.co-item-checkbox) span {
+  display: block !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* =========================================
+   3. LAPTOP UKURAN SEDANG
+========================================= */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+
+  #coReportContainer > div[style*="flex-direction:column"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #coReportContainer:has(.co-item-checkbox) > div:nth-child(3) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+/* =========================================
+   4. PONSEL
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Customer satu kolom */
+  #coReportContainer > div[style*="flex-direction:column"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+
+  #coReportContainer .co-customer-button {
+    min-height: 59px !important;
+    padding: 10px 12px !important;
+  }
+
+  #coReportContainer .co-customer-button > div:first-child {
+    gap: 8px !important;
+  }
+
+  #coReportContainer .co-customer-button > div:first-child > strong {
+    font-size: 12px !important;
+    min-width: 18px !important;
+  }
+
+  #coReportContainer .co-customer-button > div:first-child > div strong {
+    font-size: 13px !important;
+  }
+
+  #coReportContainer .co-customer-button > span {
+    font-size: 10px !important;
+    padding: 6px 8px !important;
+  }
+
+  /* Barang satu kolom */
+  #coReportContainer:has(.co-item-checkbox) > div:nth-child(3) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+
+  #coReportContainer:has(.co-item-checkbox)
+  label:has(.co-item-checkbox) {
+    min-height: 75px !important;
+    padding: 11px !important;
+  }
+
+}
