@@ -21809,3 +21809,283 @@ textarea:focus {
   }
 
 }
+
+/* =================================================
+   DEAR NADIYA - FINAL FORM REDESIGN
+   EDIT BATCH | EDIT CUSTOMER | TAMBAH MEMBER
+================================================= */
+
+
+/* ================================================
+   A. PANEL UTAMA
+================================================ */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit.recap-form,
+#recapFormContainer .dn-add-member.recap-form,
+#recapFormContainer .dn-edit-customer.recap-form {
+  position: relative !important;
+  padding: 22px !important;
+  margin: 12px 0 !important;
+  border: 1px solid #E3EAF0 !important;
+  border-radius: 17px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 5px 18px rgba(111, 151, 174, .08) !important;
+  overflow: hidden !important;
+}
+
+/* Hilangkan aksen garis lama */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit.recap-form::before,
+#recapFormContainer .dn-add-member.recap-form::before,
+#recapFormContainer .dn-edit-customer.recap-form::before {
+  display: none !important;
+}
+
+
+/* ================================================
+   B. JUDUL FORM
+================================================ */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit h3,
+#recapFormContainer .dn-add-member h3,
+#recapFormContainer .dn-edit-customer h3 {
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  color: #7297A9 !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit > p,
+#recapFormContainer .dn-add-member > p,
+#recapFormContainer .dn-edit-customer > p {
+  margin-bottom: 17px !important;
+  color: #8999A5 !important;
+  font-size: 12px !important;
+}
+
+
+/* ================================================
+   C. LABEL
+================================================ */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit label,
+#recapFormContainer .dn-add-member label,
+#recapFormContainer .dn-edit-customer label {
+  display: block !important;
+  margin: 12px 0 5px !important;
+  color: #617F93 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+
+/* ================================================
+   D. INPUT DAN SELECT
+================================================ */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit input:not([type="checkbox"]):not([type="radio"]),
+#recapListContainer .edit-batch-inline-container .dn-batch-edit select,
+#recapFormContainer .dn-add-member input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+#recapFormContainer .dn-add-member select,
+#recapFormContainer .dn-add-member textarea,
+#recapFormContainer .dn-edit-customer input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+#recapFormContainer .dn-edit-customer select,
+#recapFormContainer .dn-edit-customer textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 42px !important;
+  height: auto !important;
+  padding: 10px 12px !important;
+  border: 1px solid #DCE6EC !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  color: #526B7B !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit input:focus,
+#recapListContainer .edit-batch-inline-container .dn-batch-edit select:focus,
+#recapFormContainer .dn-add-member input:focus,
+#recapFormContainer .dn-add-member select:focus,
+#recapFormContainer .dn-add-member textarea:focus,
+#recapFormContainer .dn-edit-customer input:focus,
+#recapFormContainer .dn-edit-customer select:focus,
+#recapFormContainer .dn-edit-customer textarea:focus {
+  border-color: #A8C8D7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 200, 215, .16) !important;
+  outline: none !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit input:disabled,
+#recapFormContainer .dn-add-member input:disabled,
+#recapFormContainer .dn-edit-customer input:disabled,
+#recapFormContainer .dn-edit-customer input[readonly] {
+  background: #F3F7F9 !important;
+  color: #8497A4 !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit small,
+#recapFormContainer .dn-add-member small,
+#recapFormContainer .dn-edit-customer small {
+  display: block !important;
+  margin-top: 5px !important;
+  color: #8A9BA8 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+
+/* ================================================
+   E. INFORMASI BATCH TAMBAH MEMBER
+================================================ */
+
+#recapFormContainer .dn-add-member .form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 15px !important;
+  margin: 15px 0 !important;
+  border: 1px solid #E6EDF1 !important;
+  border-radius: 12px !important;
+  background: #F8FAFC !important;
+}
+
+#recapFormContainer .dn-add-member .form-group {
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+
+/* ================================================
+   F. KARTU CUSTOMER / MEMBER
+================================================ */
+
+#recapFormContainer .dn-add-member .batch-item {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  margin: 13px 0 !important;
+  border: 1px solid #E4DFEA !important;
+  border-radius: 13px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 3px 12px rgba(120, 140, 165, .05) !important;
+}
+
+#recapFormContainer .dn-add-member .batch-item-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding-bottom: 11px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid #EDF0F2 !important;
+}
+
+#recapFormContainer .dn-add-member .batch-item-header strong {
+  color: #7297A9 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+#recapFormContainer .dn-add-member .remove-add-member-item {
+  min-height: 32px !important;
+  padding: 6px 11px !important;
+  border: 1px solid #F0D9E0 !important;
+  border-radius: 8px !important;
+  background: #FFF4F6 !important;
+  color: #BB7D8D !important;
+  font-size: 11px !important;
+}
+
+
+/* ================================================
+   G. TOMBOL TAMBAH CUSTOMER
+================================================ */
+
+#recapFormContainer .dn-add-member #addRecapMemberItemButton {
+  width: 100% !important;
+  min-height: 42px !important;
+  margin-top: 8px !important;
+  border: 1px dashed #A9C9D8 !important;
+  border-radius: 10px !important;
+  background: #F3F8FA !important;
+  color: #668DA2 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+
+/* ================================================
+   H. TOMBOL SIMPAN DAN BATAL
+================================================ */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions,
+#recapFormContainer .dn-add-member .form-actions,
+#recapFormContainer .dn-edit-customer .form-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+  margin-top: 20px !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions button,
+#recapFormContainer .dn-add-member .form-actions button,
+#recapFormContainer .dn-edit-customer .form-actions button {
+  min-height: 43px !important;
+  padding: 10px 16px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions .primary-button,
+#recapFormContainer .dn-add-member #saveAddRecapMemberButton,
+#recapFormContainer .dn-edit-customer .form-actions .primary-button {
+  flex: 1 !important;
+  background: #B5D2DD !important;
+  color: #456D82 !important;
+  border: none !important;
+}
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions .secondary-button,
+#recapFormContainer .dn-add-member #cancelAddRecapMemberButton,
+#recapFormContainer .dn-edit-customer #cancelEditRecap {
+  background: #FFF2F5 !important;
+  color: #B47B8B !important;
+  border: 1px solid #F0D5DE !important;
+}
+
+
+/* ================================================
+   I. RESPONSIVE
+================================================ */
+
+@media (max-width: 650px) {
+
+  #recapListContainer .edit-batch-inline-container .dn-batch-edit.recap-form,
+  #recapFormContainer .dn-add-member.recap-form,
+  #recapFormContainer .dn-edit-customer.recap-form {
+    padding: 15px !important;
+  }
+
+  #recapFormContainer .dn-add-member .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions,
+  #recapFormContainer .dn-add-member .form-actions,
+  #recapFormContainer .dn-edit-customer .form-actions {
+    flex-direction: column !important;
+  }
+
+  #recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions button,
+  #recapFormContainer .dn-add-member .form-actions button,
+  #recapFormContainer .dn-edit-customer .form-actions button {
+    width: 100% !important;
+  }
+
+}
