@@ -25561,3 +25561,331 @@ label:has(.co-item-checkbox) {
   }
 
 }
+
+
+     
+/* =====================================================
+   DEAR NADIYA
+   UPDATE BARANG KE GRUP GO
+===================================================== */
+
+#whatsappTrackingUpdateModal {
+  background: rgba(77,83,103,.38) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  padding: 14px !important;
+}
+
+/* MODAL UTAMA */
+
+#whatsappTrackingUpdateModal > div {
+  width: min(900px, 100%) !important;
+  max-height: 92vh !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #FCF8FC,
+    #F3F8FA
+  ) !important;
+
+  border: 1px solid #FFFFFF;
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 20px 65px rgba(100,91,125,.20) !important;
+
+  scrollbar-width: thin;
+  scrollbar-color: #D9C8E2 #F8F4F8;
+}
+
+/* HEADER */
+
+#whatsappTrackingUpdateModal h3 {
+  color: #637F99 !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+  margin: 0 0 6px !important;
+}
+
+#whatsappTrackingUpdateModal h3 + div {
+  color: #8993A2 !important;
+  line-height: 1.5;
+}
+
+#closeWhatsAppTrackingUpdateModal {
+  width: 36px;
+  height: 36px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #F3EAF4 !important;
+  color: #927AA6 !important;
+}
+
+/* INFORMASI UPDATE */
+
+#whatsappTrackingUpdateModal > div > div:nth-child(2) {
+  padding: 14px 16px !important;
+  margin-bottom: 19px !important;
+
+  color: #657F99 !important;
+
+  background: linear-gradient(
+    110deg,
+    #F3EAF4,
+    #EEEAF6,
+    #E8F2F5
+  ) !important;
+
+  border: 1px solid #EAE0EF;
+  border-radius: 13px !important;
+  line-height: 1.65;
+}
+
+/* AREA FILTER */
+
+#whatsappTrackingUpdateModal > div > div:nth-child(3) {
+  gap: 15px !important;
+  margin-bottom: 17px !important;
+}
+
+#whatsappTrackingUpdateModal select {
+  min-height: 43px !important;
+  padding: 10px 13px !important;
+
+  color: #566F88 !important;
+  background: #FFFFFF !important;
+
+  border: 1px solid #E5D8E9 !important;
+  border-radius: 10px !important;
+
+  font-size: 13px !important;
+  box-sizing: border-box;
+}
+
+#whatsappTrackingUpdateModal select:focus {
+  outline: none !important;
+  border-color: #AFC8D9 !important;
+  box-shadow: 0 0 0 3px rgba(190,211,224,.22);
+}
+
+/* LABEL FILTER */
+
+#whatsappTrackingUpdateModal > div > div:nth-child(3) > div > div:first-child {
+  color: #647B94 !important;
+  font-size: 12px !important;
+  font-weight: 650;
+  margin-bottom: 7px !important;
+}
+
+/* CHECKLIST KATEGORI */
+
+#trackingUpdateCategoryChecklist {
+  min-height: 46px !important;
+  padding: 9px !important;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px !important;
+
+  background: #FFFFFF !important;
+  border: 1px solid #E5D8E9 !important;
+  border-radius: 10px !important;
+}
+
+#trackingUpdateCategoryChecklist label {
+  padding: 9px 12px !important;
+
+  background: linear-gradient(
+    110deg,
+    #F7F0F7,
+    #F1F6F8
+  ) !important;
+
+  border: 1px solid #E6DCEB !important;
+  border-radius: 9px !important;
+
+  color: #657F99 !important;
+  font-size: 12px !important;
+  transition: .2s ease;
+}
+
+#trackingUpdateCategoryChecklist label:has(input:checked) {
+  background: linear-gradient(
+    110deg,
+    #F1E4EF,
+    #E5EDF4
+  ) !important;
+
+  border-color: #B9B0CD !important;
+  color: #657F99 !important;
+}
+
+#trackingUpdateCategoryChecklist input {
+  accent-color: #829FBA;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* AREA PREVIEW */
+
+#trackingUpdateBatchList {
+  margin-top: 17px;
+}
+
+#trackingUpdateBatchList > div:first-child {
+  color: #637F99 !important;
+  font-weight: 750 !important;
+  font-size: 15px !important;
+}
+
+#trackingUpdateBatchList > div:nth-child(2) {
+  color: #8993A2 !important;
+  font-size: 12px !important;
+  margin-bottom: 10px !important;
+}
+
+/* KOTAK PESAN */
+
+#generatedTrackingUpdateMessage {
+  min-height: 250px !important;
+  max-height: 55vh !important;
+  width: 100% !important;
+
+  padding: 16px !important;
+
+  background: #FFFFFF !important;
+  border: 1px solid #E6DCEB !important;
+  border-radius: 12px !important;
+
+  color: #53677B !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+
+  resize: vertical;
+  box-shadow: 0 3px 12px rgba(145,120,165,.045);
+}
+
+/* TOMBOL SALIN */
+
+#copyTrackingUpdateMessage {
+  min-height: 46px;
+  margin-top: 12px !important;
+
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+
+  background: linear-gradient(
+    110deg,
+    #829FBA,
+    #B5CEDD,
+    #DCECF2
+  ) !important;
+
+  border: none !important;
+  border-radius: 11px !important;
+
+  box-shadow: 0 4px 12px rgba(129,151,187,.15);
+  transition: .2s ease;
+}
+
+#copyTrackingUpdateMessage:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+/* EMPTY STATE */
+
+#trackingUpdateBatchList > div:only-child {
+  border: 1px dashed #DCCFE4 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(
+    110deg,
+    #FCF8FC,
+    #F6FAFB
+  );
+  color: #8993A2 !important;
+}
+
+/* FOOTER */
+
+#whatsappTrackingUpdateModal > div > div:last-child {
+  margin-top: 20px !important;
+  padding-top: 15px;
+
+  border-top: 1px solid #EFE5EF;
+}
+
+#cancelWhatsAppTrackingUpdate {
+  min-height: 40px;
+  padding: 9px 18px !important;
+
+  color: #806C96 !important;
+  background: #F5EDF5 !important;
+
+  border: 1px solid #E8D9EA !important;
+  border-radius: 10px !important;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  #whatsappTrackingUpdateModal {
+    padding: 8px !important;
+  }
+
+  #whatsappTrackingUpdateModal > div {
+    width: 100% !important;
+    max-height: 94vh !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  #whatsappTrackingUpdateModal h3 {
+    font-size: 17px !important;
+  }
+
+  #whatsappTrackingUpdateModal > div > div:nth-child(2) {
+    padding: 12px !important;
+    font-size: 12px !important;
+  }
+
+  #whatsappTrackingUpdateModal select {
+    min-height: 42px !important;
+  }
+
+  #trackingUpdateCategoryChecklist {
+    gap: 7px !important;
+  }
+
+  #trackingUpdateCategoryChecklist label {
+    max-width: 100%;
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+
+  #generatedTrackingUpdateMessage {
+    min-height: 220px !important;
+    max-height: 45vh !important;
+    font-size: 12px !important;
+    padding: 12px !important;
+  }
+
+  #copyTrackingUpdateMessage {
+    min-height: 45px;
+  }
+
+  #whatsappTrackingUpdateModal > div > div:last-child {
+    margin-top: 15px !important;
+  }
+
+}
