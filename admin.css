@@ -22580,3 +22580,258 @@ textarea:focus {
     #BFD9E2
   ) !important;
 }
+
+
+/* =====================================================
+   DEAR NADIYA - REKAP GO BATCH GRADIENT
+   COLLAPSED + EXPANDED
+===================================================== */
+
+/* 1. KARTU BATCH UTAMA */
+
+#recapListContainer .recap-batch-card {
+  border: 1px solid #E9DFEA !important;
+  border-radius: 13px !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    120deg,
+    #FFFAFC 0%,
+    #FAF7FC 48%,
+    #F5FAFB 100%
+  ) !important;
+  box-shadow: 0 3px 12px rgba(155, 132, 160, .07) !important;
+  margin-bottom: 16px !important;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+/* 2. HEADER BATCH - TERTUTUP */
+
+#recapListContainer .recap-batch-card.recap-batch-collapsed .recap-batch-header {
+  background: linear-gradient(
+    110deg,
+    #F3DDE8 0%,
+    #EDE3F1 48%,
+    #DDEBF0 100%
+  ) !important;
+  border-bottom: 1px solid #E7DDEB !important;
+}
+
+/* Header batch - TERBUKA */
+
+#recapListContainer .recap-batch-card:not(.recap-batch-collapsed) .recap-batch-header {
+  background: linear-gradient(
+    110deg,
+    #F8EAF1 0%,
+    #F2EDF7 52%,
+    #EAF3F6 100%
+  ) !important;
+  border-bottom: 1px solid #E9E1EC !important;
+}
+
+/* Kode batch */
+
+#recapListContainer .recap-batch-header h3 {
+  color: #8F708D !important;
+  font-weight: 750 !important;
+}
+
+/* Nama barang */
+
+#recapListContainer .recap-batch-header > div:nth-child(2) {
+  color: #637E91 !important;
+}
+
+/* Panah buka tutup */
+
+#recapListContainer .recap-batch-card .recap-batch-header::after {
+  color: #987C9C !important;
+}
+
+/* 3. INFORMASI BATCH SAAT TERBUKA */
+
+#recapListContainer .recap-batch-card:not(.recap-batch-collapsed) .recap-batch-deadlines {
+  padding: 11px !important;
+  margin-top: 0 !important;
+  background: linear-gradient(
+    115deg,
+    #FBF2F6 0%,
+    #F6F1F8 50%,
+    #F0F7F8 100%
+  ) !important;
+  border-bottom: 1px solid #EAE3EC !important;
+}
+
+/* Kartu harga, DP, seller, deadline, tracking */
+
+#recapListContainer .recap-batch-deadlines > div {
+  padding: 10px 12px !important;
+  border: 1px solid rgba(224, 211, 225, .8) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(
+    130deg,
+    #FFFFFF 0%,
+    #FFF9FC 55%,
+    #F8FAFC 100%
+  ) !important;
+  color: #657787 !important;
+  box-shadow: 0 2px 7px rgba(170, 146, 170, .045);
+}
+
+/* Judul informasi */
+
+#recapListContainer .recap-batch-deadlines strong {
+  color: #957B97 !important;
+  font-weight: 700 !important;
+}
+
+/* Variasi gradasi tiap kartu */
+
+#recapListContainer .recap-batch-deadlines > div:nth-child(3n+2) {
+  background: linear-gradient(
+    130deg,
+    #FDF8FB,
+    #F5F0F9
+  ) !important;
+}
+
+#recapListContainer .recap-batch-deadlines > div:nth-child(3n) {
+  background: linear-gradient(
+    130deg,
+    #FAFBFD,
+    #F0F7F8
+  ) !important;
+}
+
+/* 4. AREA DATA CUSTOMER */
+
+#recapListContainer .recap-batch-card:not(.recap-batch-collapsed) .product-table-wrapper {
+  margin-top: 0 !important;
+  padding: 10px !important;
+  background: linear-gradient(
+    125deg,
+    #FCF8FB 0%,
+    #F9F7FC 48%,
+    #F4F9FA 100%
+  ) !important;
+  border: 1px solid #EAE1EC !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+/* Header tabel customer */
+
+#recapListContainer .recap-batch-card .product-table thead th {
+  background: linear-gradient(
+    110deg,
+    #F2E8F0,
+    #EEEAF4,
+    #E8F1F4
+  ) !important;
+  color: #6D687F !important;
+  border-color: #E6DFEA !important;
+  font-weight: 700 !important;
+}
+
+/* Baris customer ganjil */
+
+#recapListContainer .recap-batch-card .product-table tbody tr:nth-child(odd) td {
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FCF9FC,
+    #F8FBFC
+  ) !important;
+  border-color: #EEE8EF !important;
+}
+
+/* Baris customer genap */
+
+#recapListContainer .recap-batch-card .product-table tbody tr:nth-child(even) td {
+  background: linear-gradient(
+    110deg,
+    #FCF5F9,
+    #F8F5FA,
+    #F2F8F9
+  ) !important;
+  border-color: #EEE6ED !important;
+}
+
+/* Hover customer */
+
+#recapListContainer .recap-batch-card .product-table tbody tr:hover td {
+  background: linear-gradient(
+    110deg,
+    #F8EAF1,
+    #F2EDF7,
+    #EAF3F6
+  ) !important;
+}
+
+/* Tulisan data customer */
+
+#recapListContainer .recap-batch-card .product-table td {
+  color: #596B7C !important;
+}
+
+/* 5. SELECT STATUS BATCH */
+
+#recapListContainer .recap-batch-header select {
+  border: 1px solid #E4DCE9 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FCF7FB
+  ) !important;
+  color: #6F7188 !important;
+}
+
+/* 6. TOMBOL AKSI */
+
+#recapListContainer .recap-batch-header .add-recap-member-button {
+  border: 1px solid #DCCFE3 !important;
+  border-radius: 9px !important;
+  background: linear-gradient(
+    110deg,
+    #F7EAF1,
+    #EEEAF6,
+    #E8F2F5
+  ) !important;
+  color: #806E91 !important;
+  font-weight: 600 !important;
+}
+
+/* 7. RESPONSIVE HP */
+
+@media (max-width: 768px) {
+
+  #recapListContainer .recap-batch-card {
+    border-radius: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  #recapListContainer .recap-batch-card.recap-batch-collapsed .recap-batch-header {
+    background: linear-gradient(
+      110deg,
+      #F3DDE8,
+      #EDE3F1,
+      #DDEBF0
+    ) !important;
+  }
+
+  #recapListContainer .recap-batch-card:not(.recap-batch-collapsed) .recap-batch-header {
+    background: linear-gradient(
+      110deg,
+      #F8EAF1,
+      #F2EDF7,
+      #EAF3F6
+    ) !important;
+  }
+
+  #recapListContainer .recap-batch-card:not(.recap-batch-collapsed) .recap-batch-deadlines {
+    padding: 8px !important;
+  }
+
+  #recapListContainer .recap-batch-card:not(.recap-batch-collapsed) .product-table-wrapper {
+    padding: 7px !important;
+  }
+}
