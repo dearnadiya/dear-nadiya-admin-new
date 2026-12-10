@@ -21561,116 +21561,120 @@ textarea:focus {
 
 }
 
-   
-/* =========================================
-   DEAR NADIYA - EDIT BATCH
-========================================= */
 
-.dn-batch-edit {
-  padding: 24px !important;
-  border: 1px solid #eadfea !important;
+/* ==========================================
+   DEAR NADIYA - EDIT BATCH
+========================================== */
+
+#recapListContainer .edit-batch-inline-container .dn-batch-edit.recap-form {
+  padding: 22px !important;
+  margin: 12px 0 !important;
+  border: 1px solid #E8DDEB !important;
   border-radius: 17px !important;
-  background: linear-gradient(145deg, #ffffff, #f8fafc) !important;
-  box-shadow: 0 5px 18px rgba(120, 158, 175, .07);
+  background: linear-gradient(145deg, #FFFFFF, #F7FAFC) !important;
+  box-shadow: 0 5px 18px rgba(120,158,175,.08) !important;
 }
 
-.dn-batch-edit h3 {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit h3 {
   color: #789EAF !important;
   font-size: 19px !important;
-  font-weight: 750 !important;
+  margin: 0 0 7px !important;
 }
 
-.dn-batch-edit p {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit p {
   color: #8798A5 !important;
   font-size: 12px !important;
 }
 
-.dn-batch-edit label {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit label {
   display: block !important;
-  margin: 12px 0 6px !important;
+  margin: 12px 0 5px !important;
   color: #66899D !important;
   font-size: 12px !important;
   font-weight: 650 !important;
 }
 
-.dn-batch-edit input,
-.dn-batch-edit select {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit input:not([type="checkbox"]),
+#recapListContainer .edit-batch-inline-container .dn-batch-edit select {
   width: 100% !important;
-  min-height: 43px !important;
+  min-height: 42px !important;
   padding: 10px 12px !important;
   border: 1px solid #DCE6EC !important;
   border-radius: 10px !important;
-  background: white !important;
+  background: #FFFFFF !important;
   color: #526B7B !important;
-  box-sizing: border-box !important;
+  font-size: 13px !important;
 }
 
-.dn-batch-edit small {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit small {
+  display: block !important;
+  margin-top: 5px !important;
   color: #899BA8 !important;
   font-size: 11px !important;
-  line-height: 1.6 !important;
+  line-height: 1.5 !important;
 }
 
-.dn-batch-edit .form-actions {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions {
   display: flex !important;
-  gap: 12px !important;
-  margin-top: 22px !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+  margin-top: 20px !important;
 }
 
-.dn-batch-edit .form-actions button {
-  min-height: 44px !important;
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions button {
+  min-height: 43px !important;
   border-radius: 10px !important;
+  font-size: 13px !important;
 }
 
-.dn-batch-edit .form-actions .primary-button {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions .primary-button {
   flex: 1 !important;
   background: #B4D1DC !important;
   color: #496B7D !important;
   border: none !important;
 }
 
-.dn-batch-edit .form-actions .secondary-button {
+#recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions .secondary-button {
   min-width: 100px !important;
   background: #FFF2F5 !important;
   color: #B47D8C !important;
   border: 1px solid #F0D5DE !important;
 }
 
-
-/* =========================================
+/* ==========================================
    DEAR NADIYA - TAMBAH MEMBER / VERSI
-========================================= */
+========================================== */
 
-.dn-add-member {
+#recapFormContainer .dn-add-member.recap-form {
   padding: 22px !important;
-  border: 1px solid #EADFEA !important;
+  border: 1px solid #E8DDEB !important;
   border-radius: 17px !important;
-  background: linear-gradient(145deg, #FFFFFF, #F8FAFC) !important;
-  box-shadow: 0 5px 18px rgba(120, 158, 175, .07);
+  background: linear-gradient(145deg, #FFFFFF, #F7FAFC) !important;
+  box-shadow: 0 5px 18px rgba(120,158,175,.08) !important;
 }
 
-.dn-add-member h3 {
+#recapFormContainer .dn-add-member h3 {
   color: #789EAF !important;
   font-size: 19px !important;
-  font-weight: 750 !important;
 }
 
-.dn-add-member > p {
+#recapFormContainer .dn-add-member > p {
   color: #8798A5 !important;
   font-size: 12px !important;
 }
 
-.dn-add-member .form-grid {
+#recapFormContainer .dn-add-member .form-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
   padding: 15px !important;
+  margin: 16px 0 !important;
   border: 1px solid #E7EDF2 !important;
   border-radius: 13px !important;
   background: #F8FAFC !important;
 }
 
-.dn-add-member label {
+#recapFormContainer .dn-add-member label {
   display: block !important;
   margin: 9px 0 5px !important;
   color: #66899D !important;
@@ -21678,55 +21682,60 @@ textarea:focus {
   font-weight: 600 !important;
 }
 
-.dn-add-member input,
-.dn-add-member select,
-.dn-add-member textarea {
+#recapFormContainer .dn-add-member input:not([type="hidden"]),
+#recapFormContainer .dn-add-member select,
+#recapFormContainer .dn-add-member textarea {
   width: 100% !important;
   min-height: 42px !important;
   padding: 10px 12px !important;
   border: 1px solid #DCE6EC !important;
   border-radius: 10px !important;
-  background: white !important;
+  background: #FFFFFF !important;
   color: #526B7B !important;
+  font-size: 13px !important;
   box-sizing: border-box !important;
 }
 
-.dn-add-member input:disabled {
-  background: #F3F7F9 !important;
+#recapFormContainer .dn-add-member input:disabled {
+  background: #F1F6F8 !important;
   color: #8496A3 !important;
+}
+
+#recapFormContainer .dn-add-member textarea {
+  min-height: 75px !important;
 }
 
 /* KARTU CUSTOMER */
 
-.dn-add-member .batch-item {
+#recapFormContainer .dn-add-member .batch-item {
   width: 100% !important;
   box-sizing: border-box !important;
   padding: 16px !important;
-  margin: 14px 0 !important;
-  border: 1px solid #EADFEA !important;
+  margin: 13px 0 !important;
+  border: 1px solid #E8DDEB !important;
   border-radius: 14px !important;
   background: #FFFFFF !important;
-  box-shadow: 0 3px 12px rgba(120, 158, 175, .06) !important;
+  box-shadow: 0 3px 12px rgba(120,158,175,.06) !important;
 }
 
-.dn-add-member .batch-item-header {
+#recapFormContainer .dn-add-member .batch-item-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px !important;
-  padding-bottom: 12px !important;
+  padding-bottom: 11px !important;
   margin-bottom: 10px !important;
   border-bottom: 1px solid #EDF0F2 !important;
 }
 
-.dn-add-member .batch-item-header strong {
+#recapFormContainer .dn-add-member .batch-item-header strong {
   color: #789EAF !important;
   font-size: 13px !important;
 }
 
-/* HAPUS CUSTOMER */
+/* TOMBOL HAPUS */
 
-.dn-add-member .remove-add-member-item {
+#recapFormContainer .dn-add-member .remove-add-member-item {
   padding: 7px 11px !important;
   border: 1px solid #F0D5DE !important;
   border-radius: 9px !important;
@@ -21737,61 +21746,66 @@ textarea:focus {
 
 /* TAMBAH CUSTOMER */
 
-.dn-add-member #addRecapMemberItemButton {
+#recapFormContainer .dn-add-member #addRecapMemberItemButton {
   width: 100% !important;
   min-height: 42px !important;
   margin-top: 8px !important;
+  border: 1px dashed #A9C8D8 !important;
   border-radius: 10px !important;
-  background: #829FD0 !important;
-  color: white !important;
-  border: none !important;
+  background: #F1F7FA !important;
+  color: #66899D !important;
+  font-size: 13px !important;
 }
 
 /* SIMPAN DAN BATAL */
 
-.dn-add-member .form-actions {
+#recapFormContainer .dn-add-member .form-actions {
   display: flex !important;
-  gap: 12px !important;
+  flex-direction: row !important;
+  gap: 10px !important;
   margin-top: 18px !important;
 }
 
-.dn-add-member .form-actions button {
-  min-height: 44px !important;
+#recapFormContainer .dn-add-member .form-actions button {
+  min-height: 43px !important;
   border-radius: 10px !important;
+  font-size: 13px !important;
 }
 
-.dn-add-member #saveAddRecapMemberButton {
+#recapFormContainer .dn-add-member #saveAddRecapMemberButton {
   flex: 1 !important;
   background: #B4D1DC !important;
   color: #496B7D !important;
   border: none !important;
 }
 
-.dn-add-member #cancelAddRecapMemberButton {
+#recapFormContainer .dn-add-member #cancelAddRecapMemberButton {
   background: #FFF2F5 !important;
   color: #B47D8C !important;
   border: 1px solid #F0D5DE !important;
 }
 
-/* RESPONSIVE HP */
+/* RESPONSIVE */
 
-@media (max-width: 650px) {
-  .dn-batch-edit,
-  .dn-add-member {
+@media (max-width: 700px) {
+
+  #recapListContainer .edit-batch-inline-container .dn-batch-edit.recap-form,
+  #recapFormContainer .dn-add-member.recap-form {
     padding: 15px !important;
   }
 
-  .dn-add-member .form-grid {
+  #recapFormContainer .dn-add-member .form-grid {
     grid-template-columns: 1fr !important;
   }
 
-  .dn-batch-edit .form-actions,
-  .dn-add-member .form-actions {
+  #recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions,
+  #recapFormContainer .dn-add-member .form-actions {
     flex-direction: column !important;
   }
 
-  .dn-batch-edit .form-actions button,
-  .dn-add-member .form-actions button {
+  #recapListContainer .edit-batch-inline-container .dn-batch-edit .form-actions button,
+  #recapFormContainer .dn-add-member .form-actions button {
     width: 100% !important;
   }
+
 }
