@@ -9095,69 +9095,51 @@ document.getElementById(
        Tidak muncul sebelum deadline.
     ===================================== */
 
-const dpRows =
-  rows.filter(row => {
 
-    /* =================================
-       WAJIB SUDAH MEMILIKI CUSTOMER
-       ================================= */
+const dpRows = rows.filter(row => {
 
-    const customerId =
-      Number(
-        row.customer_id
-      ) || 0;
+  const customerId =
+    Number(row.customer_id) || 0;
 
-    if (customerId <= 0) {
-      return false;
-    }
+  if (customerId <= 0) {
+    return false;
+  }
 
+  const deadline =
+    normalizeDate(row.dp_deadline);
 
-    const deadline =
-      normalizeDate(
-        row.dp_deadline
-      );
+  const minimumDp =
+    Number(row.minimum_dp_amount) || 0;
 
-    const minimumDp =
-      Number(
-        row.minimum_dp_amount
-      ) || 0;
+  const summary =
+    dashboardPaymentSummary[String(row.id)] || {};
 
-    const dpStatus =
-      String(
-        row.dp_status || ""
+  // Gunakan hasil pembayaran aktual dashboard.
+  const dpOutstanding =
+    Number(
+      summary.dpOutstanding ??
+      Math.max(
+        minimumDp - (Number(row.dp_amount) || 0),
+        0
       )
-        .trim()
-        .toLowerCase();
+    ) || 0;
 
-    const paymentStatus =
-      String(
-        row.payment_status || ""
-      )
-        .trim()
-        .toLowerCase();
+  if (!deadline) {
+    return false;
+  }
 
-    if (!deadline) {
-      return false;
-    }
+  if (deadline > todayISO) {
+    return false;
+  }
 
-    if (deadline > todayISO) {
-      return false;
-    }
+  if (minimumDp <= 0) {
+    return false;
+  }
 
-    if (minimumDp <= 0) {
-      return false;
-    }
+  // Hanya tampil jika masih ada kekurangan DP.
+  return dpOutstanding > 0;
 
-    if (
-      dpStatus === "paid" ||
-      paymentStatus === "paid"
-    ) {
-      return false;
-    }
-
-    return true;
-
-  });
+});
      
     /* =====================================
    GROUP DP PER BATCH
@@ -9352,13 +9334,18 @@ if (
                           String(row.id)
                         ] || {};
 
-                      const dpAmount =
+                      const summary =
+  dashboardPaymentSummary[
+    String(row.id)
+  ] || {};
+
+const dpAmount =
   Number(
+    summary.dpOutstanding ??
     row.minimum_dp_amount
   ) || 0;
 
-                      totalCustomer +=
-                        dpAmount;
+totalCustomer += dpAmount;
 
 
                       const hariTerlambat =
