@@ -22502,7 +22502,7 @@ const batchArrivedAdminAt =
 
   container.innerHTML = `
 
-    <div class="panel recap-form">
+    <div class="panel recap-form dn-add-member">
 
       <h3>
         ➕ Tambah Member / Versi
@@ -45391,7 +45391,7 @@ const existingCoDeadline =
 
   container.innerHTML = `
 
-    <div class="panel recap-form">
+   <div class="panel recap-form dn-batch-edit">
 
       <h3>
         ✏️ Edit Batch
