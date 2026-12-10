@@ -28832,78 +28832,78 @@ async function showShopeeCOListBuilder() {
   });
 
 
-  /* ============================================
-     SORT
-     ============================================ */
+  
+/* ============================================
+   SORT BERDASARKAN TYPE REKAP, KATEGORI, BATCH
+   ============================================ */
 
-  eligibleBatches.sort(
-    function(a, b) {
+eligibleBatches.sort(function(a, b) {
 
-      const categoryCompare =
-        String(
-          a.category || ""
-        ).localeCompare(
-          String(
-            b.category || ""
-          )
-        );
-
-      if (
-        categoryCompare !== 0
-      ) {
-
-        return categoryCompare;
-
-      }
-
-      return String(
-        a.batchCode || ""
-      ).localeCompare(
-        String(
-          b.batchCode || ""
-        )
+  const typeCompare =
+    String(a.recapType || "Lainnya")
+      .localeCompare(
+        String(b.recapType || "Lainnya"),
+        "id"
       );
 
-    }
-  );
+  if (typeCompare !== 0) {
+    return typeCompare;
+  }
 
+  const categoryCompare =
+    String(a.category || "Lainnya")
+      .localeCompare(
+        String(b.category || "Lainnya"),
+        "id"
+      );
 
-  /* ============================================
-     GROUP BY CATEGORY
-     ============================================ */
+  if (categoryCompare !== 0) {
+    return categoryCompare;
+  }
 
-  const categoryGroups = {};
+  return String(a.batchCode || "")
+    .localeCompare(
+      String(b.batchCode || ""),
+      "id"
+    );
 
+});
 
-  eligibleBatches.forEach(
-    function(batch) {
+/* ============================================
+   GROUP BY TYPE REKAP → KATEGORI
+   ============================================ */
 
-      const category =
-        batch.category ||
-        "Lainnya";
+const recapTypeGroups = new Map();
 
+eligibleBatches.forEach(function(batch) {
 
-      if (
-        !categoryGroups[
-          category
-        ]
-      ) {
+  const recapType =
+    batch.recapType || "Lainnya";
 
-        categoryGroups[
-          category
-        ] = [];
+  const category =
+    batch.category || "Lainnya";
 
-      }
+  if (!recapTypeGroups.has(recapType)) {
+    recapTypeGroups.set(
+      recapType,
+      new Map()
+    );
+  }
 
+  const categoryGroups =
+    recapTypeGroups.get(recapType);
 
-      categoryGroups[
-        category
-      ].push(batch);
+  if (!categoryGroups.has(category)) {
+    categoryGroups.set(
+      category,
+      []
+    );
+  }
 
-    }
-  );
+  categoryGroups.get(category).push(batch);
 
-
+});
+   
   /* ============================================
      GENERATE MESSAGE
      ============================================ */
@@ -28948,30 +28948,37 @@ async function showShopeeCOListBuilder() {
     lines.push("");
 
 
-    /* ========================================
-       DAFTAR BATCH
-       ======================================== */
+/* ========================================
+   DAFTAR BATCH
+   TYPE REKAP → KATEGORI → BARANG
+   ======================================== */
 
-    Object.keys(
-      categoryGroups
-    ).forEach(
-      function(category) {
+recapTypeGroups.forEach(
+  function(categoryGroups, recapType) {
 
+    // Judul Type Rekap
+    lines.push(
+      `*${recapType.toUpperCase()}*`
+    );
+
+    lines.push("");
+
+    categoryGroups.forEach(
+      function(batches, category) {
+
+        // Judul kategori
         lines.push(
           `- ${category}`
         );
 
-
-        categoryGroups[
-          category
-        ].forEach(
+        // Daftar barang dalam kategori
+        batches.forEach(
           function(batch, index) {
 
             const itemName =
               batch.itemName ||
               batch.batchCode ||
               "Barang";
-
 
             lines.push(
               `${index + 1}. ${itemName}`
@@ -28980,13 +28987,16 @@ async function showShopeeCOListBuilder() {
           }
         );
 
-
         lines.push("");
 
       }
     );
 
+    lines.push("");
 
+  }
+);
+     
     /* ========================================
        LINK SHOPEE
        ======================================== */
