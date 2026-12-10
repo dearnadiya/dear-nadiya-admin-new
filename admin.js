@@ -24237,38 +24237,43 @@ function showRecapForm(category) {
           value="${escapeHTML(category)}"
         >
 
-        <label>Kode Batch</label>
+        
+<!-- INFORMASI BATCH -->
+<div class="batch-info-grid">
 
-        <input
-          id="batchCode"
-          type="text"
-          placeholder="Contoh: TRUZ-001"
-          required
-        >
+  <div class="batch-info-field">
+    <label for="batchCode">Kode Batch</label>
+    <input
+      id="batchCode"
+      type="text"
+      placeholder="Contoh: TRUZ-001"
+      required
+    >
+  </div>
 
-        <label>Nama Barang</label>
+  <div class="batch-info-field">
+    <label for="batchItemName">Nama Barang</label>
+    <input
+      id="batchItemName"
+      type="text"
+      placeholder="Contoh: Truz Friend Sale"
+      required
+    >
+  </div>
 
-        <input
-          id="batchItemName"
-          type="text"
-          placeholder="Contoh: Truz Friend Sale"
-          required
-        >
+  <div class="batch-info-field batch-info-full">
+    <label for="batchPriceMode">Tipe Harga</label>
+    <select id="batchPriceMode">
+      <option value="same">
+        Harga Sama untuk Semua Member
+      </option>
+      <option value="different">
+        Harga Berbeda per Member
+      </option>
+    </select>
+  </div>
 
-        <label>Tipe Harga</label>
-
-        <select id="batchPriceMode">
-
-          <option value="same">
-            Harga Sama untuk Semua Member
-          </option>
-
-          <option value="different">
-            Harga Berbeda per Member
-          </option>
-
-        </select>
-
+</div>
 
         <!-- =====================================
              HARGA SAMA UNTUK SEMUA MEMBER
@@ -24276,34 +24281,41 @@ function showRecapForm(category) {
 
   <div id="batchCommonFields">
 
-  <hr>
+ 
+<hr>
 
-  <h3>Harga Batch</h3>
+<h3>Harga Batch</h3>
 
-  <label>Harga Satuan</label>
+<div class="batch-price-grid">
 
-  <input
-    id="batchCommonPrice"
-    type="text"
-    class="currency-input"
-    value=""
-    placeholder="50.000"
-  >
+  <div class="batch-price-field">
+    <label for="batchCommonPrice">Harga Satuan</label>
+    <input
+      id="batchCommonPrice"
+      type="text"
+      class="currency-input"
+      value=""
+      placeholder="50.000"
+    >
+  </div>
 
-  <label>DP Satuan</label>
+  <div class="batch-price-field">
+    <label for="batchCommonDp">DP Satuan</label>
+    <input
+      id="batchCommonDp"
+      type="text"
+      class="currency-input"
+      value=""
+      placeholder="20.000"
+    >
+  </div>
 
-  <input
-    id="batchCommonDp"
-    type="text"
-    class="currency-input"
-    value=""
-    placeholder="20.000"
-  >
+</div>
 
-  <small>
-    Harga dan DP di atas adalah harga per 1 pcs.
-    Total akan otomatis mengikuti Quantity masing-masing customer.
-  </small>
+<small>
+  Harga dan DP di atas adalah harga per 1 pcs.
+  Total akan otomatis mengikuti Quantity masing-masing customer.
+</small>
 
 </div>
 
@@ -24332,22 +24344,72 @@ function showRecapForm(category) {
 
         <h3>Pengaturan Batch</h3>
 
-<label>Jenis Rekap</label>
 
-<select id="batchRecapDataType">
-  <option value="baru">
-    Rekap Baru
-  </option>
+<h3>Pengaturan Batch</h3>
 
-  <option value="lama">
-    Rekap Lama
-  </option>
-</select>
+<div class="batch-settings-grid">
 
-<small>
-  Rekap Lama = Deadline CO diisi manual dari data sebelumnya.
-  Rekap Baru = Deadline CO dihitung otomatis 3 bulan setelah Arrived Admin.
-</small>
+  <!-- JENIS REKAP -->
+  <div class="batch-settings-field">
+    <label for="batchRecapDataType">Jenis Rekap</label>
+
+    <select id="batchRecapDataType">
+      <option value="baru">Rekap Baru</option>
+      <option value="lama">Rekap Lama</option>
+    </select>
+
+    <small>
+      Rekap Lama = Deadline CO diisi manual dari data sebelumnya.
+      Rekap Baru = Deadline CO dihitung otomatis 3 bulan setelah Arrived Admin.
+    </small>
+  </div>
+
+  <!-- SUMBER STOK -->
+  <div
+    id="batchStockSourceContainer"
+    class="batch-settings-field"
+    style="display:black;"
+  >
+    <label for="batchStockSource">Sumber Stok</label>
+
+    <select id="batchStockSource">
+      <option value="ready">Stok Ready</option>
+      <option value="seller">Stok Seller</option>
+      <option value="multi_seller">Stok Multi Seller</option>
+    </select>
+
+    <small>
+      Stok Ready langsung Arrived Admin.
+      Stok Seller mengikuti tracking Pembelian Stok per batch.
+      Stok Multi Seller mengikuti tracking Pembelian Stok per customer.
+    </small>
+  </div>
+
+  <!-- DEADLINE DP -->
+  <div class="batch-settings-field">
+    <label for="batchDpDeadline">Deadline DP</label>
+    <input
+      type="date"
+      id="batchDpDeadline"
+    >
+  </div>
+
+  <!-- DEADLINE CO -->
+  <div class="batch-settings-field">
+    <label for="batchCoDeadline">Deadline CO Shopee</label>
+
+    <input
+      type="date"
+      id="batchCoDeadline"
+    >
+
+    <small id="batchCoDeadlineInfo">
+      Untuk Rekap Baru, deadline akan dihitung otomatis
+      saat batch menjadi Arrived Admin.
+    </small>
+  </div>
+
+</div>
 
 
 <!-- SUMBER STOK KHUSUS TREASURE INA -->
