@@ -24310,3 +24310,196 @@ label:has(.co-item-checkbox) {
   }
 
 }
+
+
+     
+/* =====================================================
+   DEAR NADIYA - RIWAYAT / ARSIP CO
+===================================================== */
+
+/* Container arsip */
+#coArchiveContainer {
+  width: 100% !important;
+  padding: 16px !important;
+  margin-top: 10px !important;
+
+  border: 1px solid #E8DDEC !important;
+  border-radius: 15px !important;
+
+  background: linear-gradient(
+    125deg,
+    #FCF7FA 0%,
+    #F5F0F9 50%,
+    #EFF6F8 100%
+  ) !important;
+
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* Judul jumlah riwayat */
+#coArchiveContainer > div:first-child {
+  padding: 5px 3px 14px !important;
+  margin-bottom: 12px !important;
+}
+
+#coArchiveContainer > div:first-child h3 {
+  color: #78628F !important;
+  font-size: 17px !important;
+  font-weight: 750 !important;
+  margin: 0 0 6px !important;
+}
+
+#coArchiveContainer > div:first-child p {
+  color: #87909D !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+/* Area tabel */
+#coArchiveContainer > div:nth-child(2) {
+  width: 100% !important;
+  overflow-x: auto !important;
+  border: 1px solid #E9DFEC !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tabel utama */
+#coArchiveContainer table {
+  width: 100% !important;
+  min-width: 1050px;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: #FFFFFF !important;
+  color: #596B7C !important;
+  font-size: 12px !important;
+}
+
+/* Header tabel */
+#coArchiveContainer table thead th {
+  padding: 12px 11px !important;
+
+  background: linear-gradient(
+    110deg,
+    #F1E5F0,
+    #ECE8F5,
+    #E5F0F3
+  ) !important;
+
+  color: #725E85 !important;
+  font-weight: 750 !important;
+  font-size: 12px !important;
+
+  border-bottom: 1px solid #E4D9E9 !important;
+  white-space: nowrap !important;
+}
+
+/* Sel tabel */
+#coArchiveContainer table tbody td {
+  padding: 11px !important;
+  border-bottom: 1px solid #F0EAF1 !important;
+  color: #647486 !important;
+  vertical-align: middle !important;
+}
+
+/* Baris selang-seling */
+#coArchiveContainer table tbody tr:nth-child(odd) td {
+  background: #FFFFFF !important;
+}
+
+#coArchiveContainer table tbody tr:nth-child(even) td {
+  background: #FCF7FA !important;
+}
+
+/* Hover */
+#coArchiveContainer table tbody tr:hover td {
+  background: #F5EFF8 !important;
+}
+
+/* Nama customer */
+#coArchiveContainer table tbody td strong {
+  color: #78628F !important;
+  font-weight: 700 !important;
+}
+
+/* Status arsip */
+#coArchiveContainer table tbody td span {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #FCECF2;
+  color: #B77B98 !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+}
+
+/* =========================================
+   TABEL DETAIL BARANG CUSTOMER
+========================================= */
+
+#coArchiveContainer table table {
+  min-width: 850px !important;
+  border-radius: 9px !important;
+  overflow: hidden !important;
+  border: 1px solid #E9DFEC !important;
+}
+
+#coArchiveContainer table table thead th {
+  background: linear-gradient(
+    110deg,
+    #F8EAF1,
+    #F1ECF7,
+    #EAF3F6
+  ) !important;
+  padding: 10px !important;
+}
+
+#coArchiveContainer table table tbody td {
+  padding: 9px 10px !important;
+  font-size: 11px !important;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  #coArchiveContainer {
+    padding: 11px !important;
+  }
+
+  #coArchiveContainer table {
+    min-width: 950px !important;
+  }
+}
+
+/* =========================================
+   RESPONSIVE PONSEL
+========================================= */
+
+@media (max-width: 600px) {
+  #coArchiveContainer {
+    padding: 9px !important;
+    border-radius: 12px !important;
+  }
+
+  #coArchiveContainer > div:first-child h3 {
+    font-size: 15px !important;
+  }
+
+  #coArchiveContainer > div:nth-child(2) {
+    border-radius: 9px !important;
+  }
+
+  #coArchiveContainer table {
+    min-width: 900px !important;
+    font-size: 11px !important;
+  }
+
+  #coArchiveContainer table thead th,
+  #coArchiveContainer table tbody td {
+    padding: 9px !important;
+  }
+}
