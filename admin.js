@@ -48440,8 +48440,8 @@ const actualPaymentStatus =
 container.innerHTML = `
 
   <div
-    class="panel recap-form"
-  >
+  class="panel recap-form dn-edit-customer"
+>
 
     <h3>
       ✏️ Edit Rekap GO
