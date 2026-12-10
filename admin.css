@@ -24503,3 +24503,507 @@ label:has(.co-item-checkbox) {
     padding: 9px !important;
   }
 }
+
+   
+/* =====================================================
+   DEAR NADIYA - PEMBELIAN STOK
+   SERENITY × ROSE QUARTZ × LILAC
+   VISUAL ONLY
+===================================================== */
+
+.purchase-stock-page {
+  --ps-serenity: #DCECF2;
+  --ps-rose: #F5DFEA;
+  --ps-lilac: #EAE2F3;
+  --ps-purple: #9273A8;
+  --ps-text: #52677C;
+  --ps-muted: #8995A3;
+  --ps-border: #E8DDEB;
+
+  color: var(--ps-text);
+}
+
+/* =========================================
+   A. HEADER HALAMAN
+========================================= */
+
+.purchase-stock-page {
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(220,236,242,.36),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(245,223,234,.38),
+      transparent 42%
+    );
+  border-radius: 18px;
+}
+
+.purchase-stock-page > div:first-child {
+  align-items: center !important;
+  margin-bottom: 20px !important;
+}
+
+.purchase-stock-page > div:first-child h2 {
+  color: #647F99 !important;
+  font-size: 23px !important;
+  font-weight: 750 !important;
+}
+
+.purchase-stock-page > div:first-child div {
+  color: #8793A1;
+}
+
+/* Tombol header */
+
+#addPurchaseStockButton,
+#createPurchaseStockTrackingUpdateButton,
+#createShopeeCOListButton {
+  border: 1px solid rgba(255,255,255,.7) !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  font-weight: 650 !important;
+  box-shadow: 0 3px 10px rgba(140,120,170,.09);
+  transition: .2s ease;
+}
+
+#addPurchaseStockButton {
+  background: linear-gradient(
+    110deg,
+    #AFCBD9,
+    #C7DCE7,
+    #EBCDDD
+  ) !important;
+  min-height: 47px;
+}
+
+#createPurchaseStockTrackingUpdateButton {
+  background: linear-gradient(
+    110deg,
+    #9EB8CE,
+    #C5DCE7
+  ) !important;
+}
+
+#createShopeeCOListButton {
+  background: linear-gradient(
+    110deg,
+    #C4B0D6,
+    #E5C9DD
+  ) !important;
+}
+
+#addPurchaseStockButton:hover,
+#createPurchaseStockTrackingUpdateButton:hover,
+#createShopeeCOListButton:hover {
+  filter: brightness(1.035);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   B. SEARCH
+========================================= */
+
+#purchaseStockSearchInput {
+  min-height: 43px !important;
+  padding: 11px 15px !important;
+  border: 1px solid #E4D8E9 !important;
+  border-radius: 12px !important;
+
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FDF8FC,
+    #F5F9FB
+  ) !important;
+
+  color: #536B80 !important;
+  box-shadow: 0 3px 9px rgba(150,120,170,.045);
+}
+
+#purchaseStockSearchInput:focus {
+  outline: none !important;
+  border-color: #CDB8D9 !important;
+  box-shadow: 0 0 0 3px rgba(205,184,217,.16) !important;
+}
+
+/* =========================================
+   C. KARTU DAFTAR PEMBELIAN
+========================================= */
+
+#purchaseStockList > div:first-child {
+  background: linear-gradient(
+    140deg,
+    #FFFFFF 0%,
+    #FCF8FC 55%,
+    #F4F8FA 100%
+  ) !important;
+
+  border: 1px solid #E9DFED !important;
+  border-radius: 17px !important;
+  overflow: hidden !important;
+
+  box-shadow: 0 5px 17px rgba(145,120,165,.07);
+}
+
+/* Judul daftar */
+
+#purchaseStockList > div:first-child > div:first-child {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #EAE1ED !important;
+  color: #6E6486 !important;
+  font-size: 15px !important;
+}
+
+/* Jumlah barang */
+
+#purchaseStockList > div:first-child > div:first-child span {
+  color: #A17DA7 !important;
+}
+
+/* =========================================
+   D. KATEGORI TRACKING
+========================================= */
+
+.purchase-stock-tracking-group-button {
+  min-height: 45px !important;
+  padding: 12px 16px !important;
+
+  background: linear-gradient(
+    105deg,
+    #F5EAF2 0%,
+    #F0ECF7 55%,
+    #EAF3F6 100%
+  ) !important;
+
+  color: #6F5C83 !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+
+  border: none !important;
+  transition: .2s ease;
+}
+
+.purchase-stock-tracking-group-button:hover {
+  background: linear-gradient(
+    105deg,
+    #F7E4EF,
+    #EDE5F4,
+    #E4F0F3
+  ) !important;
+}
+
+.purchase-stock-tracking-group-button span:last-child {
+  color: #9876A9 !important;
+}
+
+/* =========================================
+   E. BARIS PEMBELIAN
+========================================= */
+
+#purchaseStockList table {
+  color: #596F83;
+}
+
+#purchaseStockList table tbody tr:not(:has(.purchase-stock-tracking-group-button))
+:not(.purchase-stock-detail-row) {
+  transition: background .2s ease;
+}
+
+#purchaseStockList table tbody tr:not(:has(.purchase-stock-tracking-group-button))
+:not(.purchase-stock-detail-row) > td {
+  padding: 13px 14px !important;
+  border-top: 1px solid #F0E8F1 !important;
+  background: rgba(255,255,255,.76);
+}
+
+#purchaseStockList table tbody tr:not(:has(.purchase-stock-tracking-group-button))
+:not(.purchase-stock-detail-row):hover > td {
+  background: #F9F2F8 !important;
+}
+
+/* Nama barang */
+
+#purchaseStockList table tbody td strong {
+  color: #617B94 !important;
+  font-size: 13px;
+}
+
+/* Informasi tambahan */
+
+#purchaseStockList table tbody td div {
+  color: #9295A4;
+  line-height: 1.5;
+}
+
+/* =========================================
+   F. TOMBOL DETAIL, EDIT, HAPUS
+========================================= */
+
+.purchase-stock-detail-button {
+  background: linear-gradient(
+    110deg,
+    #9E8ABD,
+    #B9D1DF
+  ) !important;
+
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 20px !important;
+  font-weight: 650 !important;
+}
+
+.purchase-stock-edit-item-button {
+  background: #F2EAF7 !important;
+  color: #86669D !important;
+  border: 1px solid #DDCDE8 !important;
+  border-radius: 9px !important;
+}
+
+.purchase-stock-delete-item-button {
+  background: #FCEEF2 !important;
+  color: #B77F97 !important;
+  border: 1px solid #EFD5DF !important;
+  border-radius: 9px !important;
+}
+
+.purchase-stock-detail-button,
+.purchase-stock-edit-item-button,
+.purchase-stock-delete-item-button {
+  transition: .2s ease;
+}
+
+.purchase-stock-detail-button:hover,
+.purchase-stock-edit-item-button:hover,
+.purchase-stock-delete-item-button:hover {
+  filter: brightness(.97);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   G. PANEL DETAIL PEMBELIAN
+========================================= */
+
+.purchase-stock-detail-row > td {
+  padding: 8px 12px 14px !important;
+  background: linear-gradient(
+    120deg,
+    #F8F0F7,
+    #F1EFF8,
+    #EEF5F7
+  ) !important;
+}
+
+.purchase-stock-detail-panel {
+  background: linear-gradient(
+    125deg,
+    #FFFFFF,
+    #FCF8FC,
+    #F4F8FA
+  ) !important;
+
+  border: 1px solid #E5D9EA !important;
+  border-radius: 14px !important;
+  padding: 17px !important;
+  margin-top: 5px !important;
+
+  box-shadow: 0 3px 12px rgba(150,120,170,.055);
+}
+
+/* Judul detail */
+
+.purchase-stock-detail-panel > div:first-child {
+  color: #816791 !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  margin-bottom: 13px !important;
+}
+
+/* Grid informasi */
+
+.purchase-stock-detail-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+}
+
+.purchase-stock-detail-grid > div {
+  padding: 11px 12px !important;
+  border: 1px solid #EBE2EF !important;
+  border-radius: 10px !important;
+
+  background: linear-gradient(
+    120deg,
+    #FDF9FC,
+    #F4F7FA
+  ) !important;
+
+  min-width: 0;
+}
+
+.purchase-stock-detail-grid > div > span {
+  color: #9290A2 !important;
+  font-size: 11px !important;
+}
+
+.purchase-stock-detail-grid > div > div {
+  color: #61758A !important;
+  font-size: 13px !important;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   H. ALOKASI BARANG
+========================================= */
+
+.purchase-stock-detail-panel > div:nth-child(3) {
+  border-color: #E7DCEB !important;
+}
+
+.purchase-stock-detail-panel strong {
+  color: #77628E;
+}
+
+.purchase-stock-allocation-button {
+  background: linear-gradient(
+    110deg,
+    #EADFF1,
+    #DDEBF1
+  ) !important;
+
+  color: #79628F !important;
+  border: 1px solid #DDCFE8 !important;
+  border-radius: 9px !important;
+}
+
+.purchase-stock-detail-panel > div:nth-child(3) > div > div {
+  border-bottom-color: #EDE4EF !important;
+}
+
+.purchase-stock-detail-panel > div:nth-child(3) > div > div > div {
+  color: #64778B;
+}
+
+/* =========================================
+   I. ARSIP PEMBELIAN
+========================================= */
+
+#purchaseStockList details {
+  border-top: 1px solid #E9DFEC !important;
+  background: #FCF8FB !important;
+}
+
+#purchaseStockList details summary {
+  background: linear-gradient(
+    110deg,
+    #F5E9F2,
+    #F0ECF7,
+    #EAF3F6
+  ) !important;
+
+  color: #79648F !important;
+  min-height: 44px;
+  padding: 13px 16px !important;
+}
+
+#purchaseStockList details > div {
+  border-color: #E9DFEC !important;
+}
+
+#purchaseStockList details table thead th {
+  background: #F0EAF5 !important;
+  color: #77648B !important;
+  border-bottom: 1px solid #E5D9E9;
+}
+
+#purchaseStockList details table tbody td {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #F0E9F1 !important;
+  color: #63758A !important;
+}
+
+/* =========================================
+   J. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .purchase-stock-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+/* =========================================
+   K. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .purchase-stock-page {
+    padding: 0 !important;
+  }
+
+  .purchase-stock-page > div:first-child {
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .purchase-stock-page > div:first-child h2 {
+    font-size: 20px !important;
+  }
+
+  .purchase-stock-page > div:first-child > div:last-child {
+    width: 100%;
+    justify-content: flex-start !important;
+  }
+
+  #addPurchaseStockButton {
+    width: 100% !important;
+  }
+
+  #createPurchaseStockTrackingUpdateButton,
+  #createShopeeCOListButton {
+    flex: 1 1 auto;
+    font-size: 11px !important;
+    padding: 9px !important;
+  }
+
+  #purchaseStockList > div:first-child {
+    border-radius: 13px !important;
+  }
+
+  #purchaseStockList > div:first-child > div:first-child {
+    padding: 13px !important;
+  }
+
+  .purchase-stock-tracking-group-button {
+    min-height: 43px !important;
+    padding: 11px 12px !important;
+  }
+
+  #purchaseStockList table {
+    min-width: 700px !important;
+  }
+
+  .purchase-stock-detail-panel {
+    padding: 12px !important;
+  }
+
+  .purchase-stock-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .purchase-stock-detail-grid > div {
+    padding: 9px !important;
+  }
+
+  .purchase-stock-detail-panel > div:nth-child(3) {
+    overflow-wrap: anywhere;
+  }
+
+}
