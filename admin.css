@@ -22089,3 +22089,305 @@ textarea:focus {
   }
 
 }
+
+   
+/* =====================================================
+   DEAR NADIYA - WHATSAPP BILLING MODAL
+   Serenity + Rose Quartz + Lilac
+===================================================== */
+
+/* OVERLAY */
+
+#whatsappBillingModal {
+  background: rgba(74, 91, 111, .38) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 16px !important;
+}
+
+/* PANEL UTAMA */
+
+#whatsappBillingModal > div {
+  width: min(960px, 96vw) !important;
+  max-height: 92vh !important;
+  overflow-y: auto !important;
+  padding: 25px !important;
+  border: 1px solid #E7E3ED !important;
+  border-radius: 19px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(222,215,239,.24), transparent 35%),
+    linear-gradient(145deg, #FFFFFF, #FAFCFD) !important;
+  box-shadow: 0 15px 50px rgba(76, 98, 119, .17) !important;
+  scrollbar-width: thin;
+  scrollbar-color: #C5D9E2 #F5F7F9;
+}
+
+/* HEADER */
+
+#whatsappBillingModal > div > div:first-child {
+  padding-bottom: 16px !important;
+  margin-bottom: 17px !important;
+  border-bottom: 1px solid #EDF0F3 !important;
+}
+
+#whatsappBillingModal h3 {
+  color: #7297A9 !important;
+  font-size: 20px !important;
+  font-weight: 750 !important;
+}
+
+#whatsappBillingModal > div > div:first-child p {
+  color: #B17F91 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+#closeWhatsAppBillingModal {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid #F0DDE4 !important;
+  border-radius: 10px !important;
+  background: #FFF4F6 !important;
+  color: #B47D8D !important;
+  font-size: 18px !important;
+  transition: .2s ease;
+}
+
+#closeWhatsAppBillingModal:hover {
+  background: #FCE8EE !important;
+}
+
+/* KARTU SECTION */
+
+#whatsappBillingModal > div > div:nth-child(2),
+#whatsappBillingModal > div > div:nth-child(3),
+#whatsappBillingModal > div > div:nth-child(4) {
+  padding: 16px !important;
+  margin-bottom: 15px !important;
+  border: 1px solid #E5EAF0 !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.92) !important;
+  box-shadow: 0 3px 12px rgba(120, 150, 170, .035);
+}
+
+/* JUDUL SECTION */
+
+#whatsappBillingModal strong {
+  color: #587A90 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* PILIHAN RADIO */
+
+#whatsappBillingModal label {
+  color: #637C8D !important;
+  font-size: 13px !important;
+}
+
+#whatsappBillingModal input[type="radio"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-height: auto !important;
+  margin-right: 5px !important;
+  accent-color: #88B2C4 !important;
+  vertical-align: middle;
+}
+
+#whatsappBillingModal input[type="radio"]:checked {
+  accent-color: #88B2C4 !important;
+}
+
+/* KETERANGAN */
+
+#whatsappBillingModal small {
+  color: #8999A5 !important;
+  font-size: 11px !important;
+  line-height: 1.65 !important;
+}
+
+/* PILIH SEMUA DAN HAPUS SEMUA */
+
+#selectAllBillingBatch,
+#clearAllBillingBatch {
+  min-height: 32px !important;
+  padding: 6px 11px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#selectAllBillingBatch {
+  border: 1px solid #B8D2DE !important;
+  background: #EDF6F9 !important;
+  color: #668DA1 !important;
+}
+
+#clearAllBillingBatch {
+  border: 1px solid #EED6DE !important;
+  background: #FFF3F6 !important;
+  color: #B47D8D !important;
+}
+
+#selectAllBillingBatch:hover {
+  background: #DDEDF3 !important;
+}
+
+#clearAllBillingBatch:hover {
+  background: #FCE7ED !important;
+}
+
+/* DAFTAR BATCH */
+
+#whatsappBillingBatchList {
+  gap: 10px !important;
+}
+
+#whatsappBillingBatchList > label {
+  display: block !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 13px !important;
+  border: 1px solid #E3E9EF !important;
+  border-radius: 11px !important;
+  background: #FBFCFD !important;
+  transition: .2s ease;
+}
+
+#whatsappBillingBatchList > label:hover {
+  border-color: #B7D3DF !important;
+  background: #F3F9FB !important;
+  box-shadow: 0 3px 10px rgba(125, 166, 185, .08);
+}
+
+#whatsappBillingBatchList input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  min-height: auto !important;
+  accent-color: #83AFC2 !important;
+  vertical-align: middle;
+}
+
+#whatsappBillingBatchList > label strong {
+  color: #65899F !important;
+  font-size: 13px !important;
+}
+
+#whatsappBillingBatchList > label > div {
+  color: #929FAA !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+/* PREVIEW */
+
+#whatsappBillingModal textarea#whatsappBillingPreview {
+  display: block !important;
+  width: 100% !important;
+  min-height: 420px !important;
+  box-sizing: border-box !important;
+  margin-top: 12px !important;
+  padding: 15px !important;
+  border: 1px solid #DCE7ED !important;
+  border-radius: 11px !important;
+  background: #F9FBFC !important;
+  color: #536777 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  resize: vertical !important;
+  outline: none !important;
+}
+
+#whatsappBillingModal textarea#whatsappBillingPreview:focus {
+  border-color: #AFCBD9 !important;
+  box-shadow: 0 0 0 3px rgba(175, 203, 217, .18) !important;
+}
+
+/* AREA TOMBOL */
+
+#whatsappBillingModal > div > div:last-child {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 17px !important;
+}
+
+/* BATAL */
+
+#cancelWhatsAppBilling {
+  min-height: 42px !important;
+  padding: 10px 19px !important;
+  border: 1px solid #EED8E0 !important;
+  border-radius: 10px !important;
+  background: #FFF3F6 !important;
+  color: #B47D8D !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* SALIN TAGIHAN */
+
+#copyWhatsAppBilling {
+  min-height: 44px !important;
+  min-width: 190px !important;
+  padding: 11px 20px !important;
+  border: none !important;
+  border-radius: 11px !important;
+  background: linear-gradient(110deg, #AFCBD9, #B8D1DF) !important;
+  color: #456B80 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(137, 174, 193, .18);
+  transition: .2s ease;
+}
+
+#copyWhatsAppBilling:hover {
+  background: linear-gradient(110deg, #9FC2D2, #AFCBD9) !important;
+  transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+  #whatsappBillingModal {
+    padding: 8px !important;
+    align-items: center !important;
+  }
+
+  #whatsappBillingModal > div {
+    width: 100% !important;
+    max-height: 94vh !important;
+    padding: 16px !important;
+    border-radius: 15px !important;
+  }
+
+  #whatsappBillingModal > div > div:nth-child(2),
+  #whatsappBillingModal > div > div:nth-child(3),
+  #whatsappBillingModal > div > div:nth-child(4) {
+    padding: 12px !important;
+  }
+
+  #whatsappBillingBatchList {
+    grid-template-columns: 1fr !important;
+  }
+
+  #whatsappBillingModal > div > div:last-child {
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+  }
+
+  #cancelWhatsAppBilling,
+  #copyWhatsAppBilling {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #whatsappBillingModal textarea#whatsappBillingPreview {
+    min-height: 350px !important;
+  }
+}
