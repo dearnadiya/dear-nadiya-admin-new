@@ -24342,9 +24342,6 @@ function showRecapForm(category) {
 
         <hr>
 
-        <h3>Pengaturan Batch</h3>
-
-
 <h3>Pengaturan Batch</h3>
 
 <div class="batch-settings-grid">
@@ -24410,59 +24407,6 @@ function showRecapForm(category) {
   </div>
 
 </div>
-
-
-<!-- SUMBER STOK KHUSUS TREASURE INA -->
-<div
-  id="batchStockSourceContainer"
-  style="display:black;"
->
-  <label>Sumber Stok</label>
-
-  
-<select id="batchStockSource">
-  <option value="ready">
-    Stok Ready
-  </option>
-
-  <option value="seller">
-    Stok Seller
-  </option>
-
-  <option value="multi_seller">
-    Stok Multi Seller
-  </option>
-</select>
-
-<small>
-  Stok Ready langsung Arrived Admin.
-  Stok Seller mengikuti tracking Pembelian Stok per batch.
-  Stok Multi Seller mengikuti tracking Pembelian Stok per customer.
-</small>
-</div>
-
-
-        <label>
-         Deadline DP
-        </label>
-        <input
-         type="date"
-         id="batchDpDeadline"
-        >
-
-        <label>
-  Deadline CO Shopee
-</label>
-
-<input
-  type="date"
-  id="batchCoDeadline"
->
-
-<small id="batchCoDeadlineInfo">
-  Untuk Rekap Baru, deadline akan dihitung otomatis
-  saat batch menjadi Arrived Admin.
-</small>
 
         <div class="form-actions">
 
