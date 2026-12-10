@@ -21253,3 +21253,310 @@ textarea:focus {
     padding: 22px 26px !important;
   }
 }
+
+   
+/* =====================================================
+   DEAR NADIYA - REDESIGN FORM TAMBAH BATCH
+   VISUAL ONLY - NO LOGIC CHANGES
+===================================================== */
+
+/* PANEL FORM */
+
+#recapFormContainer .recap-form {
+  padding: 24px !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+}
+
+/* JUDUL BAGIAN */
+
+#recapFormContainer #batchRecapForm h3 {
+  color: #789EAF !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  margin: 12px 0 10px !important;
+}
+
+/* PEMISAH */
+
+#recapFormContainer #batchRecapForm > hr,
+#recapFormContainer #batchCommonFields > hr {
+  border: 0 !important;
+  border-top: 1px solid #E8EDF0 !important;
+  margin: 20px 0 !important;
+}
+
+/* LABEL */
+
+#recapFormContainer #batchRecapForm label {
+  color: #66899D !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  margin: 0 0 6px !important;
+}
+
+/* INPUT */
+
+#recapFormContainer #batchRecapForm input:not([type="hidden"]),
+#recapFormContainer #batchRecapForm select,
+#recapFormContainer #batchRecapForm textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #DCE6EC !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  color: #526B7B !important;
+  font-size: 13px !important;
+  font-family: inherit !important;
+  box-shadow: none !important;
+}
+
+#recapFormContainer #batchRecapForm input:focus,
+#recapFormContainer #batchRecapForm select:focus,
+#recapFormContainer #batchRecapForm textarea:focus {
+  outline: none !important;
+  border-color: #A9C8D8 !important;
+  box-shadow: 0 0 0 3px rgba(169,200,216,.20) !important;
+}
+
+/* =====================================================
+   1. INFORMASI BATCH
+===================================================== */
+
+#recapFormContainer .batch-info-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px 18px !important;
+  margin: 16px 0 22px !important;
+}
+
+#recapFormContainer .batch-info-field {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+#recapFormContainer .batch-info-full {
+  grid-column: 1 / -1 !important;
+}
+
+/* =====================================================
+   2. HARGA BATCH
+===================================================== */
+
+#recapFormContainer .batch-price-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 12px 0 8px !important;
+}
+
+#recapFormContainer .batch-price-field {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+/* KETERANGAN */
+
+#recapFormContainer #batchRecapForm small {
+  display: block !important;
+  color: #8798A3 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  margin-top: 6px !important;
+}
+
+/* =====================================================
+   3. VERSI / MEMBER
+===================================================== */
+
+#recapFormContainer #batchItemsContainer {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  align-items: start !important;
+  margin-top: 14px !important;
+}
+
+#recapFormContainer #batchItemsContainer .batch-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 15px !important;
+
+  border: 1px solid #E8DDEB !important;
+  border-radius: 15px !important;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #FCF9FC
+  ) !important;
+
+  box-shadow: 0 3px 12px rgba(120,158,175,.07) !important;
+}
+
+/* HEADER MEMBER */
+
+#recapFormContainer #batchItemsContainer .batch-item-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid #EDF0F2 !important;
+}
+
+#recapFormContainer #batchItemsContainer .batch-item-header strong {
+  color: #789EAF !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+/* FIELD MEMBER */
+
+#recapFormContainer #batchItemsContainer .batch-item label {
+  display: block !important;
+  margin: 8px 0 4px !important;
+  font-size: 11px !important;
+}
+
+#recapFormContainer #batchItemsContainer .batch-item input,
+#recapFormContainer #batchItemsContainer .batch-item select {
+  min-height: 38px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+}
+
+#recapFormContainer #batchItemsContainer .batch-item textarea {
+  min-height: 65px !important;
+}
+
+/* TOMBOL HAPUS MEMBER */
+
+#recapFormContainer #batchItemsContainer .remove-batch-item {
+  min-height: 32px !important;
+  padding: 6px 10px !important;
+  border: 1px solid #F0D5DE !important;
+  border-radius: 9px !important;
+  background: #FFF4F6 !important;
+  color: #B47D8C !important;
+  font-size: 11px !important;
+}
+
+/* TOMBOL TAMBAH MEMBER */
+
+#recapFormContainer #addBatchItemButton {
+  width: 100% !important;
+  min-height: 44px !important;
+  margin-top: 12px !important;
+  border: 1px dashed #A9C8D8 !important;
+  border-radius: 11px !important;
+  background: #F1F7FA !important;
+  color: #66899D !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* =====================================================
+   4. PENGATURAN BATCH
+===================================================== */
+
+#recapFormContainer .batch-settings-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 15px 18px !important;
+  margin-top: 12px !important;
+}
+
+#recapFormContainer .batch-settings-field {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+/* =====================================================
+   5. TOMBOL SIMPAN DAN BATAL
+===================================================== */
+
+#recapFormContainer .recap-form .form-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 20px !important;
+}
+
+#recapFormContainer .recap-form .form-actions button {
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+#recapFormContainer .recap-form .form-actions button[type="submit"] {
+  flex: 1 !important;
+  background: #AFCBD9 !important;
+  border-color: #AFCBD9 !important;
+  color: #496B7D !important;
+}
+
+#recapFormContainer .recap-form #cancelBatchButton {
+  min-width: 100px !important;
+  background: #FFF2F5 !important;
+  border: 1px solid #F0D5DE !important;
+  color: #B47D8C !important;
+}
+
+/* =====================================================
+   6. RESPONSIVE TABLET DAN HP
+===================================================== */
+
+@media (max-width: 700px) {
+
+  #recapFormContainer .recap-form {
+    padding: 16px !important;
+  }
+
+  /* Semua bagian utama menjadi satu kolom */
+
+  #recapFormContainer .batch-info-grid,
+  #recapFormContainer .batch-price-grid,
+  #recapFormContainer .batch-settings-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  #recapFormContainer .batch-info-full {
+    grid-column: auto !important;
+  }
+
+  /* Satu kartu member per baris */
+
+  #recapFormContainer #batchItemsContainer {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Tombol */
+
+  #recapFormContainer .recap-form .form-actions {
+    flex-direction: column !important;
+  }
+
+  #recapFormContainer .recap-form .form-actions button {
+    width: 100% !important;
+  }
+
+  #recapFormContainer .recap-form #cancelBatchButton {
+    width: 100% !important;
+  }
+
+}
