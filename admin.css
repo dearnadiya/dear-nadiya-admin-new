@@ -22835,3 +22835,633 @@ textarea:focus {
     padding: 7px !important;
   }
 }
+
+   
+/* =====================================================
+   DEAR NADIYA - TABUNGAN ALBUM & LIGHTSTICK
+   ROSE QUARTZ + LILAC + SERENITY
+===================================================== */
+
+:root {
+  --dn-rose: #F3DDE8;
+  --dn-rose-light: #FCF4F8;
+  --dn-lilac: #EDE5F3;
+  --dn-lilac-dark: #B79BCB;
+  --dn-serenity: #DDECF0;
+  --dn-text: #596B7C;
+  --dn-heading: #806B8D;
+  --dn-border: #E9DCEC;
+}
+
+/* =========================================
+   A. RINGKASAN CUSTOMER DI ATAS
+========================================= */
+
+#tabunganSummary > div {
+  background: linear-gradient(
+    125deg,
+    #FFFFFF,
+    #FCF5F9,
+    #F2F8FA
+  ) !important;
+
+  border: 1px solid var(--dn-border) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 3px 10px rgba(150, 120, 160, .06);
+}
+
+#tabunganSummary > div:nth-child(2) {
+  background: linear-gradient(
+    120deg,
+    #F9EFF5,
+    #F1EBF7
+  ) !important;
+}
+
+#tabunganSummary > div:nth-child(3) {
+  background: linear-gradient(
+    120deg,
+    #F0F5F8,
+    #EAF5F4
+  ) !important;
+}
+
+/* =========================================
+   B. TABUNGAN ALBUM - KARTU BATCH
+========================================= */
+
+.tabungan-album-batch {
+  background: linear-gradient(
+    135deg,
+    #FFFAFC 0%,
+    #F9F5FA 50%,
+    #F3F9FA 100%
+  ) !important;
+
+  border: 1px solid #E7D9EA !important;
+  border-radius: 16px !important;
+  padding: 15px !important;
+
+  box-shadow: 0 4px 14px rgba(155, 125, 165, .07);
+  margin-bottom: 18px !important;
+}
+
+/* Header batch */
+
+.tabungan-album-batch-header {
+  background: linear-gradient(
+    110deg,
+    #F3DDE8 0%,
+    #EDE4F2 50%,
+    #DDECF0 100%
+  ) !important;
+
+  border: 1px solid #E5D7E9 !important;
+  border-radius: 12px !important;
+
+  padding: 12px 14px !important;
+  transition: .2s ease;
+}
+
+.tabungan-album-batch-header:hover {
+  filter: saturate(1.05);
+  box-shadow: 0 3px 10px rgba(150, 120, 160, .08);
+}
+
+/* Ikon batch */
+
+.tabungan-album-batch-header > div:first-child > div:first-child {
+  background: linear-gradient(
+    135deg,
+    #E9D8EF,
+    #DDECF0
+  ) !important;
+}
+
+/* Nama batch */
+
+.tabungan-album-batch-header > div:first-child > div:last-child > div:first-child {
+  color: #806B8D !important;
+}
+
+/* Jumlah customer */
+
+.tabungan-album-batch-header > div:first-child > div:last-child > div:last-child {
+  color: #728797 !important;
+}
+
+/* =========================================
+   C. RINGKASAN TOTAL TARGET DAN TERKUMPUL
+========================================= */
+
+.tabungan-album-batch-content {
+  padding-top: 8px !important;
+}
+
+/* Kartu ringkasan */
+
+.tabungan-album-batch-content > div:first-child > div {
+  background: linear-gradient(
+    125deg,
+    #FFFFFF,
+    #FCF4F8,
+    #F2F8FA
+  ) !important;
+
+  border: 1px solid #E9DFEC;
+  border-radius: 11px !important;
+  padding: 13px 15px !important;
+}
+
+.tabungan-album-batch-content > div:first-child > div:first-child {
+  background: linear-gradient(
+    120deg,
+    #F9EAF1,
+    #F3EDF6
+  ) !important;
+}
+
+.tabungan-album-batch-content > div:first-child > div:last-child {
+  background: linear-gradient(
+    120deg,
+    #F0F5F8,
+    #EAF5F5
+  ) !important;
+}
+
+/* Label dan nominal */
+
+.tabungan-album-batch-content > div:first-child > div div {
+  color: #82909C !important;
+}
+
+.tabungan-album-batch-content > div:first-child > div strong {
+  color: #586D80 !important;
+  font-size: 16px;
+}
+
+/* =========================================
+   D. KARTU CUSTOMER ALBUM
+========================================= */
+
+.tabungan-album-customer {
+  background: linear-gradient(
+    120deg,
+    #FFFFFF,
+    #FFF9FC,
+    #F7FAFC
+  ) !important;
+
+  border: 1px solid #E8DDEA !important;
+  border-radius: 12px !important;
+
+  padding: 14px 16px !important;
+  margin: 8px 0 !important;
+
+  box-shadow: 0 2px 8px rgba(155, 125, 165, .045);
+}
+
+/* Nama customer */
+
+.tabungan-album-customer-toggle {
+  color: #776483 !important;
+  font-size: 14px !important;
+}
+
+.tabungan-album-customer-toggle:hover {
+  color: #A17C9C !important;
+}
+
+/* Status customer */
+
+.tabungan-album-customer > div:first-child > span {
+  background: linear-gradient(
+    110deg,
+    #F3E6EF,
+    #EAEAF3
+  ) !important;
+
+  color: #806B8D !important;
+}
+
+/* =========================================
+   E. DETAIL CUSTOMER ALBUM
+========================================= */
+
+.tabungan-album-customer-details {
+  margin-top: 13px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid #EDE4ED;
+
+  color: var(--dn-text);
+}
+
+/* Empat informasi utama */
+
+.tabungan-album-customer-details > div:nth-child(-n+4) {
+  background: linear-gradient(
+    130deg,
+    #FFFFFF,
+    #FCF5F9,
+    #F3F8FA
+  ) !important;
+
+  border: 1px solid #EBE2EC;
+  border-radius: 10px;
+  padding: 11px 12px !important;
+  min-width: 0;
+}
+
+/* Label informasi */
+
+.tabungan-album-customer-details > div:nth-child(-n+4) div {
+  color: #8994A0 !important;
+  font-size: 11px !important;
+  margin-bottom: 4px;
+}
+
+/* Nominal */
+
+.tabungan-album-customer-details > div:nth-child(-n+4) strong {
+  color: #63798C !important;
+  font-size: 15px;
+}
+
+/* =========================================
+   F. PROGRESS TABUNGAN ALBUM
+========================================= */
+
+.tabungan-album-customer-details > div:nth-child(5) {
+  margin-top: 15px !important;
+}
+
+.tabungan-album-customer-details > div:nth-child(5) > div:first-child {
+  color: #81718F !important;
+}
+
+.tabungan-album-customer-details > div:nth-child(5) > div:last-child {
+  background: #EEEAF1 !important;
+  border-radius: 999px !important;
+}
+
+.tabungan-album-customer-details > div:nth-child(5) > div:last-child > div {
+  background: linear-gradient(
+    90deg,
+    #E9BFD4,
+    #C9B3D9,
+    #A9C9D5
+  ) !important;
+
+  border-radius: 999px !important;
+}
+
+/* =========================================
+   G. RIWAYAT TABUNGAN ALBUM
+========================================= */
+
+.tabungan-album-customer-details > div:nth-child(6) {
+  border-top: 1px solid #E9DFEC !important;
+  padding-top: 13px !important;
+}
+
+.tabungan-album-customer-details > div:nth-child(6) > div:first-child strong {
+  color: #806B8D !important;
+  font-size: 13px !important;
+}
+
+.tabungan-album-customer-details > div:nth-child(6) > div:last-child > div {
+  background: linear-gradient(
+    110deg,
+    #FCF5F9,
+    #F5F2F8,
+    #F0F7F8
+  ) !important;
+
+  border: 1px solid #EEE6EF;
+  border-radius: 8px !important;
+  padding: 9px 11px !important;
+  color: #65798B;
+}
+
+/* =========================================
+   H. TABUNGAN LIGHTSTICK - HEADER BATCH
+========================================= */
+
+.tabungan-batch-heading {
+  background: linear-gradient(
+    110deg,
+    #F3DDE8 0%,
+    #EDE4F2 50%,
+    #DDECF0 100%
+  ) !important;
+
+  border: 1px solid #E5D7E9 !important;
+  border-radius: 12px !important;
+
+  padding: 12px 14px !important;
+  margin: 10px 0 0 !important;
+
+  box-shadow: 0 2px 8px rgba(155, 125, 165, .06);
+}
+
+/* Ikon lightstick */
+
+.tabungan-batch-heading > div:first-child > div:first-child {
+  background: linear-gradient(
+    135deg,
+    #E9D8EF,
+    #DDECF0
+  ) !important;
+}
+
+/* Kode batch */
+
+.tabungan-batch-heading > div:first-child > div:last-child > div:first-child {
+  color: #806B8D !important;
+}
+
+/* Jumlah customer */
+
+.tabungan-batch-heading > div:first-child > div:last-child > div:last-child {
+  color: #728797 !important;
+}
+
+/* =========================================
+   I. KARTU CUSTOMER LIGHTSTICK
+========================================= */
+
+.tabungan-card {
+  background: linear-gradient(
+    125deg,
+    #FFFFFF,
+    #FCF7FA,
+    #F5F9FA
+  ) !important;
+
+  border: 1px solid #E7DDEA !important;
+  border-radius: 13px !important;
+
+  padding: 15px !important;
+  margin: 10px 0 16px !important;
+
+  box-shadow: 0 3px 10px rgba(155, 125, 165, .055);
+}
+
+/* Nama customer */
+
+.tabungan-customer-toggle {
+  color: #786489 !important;
+}
+
+.tabungan-customer-toggle:hover {
+  color: #A17C9C !important;
+}
+
+/* Nama barang dan batch */
+
+.tabungan-card > div:first-child > div:first-child > div {
+  color: #84909D !important;
+}
+
+/* Status */
+
+.tabungan-card > div:first-child > div:last-child > div:last-child {
+  background: linear-gradient(
+    110deg,
+    #F4E8F1,
+    #EAF0F5
+  ) !important;
+
+  color: #806B8D !important;
+}
+
+/* =========================================
+   J. DETAIL CUSTOMER LIGHTSTICK
+========================================= */
+
+.tabungan-customer-details {
+  margin-top: 14px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid #E9DFEC;
+  color: var(--dn-text);
+}
+
+/* Empat kartu informasi */
+
+.tabungan-customer-details > div:first-child {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 8px !important;
+}
+
+.tabungan-customer-details > div:first-child > div {
+  padding: 11px 12px !important;
+
+  background: linear-gradient(
+    130deg,
+    #FFFFFF,
+    #FCF5F9,
+    #F1F7F9
+  ) !important;
+
+  border: 1px solid #EBE1EC;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.tabungan-customer-details > div:first-child > div div {
+  color: #8994A0 !important;
+  font-size: 11px !important;
+  margin-bottom: 4px;
+}
+
+.tabungan-customer-details > div:first-child > div strong {
+  color: #63798C !important;
+  font-size: 15px;
+}
+
+/* =========================================
+   K. PROGRESS LIGHTSTICK
+========================================= */
+
+.tabungan-customer-details > div:nth-child(2) {
+  margin-top: 15px !important;
+}
+
+.tabungan-customer-details > div:nth-child(2) > div:first-child {
+  color: #81718F !important;
+}
+
+.tabungan-customer-details > div:nth-child(2) > div:last-child {
+  background: #EEEAF1 !important;
+  border-radius: 999px !important;
+}
+
+.tabungan-customer-details > div:nth-child(2) > div:last-child > div {
+  background: linear-gradient(
+    90deg,
+    #E9BFD4,
+    #C9B3D9,
+    #A9C9D5
+  ) !important;
+
+  border-radius: 999px !important;
+}
+
+/* =========================================
+   L. RIWAYAT TABUNGAN LIGHTSTICK
+========================================= */
+
+.tabungan-customer-details > div:nth-child(3) {
+  border-top: 1px solid #E9DFEC !important;
+  padding-top: 13px !important;
+}
+
+.tabungan-customer-details > div:nth-child(3) > div:first-child strong {
+  color: #806B8D !important;
+}
+
+.tabungan-customer-details > div:nth-child(3) > div:last-child > div {
+  background: linear-gradient(
+    110deg,
+    #FCF5F9,
+    #F5F2F8,
+    #F0F7F8
+  ) !important;
+
+  border: 1px solid #EEE6EF;
+  border-radius: 9px !important;
+  padding: 9px 11px !important;
+  color: #65798B;
+}
+
+/* =========================================
+   M. TOMBOL EDIT DAN HAPUS
+========================================= */
+
+.tabungan-album-customer .edit-recap-button,
+.tabungan-card .edit-recap-button {
+  background: linear-gradient(
+    110deg,
+    #E9C8D9,
+    #D5C5E3,
+    #BDD6DF
+  ) !important;
+
+  border: 0 !important;
+  border-radius: 9px !important;
+  color: #5D647B !important;
+  box-shadow: none !important;
+}
+
+.tabungan-album-customer .delete-member-button,
+.tabungan-card .delete-member-button {
+  border-radius: 9px !important;
+  background: #FFF3F5 !important;
+  border: 1px solid #F0D3DC !important;
+  color: #B77D91 !important;
+}
+
+/* Tombol batch */
+
+.tabungan-album-batch-header .tabungan-edit-batch-button,
+.tabungan-batch-heading .tabungan-edit-batch-button {
+  background: linear-gradient(
+    120deg,
+    #FFFFFF,
+    #F8EFF6
+  ) !important;
+
+  border-color: #DCCCE4 !important;
+  color: #806B8D !important;
+  border-radius: 8px !important;
+}
+
+.tabungan-album-batch-header .tabungan-add-customer-batch-button,
+.tabungan-batch-heading .tabungan-add-customer-batch-button {
+  background: linear-gradient(
+    110deg,
+    #B58BAE,
+    #9E91BB,
+    #88AEBB
+  ) !important;
+
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+}
+
+/* =========================================
+   N. STATUS DAN SELECT TRACKING
+========================================= */
+
+.tabungan-album-batch-header select,
+.tabungan-batch-heading select,
+.tabungan-card select {
+  border: 1px solid #E3D9E8 !important;
+  border-radius: 9px !important;
+
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FCF7FA
+  ) !important;
+
+  color: #68798A !important;
+}
+
+/* =========================================
+   O. RESPONSIVE TABLET DAN LAPTOP KECIL
+========================================= */
+
+@media (max-width: 900px) {
+
+  .tabungan-customer-details > div:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+/* =========================================
+   P. RESPONSIVE HP
+========================================= */
+
+@media (max-width: 600px) {
+
+  .tabungan-album-batch,
+  .tabungan-card {
+    padding: 10px !important;
+    border-radius: 11px !important;
+  }
+
+  .tabungan-album-batch-header,
+  .tabungan-batch-heading {
+    padding: 10px !important;
+    gap: 9px !important;
+  }
+
+  .tabungan-album-batch-header > div:last-child,
+  .tabungan-batch-heading > div:last-child {
+    width: 100%;
+    justify-content: flex-start !important;
+  }
+
+  .tabungan-album-batch-header select,
+  .tabungan-batch-heading select {
+    max-width: 100% !important;
+  }
+
+  .tabungan-album-customer {
+    padding: 11px !important;
+  }
+
+  .tabungan-customer-details > div:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .tabungan-album-customer-details > div:nth-child(-n+4) {
+    padding: 9px !important;
+  }
+
+}
