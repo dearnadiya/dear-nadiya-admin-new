@@ -25007,3 +25007,557 @@ label:has(.co-item-checkbox) {
   }
 
 }
+
+   
+/* =====================================================
+   DEAR NADIYA - FORM PEMBELIAN STOK
+   ADD • EDIT • ALOKASI BARANG
+===================================================== */
+
+:root {
+  --dn-serenity: #DCECF2;
+  --dn-serenity-dark: #829FBA;
+  --dn-rose: #F3DDE8;
+  --dn-rose-dark: #C99EB6;
+  --dn-lilac: #EAE2F3;
+  --dn-lilac-dark: #9A83B0;
+  --dn-text: #566F88;
+  --dn-muted: #8C91A1;
+  --dn-border: #E9DFED;
+}
+
+/* =========================================
+   1. OVERLAY MODAL
+========================================= */
+
+#purchaseStockModal,
+#purchaseStockAllocationModal {
+  background: rgba(77, 83, 103, .38) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* =========================================
+   2. FORM TAMBAH & EDIT PEMBELIAN
+========================================= */
+
+.purchase-stock-modal-box {
+  width: min(850px, 100%) !important;
+  max-height: 91vh !important;
+  padding: 25px !important;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px !important;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #FFFAFD 58%,
+    #F4F9FB 100%
+  ) !important;
+
+  box-shadow: 0 20px 65px rgba(100, 91, 125, .20) !important;
+  scrollbar-width: thin;
+  scrollbar-color: #D9C8E2 #F8F4F8;
+}
+
+/* Header */
+
+.purchase-stock-modal-box > div:first-child {
+  position: sticky;
+  top: -25px;
+  z-index: 5;
+  padding: 5px 0 15px;
+  margin-bottom: 17px !important;
+
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FCF7FB,
+    #F5F9FB
+  );
+
+  border-bottom: 1px solid #EFE5EF;
+}
+
+.purchase-stock-modal-box h2 {
+  color: #637F99 !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+}
+
+#closePurchaseStockModal,
+#closePurchaseStockAllocationModal {
+  color: #927AA6 !important;
+  border-radius: 9px !important;
+  width: 36px;
+  height: 36px;
+  transition: .2s ease;
+}
+
+#closePurchaseStockModal:hover,
+#closePurchaseStockAllocationModal:hover {
+  background: #F4EAF3 !important;
+}
+
+/* =========================================
+   3. GRID FORM UTAMA
+========================================= */
+
+.purchase-stock-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 18px !important;
+}
+
+.purchase-stock-form-grid label,
+.purchase-stock-item-grid label,
+.purchase-stock-price-grid label {
+  display: block;
+  min-width: 0;
+  color: #637B94;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.purchase-stock-form-grid label > div:first-child,
+.purchase-stock-item-grid label > div:first-child,
+.purchase-stock-price-grid label > div:first-child {
+  margin-bottom: 6px;
+}
+
+/* =========================================
+   4. INPUT, SELECT, TEXTAREA
+========================================= */
+
+#purchaseStockModal input,
+#purchaseStockModal select,
+#purchaseStockModal textarea,
+#purchaseStockAllocationModal input,
+#purchaseStockAllocationModal select {
+  box-sizing: border-box !important;
+  min-height: 39px;
+  padding: 9px 11px !important;
+
+  color: #526B83 !important;
+  font-family: inherit;
+  font-size: 13px !important;
+
+  background: #FFFFFF !important;
+  border: 1px solid #E5D8E9 !important;
+  border-radius: 9px !important;
+
+  box-shadow: 0 1px 3px rgba(145,120,165,.035);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#purchaseStockModal input::placeholder,
+#purchaseStockModal textarea::placeholder {
+  color: #B0A7B6 !important;
+}
+
+#purchaseStockModal input:focus,
+#purchaseStockModal select:focus,
+#purchaseStockModal textarea:focus,
+#purchaseStockAllocationModal input:focus,
+#purchaseStockAllocationModal select:focus {
+  outline: none !important;
+  border-color: #B6C9D9 !important;
+  box-shadow: 0 0 0 3px rgba(190,211,224,.23) !important;
+}
+
+/* =========================================
+   5. SECTION BARANG
+========================================= */
+
+.purchase-stock-item-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 180px !important;
+  gap: 15px !important;
+}
+
+.purchase-stock-form-grid > div > div:first-child {
+  color: #806C97;
+}
+
+.purchase-stock-form-grid > div > div:first-child strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+
+/* =========================================
+   6. SECTION HARGA PEMBELIAN
+========================================= */
+
+.purchase-stock-price-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+  margin-top: 9px;
+}
+
+/* =========================================
+   7. STATUS TRACKING
+========================================= */
+
+#purchaseTrackingStatusInput {
+  min-height: 43px !important;
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FBF7FC,
+    #F5F9FB
+  ) !important;
+}
+
+/* =========================================
+   8. CATATAN
+========================================= */
+
+#purchaseNoteInput {
+  min-height: 85px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* =========================================
+   9. TOMBOL FORM
+========================================= */
+
+#purchaseStockForm > div:last-child {
+  position: sticky;
+  bottom: -25px;
+  z-index: 4;
+
+  padding: 14px 0 0;
+  margin-top: 20px !important;
+
+  background: linear-gradient(
+    110deg,
+    #FFFFFF,
+    #FCF7FB,
+    #F5F9FB
+  );
+
+  border-top: 1px solid #EEE5EF;
+}
+
+#cancelPurchaseStockButton,
+#cancelPurchaseStockAllocationButton {
+  min-height: 42px;
+  padding: 9px 17px !important;
+  color: #806C96 !important;
+  background: #F5EDF5 !important;
+  border: 1px solid #E8D9EA !important;
+  border-radius: 10px !important;
+}
+
+#purchaseStockForm button[type="submit"],
+#savePurchaseStockAllocationButton {
+  min-height: 44px;
+  padding: 11px 22px !important;
+
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+
+  background: linear-gradient(
+    110deg,
+    #718CB7 0%,
+    #AFC8D9 55%,
+    #D7E8EC 100%
+  ) !important;
+
+  border: none !important;
+  border-radius: 11px !important;
+
+  box-shadow: 0 4px 12px rgba(129,151,187,.15);
+}
+
+#purchaseStockForm button[type="submit"]:hover,
+#savePurchaseStockAllocationButton:hover {
+  filter: brightness(1.04);
+}
+
+/* =====================================================
+   10. FORM ALOKASI BARANG
+===================================================== */
+
+#purchaseStockAllocationModal > div {
+  width: min(900px, 100%) !important;
+  max-height: 91vh !important;
+  padding: 24px !important;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #FCF8FC,
+    #F3F8FA
+  ) !important;
+
+  border: 1px solid #FFFFFF;
+  border-radius: 20px !important;
+
+  box-shadow: 0 20px 65px rgba(100,91,125,.20) !important;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #D9C8E2 #F8F4F8;
+}
+
+/* Header alokasi */
+
+#purchaseStockAllocationModal h2 {
+  color: #657F99 !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+}
+
+/* Informasi barang */
+
+#purchaseStockAllocationModal > div > div:nth-child(2) {
+  background: linear-gradient(
+    110deg,
+    #F3EAF4,
+    #EEEAF6,
+    #E8F2F5
+  ) !important;
+
+  border: 1px solid #E8DDEC;
+  border-radius: 13px !important;
+  padding: 15px 17px !important;
+}
+
+#purchaseStockAllocationModal > div > div:nth-child(2) strong {
+  color: #657C96;
+  font-size: 15px;
+}
+
+/* =========================================
+   11. KARTU BARIS ALOKASI
+========================================= */
+
+.purchase-allocation-row {
+  padding: 15px !important;
+  margin-bottom: 12px !important;
+
+  background: linear-gradient(
+    120deg,
+    #FFFFFF,
+    #FCF8FC,
+    #F5F9FB
+  ) !important;
+
+  border: 1px solid #E7DCEB !important;
+  border-radius: 13px !important;
+
+  box-shadow: 0 2px 8px rgba(145,120,165,.045);
+  transition: .2s ease;
+}
+
+.purchase-allocation-row:hover {
+  border-color: #D8C5E2 !important;
+}
+
+.purchase-allocation-grid {
+  gap: 12px !important;
+  align-items: end !important;
+}
+
+.purchase-allocation-row label {
+  min-width: 0;
+  color: #647A91;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.purchase-allocation-row label > div:first-child {
+  color: #7D6A92;
+  font-size: 12px !important;
+  margin-bottom: 6px !important;
+}
+
+.purchase-allocation-row input,
+.purchase-allocation-row select {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Tombol hapus alokasi */
+
+.remove-purchase-allocation-button {
+  min-height: 39px !important;
+  height: 39px !important;
+  border: 1px solid #EED9E4 !important;
+  border-radius: 9px !important;
+  background: #F7EAF1 !important;
+  color: #B77E99 !important;
+  font-weight: 700;
+}
+
+.remove-purchase-allocation-button:hover {
+  background: #F3DFE9 !important;
+}
+
+/* Tambah alokasi */
+
+#addPurchaseAllocationButton {
+  padding: 10px 15px !important;
+  color: #806C98 !important;
+  background: linear-gradient(
+    110deg,
+    #F0E6F3,
+    #E7F0F4
+  ) !important;
+  border: 1px solid #E1D5E9 !important;
+  border-radius: 10px !important;
+  font-weight: 650;
+}
+
+/* =========================================
+   12. RINGKASAN STOK
+========================================= */
+
+#purchaseAllocationTotal,
+#purchaseAllocationRemaining {
+  color: #647F99;
+  font-size: 14px;
+}
+
+#purchaseStockAllocationModal > div > div:nth-last-child(2) {
+  background: linear-gradient(
+    110deg,
+    #F4EAF3,
+    #F0EDF6,
+    #EAF3F5
+  ) !important;
+
+  border: 1px solid #E9DDEC;
+  border-radius: 12px !important;
+  padding: 15px !important;
+}
+
+/* Tombol bawah alokasi */
+
+#purchaseStockAllocationModal > div > div:last-child {
+  gap: 10px;
+  padding-top: 5px;
+}
+
+/* =====================================================
+   13. RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 750px) {
+
+  .purchase-stock-price-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .purchase-allocation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+/* =====================================================
+   14. RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  #purchaseStockModal,
+  #purchaseStockAllocationModal {
+    padding: 8px !important;
+    align-items: center !important;
+  }
+
+  .purchase-stock-modal-box,
+  #purchaseStockAllocationModal > div {
+    width: 100% !important;
+    max-height: 94vh !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .purchase-stock-modal-box h2,
+  #purchaseStockAllocationModal h2 {
+    font-size: 18px !important;
+  }
+
+  .purchase-stock-modal-box > div:first-child {
+    top: -16px;
+    margin-bottom: 14px !important;
+  }
+
+  .purchase-stock-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .purchase-stock-item-grid {
+    grid-template-columns: minmax(0, 1fr) 125px !important;
+    gap: 10px !important;
+  }
+
+  .purchase-stock-price-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+
+  .purchase-stock-modal-box label {
+    font-size: 12px !important;
+  }
+
+  #purchaseStockForm > div:last-child {
+    bottom: -16px;
+    gap: 8px !important;
+  }
+
+  #purchaseStockForm > div:last-child button {
+    flex: 1;
+  }
+
+  #purchaseStockAllocationModal > div > div:nth-child(2) {
+    padding: 12px !important;
+  }
+
+  .purchase-allocation-row {
+    padding: 12px !important;
+  }
+
+  .purchase-allocation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+
+  .purchase-allocation-grid > * {
+    min-width: 0;
+  }
+
+  .purchase-allocation-grid .purchase-allocation-dynamic {
+    display: contents !important;
+  }
+
+  .purchase-allocation-row label {
+    font-size: 11px !important;
+  }
+
+  .remove-purchase-allocation-button {
+    width: 100%;
+  }
+
+  #purchaseStockAllocationModal > div > div:last-child {
+    display: flex;
+    flex-direction: row;
+  }
+
+  #cancelPurchaseStockAllocationButton {
+    flex: 0 0 auto;
+  }
+
+  #savePurchaseStockAllocationButton {
+    flex: 1;
+  }
+
+}
