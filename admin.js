@@ -28194,12 +28194,12 @@ width:100%;
     
     const lines = [];
 
-    lines.push("📦 *UPDATE STATUS BARANG*");
-    lines.push("*DEAR NADIYA*");
-    lines.push("");
-    lines.push(
-      "Berikut informasi terbaru perjalanan barang:"
-    );
+lines.push("🎀 *UPDATE-AN BARANG IS HERE!*");
+lines.push("*DEAR NADIYA*");
+lines.push("");
+lines.push(
+  "Berikut informasi terbaru perjalanan barang:"
+);
     lines.push("");
 
     let currentStage = null;
@@ -28958,19 +28958,31 @@ eligibleBatches.forEach(function(batch) {
 
     const lines = [];
 
+lines.push(
+  `🛒 *SHOPEE DOUBLE DATE ALERT!* 🎀`
+);
 
-    lines.push(
-      `*LIST BARANG YANG SUDAH BISA DI CHECKOUT EVENT ${eventName || "SHOPEE"}*📦`
-    );
+lines.push(
+  `✨ *${eventName || "SHOPEE"} CHECKOUT IS HERE!*`
+);
 
-    lines.push("");
+lines.push("");
 
-    lines.push(
-      "*PERHATIKAN BARANG MASING-MASING DAN JANGAN CLAIM BARANG ORANG LAIN*❌"
-    );
+lines.push(
+  "*Your items are ready to checkout!* 💗"
+);
 
-    lines.push("");
+lines.push(
+  "Berikut daftar barang yang sudah bisa kalian checkout pada event Shopee kali ini."
+);
 
+lines.push("");
+
+lines.push(
+  "⚠️ *PERHATIKAN BARANG MASING-MASING DAN JANGAN CLAIM BARANG ORANG LAIN*"
+);
+
+lines.push("");
 
 /* ========================================
    DAFTAR BATCH
