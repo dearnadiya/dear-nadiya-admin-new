@@ -30715,9 +30715,9 @@ if (
 ) {
 
   lastPaymentText =
-    `Last payment ${formatBillingDeadline(
-      deadlineEntries[0].deadline
-    )}`;
+  `${paymentType === "dp" ? "Deadline DP" : "Deadline Pelunasan"}: ${formatBillingDeadline(
+    deadlineEntries[0].deadline
+  )}`;
 
 }
 else if (
@@ -30725,9 +30725,9 @@ else if (
 ) {
 
   lastPaymentText =
-    `Last payment ${formatBillingDeadline(
-      uniqueDeadlines[0]
-    )}`;
+  `${paymentType === "dp" ? "Deadline DP" : "Deadline Pelunasan"}: ${formatBillingDeadline(
+    uniqueDeadlines[0]
+  )}`;
 
 }
 else if (
@@ -30735,21 +30735,15 @@ else if (
 ) {
 
   lastPaymentText =
-    `Last payment:\n` +
-    deadlineEntries
-      .map(
-        function(item) {
-
-          return (
-            `${item.batchCode} : ` +
-            `${formatBillingDeadline(
-              item.deadline
-            )}`
-          );
-
-        }
-      )
-      .join("\n");
+  `${paymentType === "dp" ? "Deadline DP" : "Deadline Pelunasan"}:\n` +
+  deadlineEntries
+    .map(function(item) {
+      return (
+        `${item.batchCode} : ` +
+        `${formatBillingDeadline(item.deadline)}`
+      );
+    })
+    .join("\n");
 
 }
 
@@ -30778,24 +30772,36 @@ const billingCategory =
   ).trim() || "—";
 
 const billingHeader =
-  `*Note Payment ${billingItemName} (${billingCategory}) 📝*\n\n` +
-  `${
-    lastPaymentText
-      ? lastPaymentText + "\n"
-      : ""
-  }` +
-  `Telat payment denda 3k/hari\n\n` +
-  `*Kirimkan bukti pembayaran di bagian upload pembayaran di web* :\n` +
-  `https://dearnadiya.github.io/Dear-nadiya-website/\n\n`;
+  `Hai, Dearest! 💗\n\n` +
+  `Berikut kami kirimkan informasi tagihan pesanan kamu di Dear Nadiya.\n\n` +
+  `${paymentType === "dp"
+    ? "💰 *TAGIHAN DOWN PAYMENT (DP)*"
+    : "💳 *TAGIHAN PELUNASAN*"
+  }\n\n` +
+  `*${billingItemName} (${billingCategory})* 📝\n\n` +
+  `${lastPaymentText ? `📅 ${lastPaymentText}\n\n` : ""}` +
+  `Mohon perhatikan batas waktu pembayaran, ya.\n` +
+  `Keterlambatan pembayaran akan dikenakan denda Rp3.000/hari sesuai ketentuan GO.\n\n` +
+  `Setelah melakukan pembayaran, silakan unggah bukti transfer melalui halaman pembayaran di website Dear Nadiya:\n` +
+  `https://dearnadiya.github.io/Dear-nadiya-website/\n\n` +
+  `Terima kasih sudah melakukan pemesanan di Dear Nadiya! 💗\n\n`;
 
 const paymentFooter =
-  `\n\n🧾 Payment :\n\n` +
-  `💳 Dana/Gopay : 0895339878010 a/n Euis Hunadiyah Al Aini (+1k jika dari bank)\n\n` +
-  `💳 Spay : 083180662711 a/n Euis Hunadiyah Al Aini (+1k jika dari bank)\n\n` +
-  `💳 BRI : 031901084824506 a/n Euis Hunadiyah Al Aini\n\n` +
-  `💳 Seabank : 901140617711 a/n Euis Hunadiyah Al Aini\n\n` +
-  `QRIS? CHAT ADMIN`;
-
+  `\n\n━━━━━━━━━━━━━━━━━━\n` +
+  `💳 *INFORMASI PEMBAYARAN*\n` +
+  `━━━━━━━━━━━━━━━━━━\n\n` +
+  `Dana / GoPay: 0895339878010\n` +
+  `a.n. Euis Hunadiyah Al Aini\n` +
+  `(Tambahan Rp1.000 jika transfer dari bank)\n\n` +
+  `ShopeePay: 083180662711\n` +
+  `a.n. Euis Hunadiyah Al Aini\n` +
+  `(Tambahan Rp1.000 jika transfer dari bank)\n\n` +
+  `BRI: 031901084824506\n` +
+  `a.n. Euis Hunadiyah Al Aini\n\n` +
+  `SeaBank: 901140617711\n` +
+  `a.n. Euis Hunadiyah Al Aini\n\n` +
+  `QRIS? Silakan hubungi admin Dear Nadiya. 💗`;
+     
   /* ======================================
      MODE 1
      GABUNG CUSTOMER
