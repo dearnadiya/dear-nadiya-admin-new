@@ -9334,11 +9334,6 @@ if (
                           String(row.id)
                         ] || {};
 
-                      const summary =
-  dashboardPaymentSummary[
-    String(row.id)
-  ] || {};
-
 const dpAmount =
   Number(
     summary.dpOutstanding ??
