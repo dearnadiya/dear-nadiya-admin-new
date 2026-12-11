@@ -9101,43 +9101,22 @@ const dpRows = rows.filter(row => {
   const customerId =
     Number(row.customer_id) || 0;
 
-  if (customerId <= 0) {
-    return false;
-  }
-
   const deadline =
     normalizeDate(row.dp_deadline);
 
-  const minimumDp =
-    Number(row.minimum_dp_amount) || 0;
+  const dpStatus =
+    String(row.dp_status || "unpaid")
+      .trim()
+      .toLowerCase();
 
-  const summary =
-    dashboardPaymentSummary[String(row.id)] || {};
+  if (customerId <= 0) return false;
 
-  // Gunakan hasil pembayaran aktual dashboard.
-  const dpOutstanding =
-    Number(
-      summary.dpOutstanding ??
-      Math.max(
-        minimumDp - (Number(row.dp_amount) || 0),
-        0
-      )
-    ) || 0;
-
-  if (!deadline) {
+  if (!deadline || deadline > todayISO) {
     return false;
   }
 
-  if (deadline > todayISO) {
-    return false;
-  }
-
-  if (minimumDp <= 0) {
-    return false;
-  }
-
-  // Hanya tampil jika masih ada kekurangan DP.
-  return dpOutstanding > 0;
+  // Hanya tampil jika status DP Belum Dibayar.
+  return dpStatus === "unpaid";
 
 });
      
@@ -9756,32 +9735,34 @@ const paymentRows =
     })
     .filter(row => {
 
-      const deadline =
-        normalizeDate(
-          row.effective_payment_deadline
-        );
+  const deadline =
+    normalizeDate(
+      row.effective_payment_deadline
+    );
 
-      if (!deadline) {
-        return false;
-      }
+  const dpStatus =
+    String(row.dp_status || "unpaid")
+      .trim()
+      .toLowerCase();
 
-      if (deadline > todayISO) {
-        return false;
-      }
+  const paymentStatus =
+    String(row.payment_status || "unpaid")
+      .trim()
+      .toLowerCase();
 
-      /* Pelunasan hanya setelah target DP tercapai. */
-      if (!row.dashboard_dp_target_reached) {
-  return false;
-}
+  if (!deadline || deadline > todayISO) {
+    return false;
+  }
 
-const remaining =
-  Number(
-    row.dashboard_remaining_amount
-  ) || 0;
+  // DP harus sudah dibayar.
+  if (dpStatus !== "paid") {
+    return false;
+  }
 
-return remaining > 0;
+  // Pembayaran masih belum lunas.
+  return paymentStatus === "unpaid";
 
-    });
+});
 
     /* =====================================
    GROUP PELUNASAN PER BATCH
