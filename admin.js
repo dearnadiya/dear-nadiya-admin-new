@@ -9408,32 +9408,60 @@ const versionHTML =
 const orderDescription =
   orderLabels.join("\n• ");
 
-                  let dpMessage =
-`Halo ${customerName} ♥
-Kami dari Dear Nadiya ingin mengingatkan mengenai pembayaran DP untuk pesanan:
+                  
+let dpMessage = "";
 
+if (totalDendaCustomer > 0) {
+
+  dpMessage =
+`Hai ${customerName}! 💗
+
+Quick reminder dari Dear Nadiya yaa. Pembayaran DP untuk pesanan kamu sudah melewati deadline.
+
+📦 Pesanan:
 • ${orderDescription}
 
-Total tagihan DP: ${formatRupiah(totalCustomer)}`;
-                  if (
-  totalDendaCustomer > 0
-) {
+💰 Tagihan DP: ${formatRupiah(totalCustomer)}
+📅 Deadline DP: ${deadline}
 
-  dpMessage +=
-`Rincian keterlambatan:
+${rincianDendaCustomer.length > 0
+  ? `Rincian keterlambatan:
 ${rincianDendaCustomer.join("\n")}
 
-Total denda keterlambatan: ${formatRupiah(totalDendaCustomer)}
+Total denda: ${formatRupiah(totalDendaCustomer)}
 
-Total yang perlu dibayarkan:
-${formatRupiah(totalCustomer + totalDendaCustomer)}`;
-}
+`
+  : ""}Total yang perlu dibayarkan:
+${formatRupiah(totalCustomer + totalDendaCustomer)}
 
-dpMessage +=
-`Mohon segera melakukan pembayaran ya.
-Terima kasih ♥
+Mohon segera selesaikan pembayaran dan kirim bukti transfer setelah melakukan pembayaran, ya.
+
+Perlu diperhatikan, keterlambatan pembayaran tetap menjadi tanggung jawab customer dan akan mengikuti ketentuan GO yang berlaku.
+
+Thank you! 💗
 Dear Nadiya`;
 
+} else {
+
+  dpMessage =
+`Hai ${customerName}! 💗
+
+Friendly reminder dari Dear Nadiya! Pembayaran DP untuk pesanan kamu sudah memasuki deadline.
+
+📦 Pesanan:
+• ${orderDescription}
+
+💰 Total tagihan DP: ${formatRupiah(totalCustomer)}
+📅 Deadline DP: ${deadline}
+
+Yuk, jangan sampai terlewat! Mohon lakukan pembayaran sesuai nominal dan batas waktu yang ditentukan.
+
+Jika sudah transfer, jangan lupa kirim bukti pembayarannya, yaa.
+
+Thank you for your attention! ♡
+Dear Nadiya`;
+
+}
                   return `
                     <div
                       class="dashboard-batch-customer-row"
@@ -10039,37 +10067,62 @@ const versionHTML =
 const orderDescription =
   orderLabels.join("\n• ");
 
-                  let paymentMessage =
-`Halo ${customerName} ♥
-Kami dari Dear Nadiya ingin mengingatkan bahwa pembayaran pelunasan untuk pesanan:
+                  
+let paymentMessage = "";
 
+if (totalDendaCustomer > 0) {
+
+  paymentMessage =
+`Hai ${customerName}! 💗
+
+Kami ingin mengingatkan bahwa pembayaran pelunasan pesanan kamu di Dear Nadiya sudah melewati batas waktu pembayaran.
+
+📦 Pesanan:
 • ${orderDescription}
 
-Deadline pelunasan:
-${deadline}`;
+💰 Sisa tagihan: ${formatRupiah(totalCustomer)}
+📅 Deadline pelunasan: ${deadline}
 
-
-                  if (
-                    totalDendaCustomer > 0
-                  ) {
-
-                    paymentMessage +=
-`\n\nRincian keterlambatan:
+${rincianDendaCustomer.length > 0
+  ? `Rincian keterlambatan:
 ${rincianDendaCustomer.join("\n")}
 
-Total denda keterlambatan: ${formatRupiah(totalDendaCustomer)}
+Total denda: ${formatRupiah(totalDendaCustomer)}
 
-Total yang perlu dibayarkan:
-${formatRupiah(totalCustomer + totalDendaCustomer)}`;
+`
+  : ""}Total yang perlu dibayarkan:
+${formatRupiah(totalCustomer + totalDendaCustomer)}
 
-                  }
+Mohon segera lakukan pelunasan. Keterlambatan tidak menghapus kewajiban pembayaran dan tetap mengikuti ketentuan GO yang berlaku.
 
+Jika ada kendala pembayaran, silakan hubungi admin agar dapat dikomunikasikan dengan baik.
 
-                  paymentMessage +=
-`\n\nMohon segera melakukan pelunasan ya.
-Terima kasih ♥
+Terima kasih atas kerja samanya! 💗
 Dear Nadiya`;
 
+} else {
+
+  paymentMessage =
+`Hai ${customerName}! 💗
+
+It's payment reminder time! ✨
+
+Pembayaran pelunasan untuk pesanan kamu di Dear Nadiya sudah memasuki deadline.
+
+📦 Pesanan:
+• ${orderDescription}
+
+💰 Sisa tagihan: ${formatRupiah(totalCustomer)}
+📅 Deadline pelunasan: ${deadline}
+
+Yuk, segera selesaikan pembayaran agar pesanan kamu tetap berjalan lancar.
+
+Jika sudah transfer, jangan lupa kirim bukti pembayarannya, yaa!
+
+Thank you for your cooperation! ♡
+Dear Nadiya`;
+
+}
 
                   return `
                     <div
@@ -10350,18 +10403,26 @@ if (
                       ]
                     )},
                     ${JSON.stringify(
-                      `Halo ${customer.name} ♥
-Pengingat dari Dear Nadiya, berikut pesanan yang perlu segera checkout:
+                      `Hai ${customer.name}! 💗
 
-${customer.orderLabels
-  .map(item => `• ${item}`)
-  .join("\n")}
+A little reminder from Dear Nadiya! ✨
 
-Batas akhir checkout:
+Pesanan kamu sudah memasuki batas waktu checkout. Mohon segera selesaikan checkout sebelum deadline berakhir, yaa.
+
+📦 Daftar pesanan:
+${customer.orderLabels.map(item => `• ${item}`).join("\n")}
+
+📅 Batas akhir checkout:
 ${customer.deadline}
 
-Mohon segera melakukan checkout ya.
-Terima kasih ♥
+Mohon segera lakukan checkout dan selesaikan pembayaran sesuai ketentuan yang berlaku.
+
+Perlu diperhatikan, pesanan yang belum diselesaikan hingga batas waktu checkout akan mengikuti ketentuan GO yang berlaku.
+
+Jika sudah melakukan checkout, kamu bisa mengabaikan pesan ini. Apabila mengalami kendala, silakan hubungi admin Dear Nadiya.
+
+Thank you for your cooperation! 💗
+
 Dear Nadiya`
                     )}
                   )'
