@@ -30691,36 +30691,68 @@ const billingCategory =
     firstBillingRow.category || category || ""
   ).trim() || "—";
 
+
+const lastPaymentDisplay =
+  uniqueDeadlines.length === 1
+    ? `📅 *LAST PAYMENT: ${formatBillingDeadline(uniqueDeadlines[0])}*\n`
+    : deadlineEntries.length > 0
+      ? `📅 *LAST PAYMENT:*\n` +
+        deadlineEntries.map(function(item) {
+          const batchRows =
+            batches[item.batchCode] || [];
+
+          const itemName =
+            String(
+              batchRows.find(function(row) {
+                return String(row.item_name || "").trim();
+              })?.item_name || item.batchCode
+            ).trim();
+
+          return `${itemName} : ${formatBillingDeadline(item.deadline)}`;
+        }).join("\n") + "\n"
+      : "";
+
 const billingHeader =
-  `Hai, Dearest! 💗\n\n` +
-  `Berikut kami kirimkan informasi tagihan pesanan kamu di Dear Nadiya.\n\n` +
-  `${paymentType === "dp"
-    ? "💰 *TAGIHAN DOWN PAYMENT (DP)*"
-    : "💳 *TAGIHAN PELUNASAN*"
+  `📝 *PAYMENT REMINDER*\n` +
+  `${mode === "sharing"
+    ? `*${billingCategory}*`
+    : `*${billingItemName} (${billingCategory})*`
   }\n\n` +
-  `*${billingItemName} (${billingCategory})* 📝\n\n` +
-  `${lastPaymentText ? `📅 ${lastPaymentText}\n\n` : ""}` +
-  `Mohon perhatikan batas waktu pembayaran, ya.\n` +
-  `Keterlambatan pembayaran akan dikenakan denda Rp3.000/hari sesuai ketentuan GO.\n\n` +
-  `Setelah melakukan pembayaran, silakan unggah bukti transfer melalui halaman pembayaran di website Dear Nadiya:\n` +
+  `${lastPaymentDisplay}` +
+  `⚠️ Denda keterlambatan: *Rp3.000/hari*\n\n` +
+  `📤 ${mode === "sharing"
+    ? "Upload bukti pembayaran melalui website:"
+    : "*Upload bukti pembayaran melalui menu Upload Pembayaran di website:*"
+  }\n` +
   `https://dearnadiya.github.io/Dear-nadiya-website/\n\n` +
-  `Terima kasih sudah melakukan pemesanan di Dear Nadiya! 💗\n\n`;
+  `━━━━━━━━━━━━━━\n`;
+
 
 const paymentFooter =
-  `\n\n━━━━━━━━━━━━━━━━━━\n` +
-  `💳 *INFORMASI PEMBAYARAN*\n` +
-  `━━━━━━━━━━━━━━━━━━\n\n` +
-  `Dana / GoPay: 0895339878010\n` +
+  `\n━━━━━━━━━━━━━━\n` +
+  `🧾 *PAYMENT METHOD*\n\n` +
+
+  `💳 *Dana / GoPay*\n` +
+  `0895339878010\n` +
   `a.n. Euis Hunadiyah Al Aini\n` +
-  `(Tambahan Rp1.000 jika transfer dari bank)\n\n` +
-  `ShopeePay: 083180662711\n` +
+  `(+Rp1.000 jika transfer dari bank)\n\n` +
+
+  `💳 *ShopeePay*\n` +
+  `083180662711\n` +
   `a.n. Euis Hunadiyah Al Aini\n` +
-  `(Tambahan Rp1.000 jika transfer dari bank)\n\n` +
-  `BRI: 031901084824506\n` +
+  `(+Rp1.000 jika transfer dari bank)\n\n` +
+
+  `💳 *BRI*\n` +
+  `031901084824506\n` +
   `a.n. Euis Hunadiyah Al Aini\n\n` +
-  `SeaBank: 901140617711\n` +
+
+  `💳 *SeaBank*\n` +
+  `901140617711\n` +
   `a.n. Euis Hunadiyah Al Aini\n\n` +
-  `QRIS? Silakan hubungi admin Dear Nadiya. 💗`;
+
+  `📱 QRIS? Chat admin.\n\n` +
+  `━━━━━━━━━━━━━━\n` +
+  `Thank you, Dearest! 💗`;
      
   /* ======================================
      MODE 1
@@ -31000,7 +31032,7 @@ return (
     preview.value =
   billingHeader +
   customerBlocks.join(
-    "\n\n"
+    "\n\n━━━━━━━━━━━━━━\n\n"
   ) +
   paymentFooter;
 
@@ -31204,7 +31236,7 @@ return (
   preview.value =
   billingHeader +
   sharingBlocks.join(
-    "\n\n"
+    "\n\n━━━━━━━━━━━━━━\n"
   ) +
   paymentFooter;
 
