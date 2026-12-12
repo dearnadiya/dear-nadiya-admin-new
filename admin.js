@@ -30963,7 +30963,7 @@ if (
           ? ` × ${quantity}`
           : ""
       }` +
-      ` ✅ LUNAS`
+      ` ✅ *MANTAP LUNAS*`
     );
 
   }
@@ -30996,7 +30996,7 @@ return (
 }` +
   `${
     isPaid
-      ? " ✅ LUNAS"
+      ? " ✅ *MANTAP LUNAS*"
       : ""
   }`
 );
