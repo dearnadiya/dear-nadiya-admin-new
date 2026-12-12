@@ -31183,7 +31183,7 @@ return (
   `${version} : ${customer}` +
   `${
     isPaid
-      ? " ✅ LUNAS"
+      ? " ✅ *MANTAP LUNAS*"
       : ""
   }`
 );
@@ -31192,8 +31192,17 @@ return (
             );
 
 
-          const headerRow =
+const headerRow =
   rows[0] || {};
+
+const headerItemName =
+  String(
+    rows.find(function(row) {
+      return String(
+        row.item_name || ""
+      ).trim();
+    })?.item_name || "Nama Barang"
+  ).trim();
 
 const headerPrice =
   Number(
@@ -31212,9 +31221,9 @@ const headerRemaining =
 if (
   paymentType === "pelunasan"
 ) {
-   
+
   return (
-    `*${batchCode}*\n` +
+    `*${headerItemName}*\n` +
     `Harga : ${money(headerPrice)}\n` +
     `Sisa Pelunasan : ${money(headerRemaining)}\n\n` +
     lines.join("\n")
@@ -31222,9 +31231,8 @@ if (
 
 }
 
-
 return (
-  `*${batchCode}*\n` +
+  `*${headerItemName}*\n` +
   `Harga : ${money(headerPrice)}\n` +
   `DP : ${money(headerDp)}\n\n` +
   lines.join("\n")
