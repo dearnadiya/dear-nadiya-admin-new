@@ -9032,6 +9032,7 @@ document.getElementById(
     ===================================== */
 
 
+
 const dpRows = rows.filter(row => {
 
   const customerId =
@@ -9045,14 +9046,32 @@ const dpRows = rows.filter(row => {
       .trim()
       .toLowerCase();
 
+  const summary =
+    dashboardPaymentSummary[
+      String(row.id)
+    ] || {};
+
+  const dpOutstanding =
+    Number(
+      summary.dpOutstanding ??
+      (
+        (Number(row.minimum_dp_amount) || 0) -
+        (Number(row.dp_amount) || 0)
+      )
+    ) || 0;
+
   if (customerId <= 0) return false;
 
   if (!deadline || deadline > todayISO) {
     return false;
   }
 
-  // Hanya tampil jika status DP Belum Dibayar.
-  return dpStatus === "unpaid";
+  // Hanya tampil jika DP belum dibayar
+  // dan masih memiliki sisa tagihan.
+  return (
+    dpStatus === "unpaid" &&
+    dpOutstanding > 0
+  );
 
 });
      
@@ -9699,8 +9718,12 @@ const paymentRows =
     return false;
   }
 
-  // Pembayaran masih belum lunas.
-  return paymentStatus === "unpaid";
+  // Pembayaran masih belum lunas
+// dan masih memiliki sisa tagihan.
+return (
+  paymentStatus === "unpaid" &&
+  Number(row.dashboard_remaining_amount || 0) > 0
+);
 
 });
 
