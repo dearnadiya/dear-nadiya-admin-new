@@ -3341,33 +3341,6 @@ while (true) {
 const recapData =
   recapRows;
 
-   
-console.log("=== DEBUG DATA REKAP ASLI ===");
-console.log("Total data recapData:", recapData.length);
-
-console.table(
-  recapData
-    .filter(function(row) {
-      return [
-        "ikon",
-        "bts",
-        "enhypen",
-        "shopping time"
-      ].includes(
-        String(row.category || "").trim().toLowerCase()
-      );
-    })
-    .map(function(row) {
-      return {
-        id: row.id,
-        recap_type: row.recap_type,
-        category: row.category,
-        batch_code: row.batch_code,
-        batch_tracking_status: row.batch_tracking_status
-      };
-    })
-);
-
   /* ==========================================
      3. DATA ALOKASI LAMA
      ========================================== */
@@ -5261,21 +5234,6 @@ const matchingBatchKeys = Object.keys(
       normalizeBatchKey(selectedCategory)
   );
 });
-
-
-console.log("=== DEBUG BATCH PEMBELIAN STOK ===");
-
-console.log("Tipe terpilih:", selectedType);
-console.log("Kategori terpilih:", selectedCategory);
-
-console.log("Key yang cocok:", matchingBatchKeys);
-
-console.log(
-  "Batch sebelum filter:",
-  matchingBatchKeys.flatMap(function(existingKey) {
-    return batchesByTypeCategory[existingKey] || [];
-  })
-);
 
 const batches = [
   ...new Map(
@@ -8793,28 +8751,6 @@ else {
 
 }
 
-   console.table(
-  rows
-    .filter(row =>
-      String(row.batch_code || "")
-        .toLowerCase()
-        .includes("209") ||
-      String(row.item_name || "")
-        .toLowerCase()
-        .includes("treasure")
-    )
-    .map(row => ({
-      customer_id: row.customer_id,
-      customer_name: row.customer_name,
-      category: row.category,
-      batch_code: row.batch_code,
-      item_name: row.item_name,
-      remaining_amount: row.remaining_amount,
-      payment_status: row.payment_status,
-      payment_deadline: row.payment_deadline
-    }))
-);
-
    /* =====================================
    AMBIL NOMOR WA CUSTOMER
 ===================================== */
@@ -9667,30 +9603,6 @@ rows.forEach(row => {
   }
 
 });
-
-     console.table(
-  rows
-    .filter(row =>
-      String(row.batch_code || "") ===
-      "Jastip-Thai-001"
-    )
-    .map(row => {
-      const summary =
-        dashboardPaymentSummary[String(row.id)] || {};
-
-      return {
-        id: row.id,
-        customer: row.customer_name,
-        item_price: row.item_price,
-        db_remaining: row.remaining_amount,
-        db_status: row.payment_status,
-        totalDpPaid: summary.totalDpPaid,
-        totalPelunasanPaid: summary.totalPelunasanPaid,
-        actualTotalPaid: summary.actualTotalPaid,
-        actualRemaining: summary.actualRemaining
-      };
-    })
-);
 
 /* =====================================
    FILTER CUSTOMER PELUNASAN
@@ -15754,11 +15666,7 @@ document
   ?.addEventListener(
     "click",
     async function() {
-
-      console.log(
-  "TOMBOL LANJUT DIKLIK"
-);
-
+       
 const button = this;
 
       const verifiedAmountElement =
@@ -17293,20 +17201,7 @@ for (let i = 0; i < productCodes.length; i++) {
     recapRows.push(...data);
   }
 }
-console.log(
-  "HASIL CARI REKAP CUSTOMER + BATCH:",
-  recapRows
-);
-     
-     console.log("DATA PEMBAYARAN:", {
-  customer_name: payment.customer_name,
-  product_code: payment.product_code,
-  product_version: payment.product_version,
-  payment_type: payment.payment_type
-});
-
-console.log("HASIL CARI REKAP:", recapRows);
-
+   
     if (recapFetchError) {
 
       console.error(
@@ -18559,27 +18454,7 @@ return (
           return;
 
         }
-
-console.log(
-  "=== DEBUG KONFIRMASI CO ==="
-);
-
-console.log(
-  "Jumlah checkbox:",
-  selectedCheckboxes.length
-);
-
-console.log(
-  "Recap IDs yang dikirim:",
-  recapIds
-);
-
-console.log(
-  "Jumlah recap ID:",
-  recapIds.length
-);
-
-
+         
         /*
           Panggil RPC
         */
@@ -18598,20 +18473,6 @@ console.log(
                 result
             }
           );
-
-         console.log(
-  "=== HASIL RPC ==="
-);
-
-console.log(
-  "updated_count dari database:",
-  data
-);
-
-console.log(
-  "recapIds yang dikirim:",
-  recapIds
-);
 
 
         if (error) {
@@ -36583,18 +36444,7 @@ async function restoreOldAvailableRecapMembers(
       "recap_status",
       "completed"
     );
-
-console.log(
-  "RESTORE CEK PO COMPLETED:",
-  {
-    category: category,
-    jumlahPO: completedPOs
-      ? completedPOs.length
-      : 0,
-    completedPOs: completedPOs
-  }
-);
-
+     
     if (poError) {
 
       console.error(
@@ -36819,18 +36669,6 @@ if (
 
     }
   );
-
-console.log(
-  "RESTORE CEK AVAILABLE:",
-  {
-    poId: po.id,
-    title: po.title,
-    batchCode: batchCode,
-    totalListData: listData.length,
-    jumlahAvailable: availableRows.length,
-    availableRows: availableRows
-  }
-);
 
       if (
         availableRows.length === 0
@@ -49907,17 +49745,6 @@ const coDeadline =
     )
     .value ||
   null;
-
-console.log(
-  "CO DEADLINE YANG AKAN DISIMPAN:",
-  coDeadline
-);
-
-console.log(
-  "BATCH:",
-  data.category,
-  data.batch_code
-);
          
 /* ==========================================
    UPDATE DEADLINE PELUNASAN PER BATCH
@@ -50789,11 +50616,6 @@ if (deletePOButton) {
 
       const id =
         this.dataset.id;
-
-      console.log(
-        "DELETE PO BUTTON DIKLIK:",
-        id
-      );
 
       if (!id) {
         console.error(
@@ -55537,9 +55359,6 @@ async function loadPOArchiveList(showData = false) {
             ascending: false
           }
         );
-
-     console.log("ARCHIVE DATA:", data);
-console.log("ARCHIVE ERROR:", error);
 
     if (error) {
       throw error;
