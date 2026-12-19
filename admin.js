@@ -7512,6 +7512,88 @@ if (isEdit) {
 
 }
 
+         /* ==========================================
+   CLEANUP SEMUA REKAP ARRIVED ADMIN
+   YANG TIDAK MEMILIKI CUSTOMER
+   ========================================== */
+
+async function cleanupUnownedArrivedAdminRecaps() {
+
+  const {
+    data: rows,
+    error
+  } = await supabaseClient
+    .from("purchase_recap")
+    .select(`
+      id,
+      batch_code,
+      item_name,
+      customer_id,
+      customer_name,
+      stock_source,
+      batch_tracking_status
+    `)
+    .eq("batch_tracking_status", "Arrived Admin");
+
+  if (error) {
+    throw error;
+  }
+
+  const unownedRows = (rows || []).filter(
+    function(row) {
+
+      const hasCustomerId =
+        Number(row.customer_id) > 0;
+
+      const hasCustomerName =
+        String(row.customer_name || "")
+          .trim() !== "";
+
+      const isReadyStock =
+        String(row.stock_source || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[\\s-]+/g, "_") === "ready";
+
+      return (
+        !hasCustomerId &&
+        !hasCustomerName &&
+        !isReadyStock
+      );
+    }
+  );
+
+  if (!unownedRows.length) {
+    return 0;
+  }
+
+  const ids = unownedRows.map(
+    function(row) {
+      return row.id;
+    }
+  );
+
+  const {
+    data: deletedRows,
+    error: deleteError
+  } = await supabaseClient
+    .from("purchase_recap")
+    .delete()
+    .in("id", ids)
+    .select("id");
+
+  if (deleteError) {
+    throw deleteError;
+  }
+
+  console.log(
+    "CLEANUP ARRIVED ADMIN SELESAI:",
+    deletedRows
+  );
+
+  return (deletedRows || []).length;
+}
+
 
 /* =================================================
    SINKRON TRACKING PEMBELIAN STOK → REKAP GO
@@ -7562,6 +7644,9 @@ async function syncPurchaseStockTrackingToRecap(
   }
 
   try {
+
+    await cleanupUnownedArrivedAdminRecaps();
+
     const {
       data: allocations,
       error: allocationError
