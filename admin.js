@@ -7512,88 +7512,6 @@ if (isEdit) {
 
 }
 
-         /* ==========================================
-   CLEANUP SEMUA REKAP ARRIVED ADMIN
-   YANG TIDAK MEMILIKI CUSTOMER
-   ========================================== */
-
-async function cleanupUnownedArrivedAdminRecaps() {
-
-  const {
-    data: rows,
-    error
-  } = await supabaseClient
-    .from("purchase_recap")
-    .select(`
-      id,
-      batch_code,
-      item_name,
-      customer_id,
-      customer_name,
-      stock_source,
-      batch_tracking_status
-    `)
-    .eq("batch_tracking_status", "Arrived Admin");
-
-  if (error) {
-    throw error;
-  }
-
-  const unownedRows = (rows || []).filter(
-    function(row) {
-
-      const hasCustomerId =
-        Number(row.customer_id) > 0;
-
-      const hasCustomerName =
-        String(row.customer_name || "")
-          .trim() !== "";
-
-      const isReadyStock =
-        String(row.stock_source || "")
-          .trim()
-          .toLowerCase()
-          .replace(/[\\s-]+/g, "_") === "ready";
-
-      return (
-        !hasCustomerId &&
-        !hasCustomerName &&
-        !isReadyStock
-      );
-    }
-  );
-
-  if (!unownedRows.length) {
-    return 0;
-  }
-
-  const ids = unownedRows.map(
-    function(row) {
-      return row.id;
-    }
-  );
-
-  const {
-    data: deletedRows,
-    error: deleteError
-  } = await supabaseClient
-    .from("purchase_recap")
-    .delete()
-    .in("id", ids)
-    .select("id");
-
-  if (deleteError) {
-    throw deleteError;
-  }
-
-  console.log(
-    "CLEANUP ARRIVED ADMIN SELESAI:",
-    deletedRows
-  );
-
-  return (deletedRows || []).length;
-}
-
 
 /* =================================================
    SINKRON TRACKING PEMBELIAN STOK → REKAP GO
@@ -38094,6 +38012,122 @@ if (
 
 }
 
+
+/* =================================================
+   CLEANUP REKAP ARRIVED ADMIN TANPA CUSTOMER
+   BERLAKU UNTUK SELURUH BATCH
+   ================================================= */
+
+async function cleanupUnownedArrivedAdminRecaps() {
+
+  const pageSize = 500;
+  let start = 0;
+  let allRows = [];
+
+  // Ambil seluruh data Arrived Admin secara bertahap.
+  while (true) {
+
+    const {
+      data: rows,
+      error
+    } = await supabaseClient
+      .from("purchase_recap")
+      .select(`
+        id,
+        batch_code,
+        item_name,
+        customer_id,
+        customer_name,
+        stock_source,
+        batch_tracking_status
+      `)
+      .eq("batch_tracking_status", "Arrived Admin")
+      .order("id", { ascending: true })
+      .range(start, start + pageSize - 1);
+
+    if (error) {
+      throw error;
+    }
+
+    allRows = allRows.concat(rows || []);
+
+    if (!rows || rows.length < pageSize) {
+      break;
+    }
+
+    start += pageSize;
+  }
+
+  // Tentukan barang yang benar-benar tidak memiliki pemilik.
+  const unownedRows = allRows.filter(function(row) {
+
+    const hasCustomerId =
+      Number(row.customer_id) > 0;
+
+    const hasCustomerName =
+      String(row.customer_name || "").trim() !== "";
+
+    const normalizedSource =
+      String(row.stock_source || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
+
+    const isReadyStock =
+      normalizedSource === "ready";
+
+    return (
+      !hasCustomerId &&
+      !hasCustomerName &&
+      !isReadyStock
+    );
+
+  });
+
+  if (!unownedRows.length) {
+    console.log(
+      "CLEANUP: Tidak ada barang tanpa customer."
+    );
+    return 0;
+  }
+
+  let totalDeleted = 0;
+
+  // Hapus bertahap agar tidak mengirim terlalu banyak ID.
+  for (let i = 0; i < unownedRows.length; i += 100) {
+
+    const chunk = unownedRows.slice(i, i + 100);
+
+    const ids = chunk.map(function(row) {
+      return row.id;
+    });
+
+    const {
+      data: deletedRows,
+      error: deleteError
+    } = await supabaseClient
+      .from("purchase_recap")
+      .delete()
+      .in("id", ids)
+      .select("id");
+
+    if (deleteError) {
+      throw deleteError;
+    }
+
+    totalDeleted += (deletedRows || []).length;
+  }
+
+  console.log(
+    "CLEANUP ARRIVED ADMIN SELESAI:",
+    totalDeleted,
+    "barang dihapus."
+  );
+
+  return totalDeleted;
+}
+
+
 /* ============================================
    DAFTAR REKAP
    ============================================ */
@@ -38114,6 +38148,34 @@ async function loadRecapList(
 
 container.innerHTML =
   "<p>Memuat rekap...</p>";
+
+   
+/* ==========================================
+   BERSIHKAN BARANG TANPA CUSTOMER
+   SEBELUM MENAMPILKAN REKAP
+   ========================================== */
+
+try {
+
+  const deletedCount =
+    await cleanupUnownedArrivedAdminRecaps();
+
+  if (deletedCount > 0) {
+    console.log(
+      "Jumlah barang tanpa customer yang dihapus:",
+      deletedCount
+    );
+  }
+
+} catch (cleanupError) {
+
+  console.error(
+    "GAGAL CLEANUP REKAP ARRIVED ADMIN:",
+    cleanupError
+  );
+
+}
+
 
 try {
 
