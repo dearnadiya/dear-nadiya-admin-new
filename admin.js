@@ -16010,7 +16010,7 @@ for (
         "purchase_recap"
       )
       .select(
-  "id, item_price, dp_amount, minimum_dp_amount, remaining_amount, dp_status, payment_status, note"
+  "id, item_price, dp_amount, minimum_dp_amount, remaining_amount, dp_status, payment_status, note, recap_data_type"
 )
       .eq(
         "id",
@@ -16046,7 +16046,24 @@ for (
     return;
   }
 
+// Rekap lama tidak boleh dihitung ulang
+// berdasarkan allocation history baru.
+const isLegacyRecap =
+  String(recapItem.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
 
+if (isLegacyRecap) {
+  console.info(
+    "Rekap lama: status historis dipertahankan.",
+    recapItem.id
+  );
+
+  // Allocation pembayaran yang baru tetap tersimpan,
+  // tetapi ringkasan historis tidak ditimpa.
+  continue;
+}
+   
   /* ================================
      AMBIL SEMUA RIWAYAT ALOKASI
   ================================ */
@@ -31512,9 +31529,9 @@ async function syncConfirmedPaymentStatuses(
   dp_amount,
   dp_status,
   remaining_amount,
-  payment_status
+  payment_status,
+  recap_data_type
 `);
-
 
     if (category) {
 
@@ -31653,6 +31670,16 @@ async function syncConfirmedPaymentStatuses(
 
       checkedCount++;
 
+       const isLegacyRecap =
+  String(recap.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
+
+if (isLegacyRecap) {
+  skippedCount++;
+  continue;
+}
+
 
       const recapId =
         String(
@@ -31758,9 +31785,9 @@ const hasConfirmedDpAllocation =
 if (!hasConfirmedDpAllocation) {
 
   const storedDp =
-    Number(
-      recapItem.dp_amount
-    ) || 0;
+  Number(
+    recap.dp_amount
+  ) || 0;
 
 
 /*
@@ -32900,8 +32927,8 @@ if (category === "Tabungan Album") {
         } = await supabaseClient
           .from("purchase_recap")
           .select(
-            "id, item_price, minimum_dp_amount, dp_amount, remaining_amount, dp_status, payment_status"
-          )
+  "id, item_price, minimum_dp_amount, dp_amount, remaining_amount, dp_status, payment_status, recap_data_type"
+)
           .in("id", targetIds);
 
         if (recapStatusError) {
@@ -34917,6 +34944,20 @@ if (target <= 0 || accumulated < target) {
         return;
       }
 
+       const isLegacyTarget =
+  String(targetRow.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
+
+if (isLegacyTarget) {
+  alert(
+    "Rekap GO ini merupakan data migrasi lama. " +
+    "Konfirmasi DP otomatis melalui Tabungan Album " +
+    "tidak dapat dilakukan agar data historis tidak tertimpa."
+  );
+  return;
+}
+
       const price = Number(targetRow.item_price) || 0;
 const minimumDP = Number(targetRow.minimum_dp_amount) || 0;
 
@@ -35018,12 +35059,25 @@ container
         } = await supabaseClient
           .from("purchase_recap")
           .select(
-            "id, item_price, dp_amount, remaining_amount, dp_status, payment_status"
-          )
+  "id, item_price, dp_amount, remaining_amount, dp_status, payment_status, recap_data_type"
+)
           .eq("id", mapping.target_recap_id)
           .single();
 
         if (targetError) throw targetError;
+
+         const isLegacyTarget =
+  String(targetRow.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
+
+if (isLegacyTarget) {
+  throw new Error(
+    "Rekap GO ini merupakan data migrasi lama. " +
+    "Konfirmasi pelunasan otomatis melalui Tabungan Album " +
+    "dinonaktifkan untuk melindungi status historis."
+  );
+}
 
         const price = Number(targetRow.item_price) || 0;
         const dpAmount = Number(targetRow.dp_amount) || 0;
@@ -36127,6 +36181,21 @@ card.addEventListener("click", async function(event) {
     alert("Pemetaan atau data customer tujuan tidak ditemukan.");
     return;
   }
+
+   const isLegacyTarget =
+  String(targetRow.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
+
+if (isLegacyTarget) {
+  alert(
+    "Sinkronisasi nominal otomatis dibatalkan.\n\n" +
+    "Customer tujuan merupakan Rekap GO lama. " +
+    "Nominal historis sebelum migrasi tidak tersedia " +
+    "dan harus dipertahankan."
+  );
+  return;
+}
 
   const accumulated = Number(sourceRow.tabungan_paid) || 0;
   const itemPrice = Number(targetRow.item_price) || 0;
@@ -38052,52 +38121,12 @@ try {
     let hasConfirmedPayment = false;
 
     /* ======================================
-       REKAP LAMA
-       ====================================== */
-
-    if (isLegacy) {
-
-      const storedDp =
-        Number(row.dp_amount) || 0;
-
-      const storedRemaining =
-        Math.max(
-          Number(row.remaining_amount) || 0,
-          0
-        );
-
-      totalDpPaid =
-        minimumDp > 0
-          ? Math.min(
-              storedDp,
-              minimumDp
-            )
-          : storedDp;
-
-      const actualTotalPaid =
-        price > 0
-          ? Math.max(
-              price - storedRemaining,
-              0
-            )
-          : storedDp;
-
-      totalPelunasanPaid =
-        Math.max(
-          actualTotalPaid -
-          totalDpPaid,
-          0
-        );
-
-    }
-
-    /* ======================================
        REKAP BARU
        Hanya allocation dari payment
        yang sudah CONFIRMED
        ====================================== */
 
-    else {
+    {
 
   /* ======================================
      CEK PEMBAYARAN DARI PAYMENT SYSTEM
@@ -38552,8 +38581,9 @@ recapPaymentSummary[recapId] = {
    NILAI YANG DIPAKAI OLEH TAMPILAN
    ========================================== */
 
-row.dp_amount =
-  fixedDp;
+if (!row._legacy_payment_amount_unknown) {
+  row.dp_amount = fixedDp;
+}
 
 row.dp_status =
   finalDpStatus;
@@ -46129,59 +46159,91 @@ if (
         headerDp * quantity
       );
 
-    const paymentSummary =
-      await getConfirmedPaymentSummary(
-        row.id,
-        totalDp,
-        totalPrice
-      );
+    const isLegacy =
+  String(row.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
 
-    if (
+let totalDpPaid = 0;
+let totalPelunasanPaid = 0;
+let hasConfirmedPayment = false;
+
+// REKAP LAMA:
+// Nominal pembayaran historis tidak tersedia.
+// Pertahankan status database dan jangan
+// membuat nominal berdasarkan perkiraan.
+if (isLegacy) {
+
+  recapPaymentSummary[recapId] = {
+    totalDpPaid: null,
+    totalPelunasanPaid: null,
+    actualTotalPaid: null,
+    actualRemaining: null,
+
+    dpStatus:
+      row.dp_status || "unpaid",
+
+    paymentStatus:
+      row.payment_status || "unpaid",
+
+    isLegacy: true
+  };
+
+  row._legacy_payment_amount_unknown = true;
+
+  row._pelunasan_paid = null;
+  row._total_paid = null;
+  row.remaining_amount = null;
+
+  return;
+}
+
+if (!isLegacy) {
+
+  const paymentSummary =
+    await getConfirmedPaymentSummary(
+      row.id,
+      totalDp,
+      totalPrice
+    );
+
+  if (paymentSummary.error) {
+
+    console.error(
+      "GAGAL MEMBACA RIWAYAT PEMBAYARAN:",
+      row.id,
       paymentSummary.error
-    ) {
+    );
 
-      console.error(
-        "GAGAL MEMBACA RIWAYAT PEMBAYARAN:",
-        row.id,
-        paymentSummary.error
-      );
+    message.textContent =
+      "Perubahan dibatalkan. Riwayat pembayaran customer " +
+      (row.customer_name || row.id) +
+      " gagal dibaca: " +
+      paymentSummary.error.message;
 
-      message.textContent =
-        "Perubahan dibatalkan. Riwayat pembayaran customer " +
-        (row.customer_name || row.id) +
-        " gagal dibaca: " +
-        paymentSummary.error.message;
+    return;
+  }
 
-      return;
-    }
+  totalPaid =
+    Number(paymentSummary.totalPaid) || 0;
 
-    const totalPaid =
-      Number(paymentSummary.totalPaid) || 0;
+  remainingAmount =
+    Math.max(totalPrice - totalPaid, 0);
 
-    const remainingAmount =
-      Math.max(
-        totalPrice - totalPaid,
-        0
-      );
+  paymentStatus =
+    totalPrice > 0 && totalPaid >= totalPrice
+      ? "paid"
+      : "unpaid";
+}
 
-    /*
-     * Status lunas berdasarkan total pembayaran
-     * terkonfirmasi terhadap harga baru.
-     *
-     * dp_status dan dp_amount tidak diubah.
-     */
-    const paymentStatus =
-      totalPrice > 0 &&
-      totalPaid >= totalPrice
-        ? "paid"
-        : "unpaid";
-
-    preparedPriceUpdates.push({
+preparedPriceUpdates.push({
 
   id: row.id,
 
   customerName:
     row.customer_name,
+
+  isLegacy,
 
   itemPrice:
     totalPrice,
@@ -46189,18 +46251,17 @@ if (
   minimumDpAmount:
     totalDp,
 
-  remainingAmount:
-    remainingAmount,
+  remainingAmount,
 
-  paymentStatus:
-    paymentStatus,
+  paymentStatus,
 
-  note:
-    updateRefundNote(
-      row.note,
-      totalPaid,
-      totalPrice
-    )
+  note: isLegacy
+    ? row.note
+    : updateRefundNote(
+        row.note,
+        totalPaid,
+        totalPrice
+      )
 
 });
   }
@@ -46227,14 +46288,20 @@ if (
   minimum_dp_amount:
     item.minimumDpAmount,
 
-  remaining_amount:
-    item.remainingAmount,
+  ...(
+    item.isLegacy
+      ? {}
+      : {
+          remaining_amount:
+            item.remainingAmount,
 
-  payment_status:
-    item.paymentStatus,
+          payment_status:
+            item.paymentStatus,
 
-  note:
-    item.note
+          note:
+            item.note
+        }
+  )
 
 })
       .eq(
@@ -48413,31 +48480,47 @@ const currentMinimumDp =
   ) || 0;
 
 
-const paymentSummary =
-  await getConfirmedPaymentSummary(
-    data.id,
-    currentMinimumDp,
-    currentPrice
-  );
+const isLegacyRecap =
+  String(data.recap_data_type || "")
+    .trim()
+    .toLowerCase() === "lama";
 
+let paymentSummary = {
+  error: null,
+  totalDpPaid: 0,
+  totalPelunasanPaid: 0,
+  totalPaid: 0,
+  remainingAmount:
+    Number(data.remaining_amount) || 0,
+  dpStatus: data.dp_status || "unpaid",
+  paymentStatus: data.payment_status || "unpaid"
+};
 
-if (
-  paymentSummary.error
-) {
+if (!isLegacyRecap) {
 
-  console.error(
-    "ERROR HITUNG PEMBAYARAN AKTUAL UNTUK EDIT:",
-    paymentSummary.error
-  );
+  paymentSummary =
+    await getConfirmedPaymentSummary(
+      data.id,
+      currentMinimumDp,
+      currentPrice
+    );
 
-  alert(
-    "Gagal membaca histori pembayaran customer: " +
-    paymentSummary.error.message
-  );
+  if (paymentSummary.error) {
 
-  return;
+    console.error(
+      "ERROR HITUNG PEMBAYARAN AKTUAL UNTUK EDIT:",
+      paymentSummary.error
+    );
+
+    alert(
+      "Gagal membaca histori pembayaran customer: " +
+      paymentSummary.error.message
+    );
+
+    return;
+  }
+
 }
-
 
 const actualDp =
   Number(
