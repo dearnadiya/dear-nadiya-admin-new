@@ -7569,13 +7569,15 @@ async function syncPurchaseStockTrackingToRecap(
       .from("purchase_stock_allocation")
       .select(`
   id,
-  purchase_stock_id,
-  allocation_type,
   recap_type,
   category,
   batch_code,
-  purchase_recap_id,
-  seller_mode
+  stock_source,
+  batch_tracking_status,
+  arrived_admin_at,
+  co_deadline,
+  customer_id,
+  customer_name
 `)
       .eq("purchase_stock_id", purchaseStockId)
       .eq("allocation_type", "Rekap GO");
@@ -7776,6 +7778,56 @@ async function syncPurchaseStockTrackingToRecap(
         ) {
           continue;
         }
+
+         /* ==========================================
+   HAPUS BARANG TANPA PEMILIK
+   JIKA SUDAH ARRIVED ADMIN
+   ========================================== */
+
+const isArrivedAdmin =
+  String(recapTrackingStatus || "")
+    .trim()
+    .toLowerCase() === "arrived admin";
+
+const hasCustomerId =
+  Number(recap.customer_id) > 0;
+
+const hasCustomerName =
+  String(recap.customer_name || "")
+    .trim() !== "";
+
+const hasOwner =
+  hasCustomerId || hasCustomerName;
+
+if (isArrivedAdmin && !hasOwner) {
+
+  const {
+    data: deletedRows,
+    error: deleteError
+  } = await supabaseClient
+    .from("purchase_recap")
+    .delete()
+    .eq("id", recap.id)
+    .select("id");
+
+  if (deleteError) {
+    throw deleteError;
+  }
+
+  if (deletedRows && deletedRows.length) {
+    console.log(
+      "BARANG TANPA PEMILIK OTOMATIS DIHAPUS:",
+      {
+        recapId: recap.id,
+        batchCode: recap.batch_code,
+        itemName: recap.item_name,
+        trackingStatus: recapTrackingStatus
+      }
+    );
+  }
+
+  continue;
+}
 
         const updateData = {
           batch_tracking_status:
