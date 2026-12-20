@@ -8315,13 +8315,6 @@ try {
     throw dashboardConfirmedPaymentError;
   }
 
-   const { data: cekSubmission640, error: errorSubmission640 } =
-  await supabaseClient
-    .from("dn_payment_submissions")
-    .select("*")
-    .eq("id", 640)
-    .maybeSingle();
-
  const confirmedPaymentIds =
   new Set(
     (dashboardConfirmedPayments || [])
@@ -8381,6 +8374,7 @@ const confirmedRecapAllocations =
    ========================================== */
 
 if (
+  !isLegacy &&
   confirmedRecapAllocations.length > 0
 ) {
 
@@ -9755,14 +9749,14 @@ const paymentRows =
     );
 
   const dpStatus =
-    String(row.dp_status || "unpaid")
-      .trim()
-      .toLowerCase();
+  row.dashboard_dp_target_reached
+    ? "paid"
+    : "unpaid";
 
-  const paymentStatus =
-    String(row.payment_status || "unpaid")
-      .trim()
-      .toLowerCase();
+const paymentStatus =
+  Number(row.dashboard_remaining_amount || 0) <= 0
+    ? "paid"
+    : "unpaid";
 
   if (!deadline || deadline > todayISO) {
     return false;
@@ -12864,7 +12858,7 @@ if (dpMinimumFulfilled) {
       : "unpaid";
 
 
-  return {
+    return {
 
     error: null,
 
@@ -12878,7 +12872,12 @@ if (dpMinimumFulfilled) {
 
     dpStatus,
 
-    paymentStatus
+    paymentStatus,
+
+    hasConfirmedPayment:
+      confirmedAllocations.some(function(row) {
+        return row.payment_part !== "manual";
+      })
 
   };
 
@@ -16816,18 +16815,21 @@ async function openManualCustomerPayment() {
     } = await supabaseClient
       .from("purchase_recap")
       .select(`
-        id,
-        customer_id,
-        customer_name,
-        recap_type,
-        batch_code,
-        version,
-        item_name,
-        item_price,
-        minimum_dp_amount,
-        remaining_amount,
-        payment_status
-      `)
+  id,
+  customer_id,
+  customer_name,
+  recap_type,
+  recap_data_type,
+  batch_code,
+  version,
+  item_name,
+  item_price,
+  minimum_dp_amount,
+  dp_amount,
+  dp_status,
+  remaining_amount,
+  payment_status
+`)
       .eq("customer_id", customer.id)
       .order("id", {
         ascending: false
@@ -16848,51 +16850,133 @@ async function openManualCustomerPayment() {
      * Tabungan tidak dimasukkan ke alur ini.
      */
 
-    const eligibleRecaps = (recaps || []).filter(
-  function(row) {
 
-    const recapType =
-      String(row.recap_type || "")
-        .trim()
-        .toLowerCase();
+const eligibleRecaps = [];
 
-    const paymentStatus =
-      String(
-        row.payment_status ||
-        row.status ||
-        ""
-      )
-        .trim()
-        .toLowerCase();
+for (const row of (recaps || [])) {
 
-    const remaining =
-      Number(row.remaining_amount);
+  const recapType =
+    String(row.recap_type || "")
+      .trim()
+      .toLowerCase();
 
-    const price =
-      Number(row.item_price) || 0;
-
-    // Tabungan tidak diproses melalui pembayaran manual ini.
-    if (recapType === "tabungan") {
-      return false;
-    }
-
-    // Sembunyikan tagihan yang statusnya sudah lunas.
-    if (
-      ["paid", "lunas", "fully_paid"].includes(paymentStatus)
-    ) {
-      return false;
-    }
-
-    // Jika sisa tagihan tercatat, gunakan nilai tersebut.
-    if (Number.isFinite(remaining)) {
-      return remaining > 0;
-    }
-
-    // Jika sisa belum tercatat, gunakan harga sebagai fallback.
-    return price > 0;
+  if (recapType === "tabungan") {
+    continue;
   }
-);
 
+  const price =
+    Number(row.item_price) || 0;
+
+  const storedDp =
+    Number(row.dp_amount) || 0;
+
+  const minimumDp =
+    Number(row.minimum_dp_amount) || 0;
+
+  const isLegacy =
+    String(row.recap_data_type || "")
+      .trim()
+      .toLowerCase() === "lama";
+
+  const hasStoredRemaining =
+    row.remaining_amount !== null &&
+    row.remaining_amount !== undefined &&
+    row.remaining_amount !== "";
+
+  let remaining = 0;
+
+  // REKAP LAMA: gunakan data tersimpan.
+  if (isLegacy) {
+
+    if (row.payment_status === "paid") {
+
+      remaining = 0;
+
+    } else if (hasStoredRemaining) {
+
+      remaining = Math.max(
+        Number(row.remaining_amount) || 0,
+        0
+      );
+
+    } else {
+
+      remaining = Math.max(
+        price - storedDp,
+        0
+      );
+
+    }
+
+  } else {
+
+    // REKAP BARU: periksa pembayaran confirmed.
+    const summary =
+      await getConfirmedPaymentSummary(
+        row.id,
+        minimumDp,
+        price
+      );
+
+    if (summary.error) {
+
+      console.error(
+        "Gagal menghitung tagihan:",
+        row.id,
+        summary.error
+      );
+
+      continue;
+    }
+
+    if (summary.hasConfirmedPayment) {
+
+      remaining =
+        summary.remainingAmount;
+
+    } else if (
+      row.payment_status === "paid"
+    ) {
+
+      remaining = 0;
+
+    } else if (
+      row.dp_status === "paid"
+    ) {
+
+      const actualDp =
+        storedDp > 0
+          ? Math.min(storedDp, price)
+          : Math.min(minimumDp, price);
+
+      remaining = Math.max(
+        price - actualDp,
+        0
+      );
+
+    } else if (hasStoredRemaining) {
+
+      remaining = Math.max(
+        Number(row.remaining_amount) || 0,
+        0
+      );
+
+    } else {
+
+      remaining = price;
+
+    }
+
+  }
+
+  row._manual_remaining = remaining;
+
+  if (remaining > 0) {
+    eligibleRecaps.push(row);
+  }
+
+}
+     
     if (!eligibleRecaps.length) {
       billsContainer.innerHTML = `
         <div style="padding:12px;color:#777;">
@@ -16920,9 +17004,7 @@ async function openManualCustomerPayment() {
           Number(row.remaining_amount);
 
         const displayedRemaining =
-          Number.isFinite(remaining)
-            ? Math.max(remaining, 0)
-            : price;
+  Number(row._manual_remaining) || 0;
 
         return `
           <label style="
@@ -16978,7 +17060,7 @@ async function openManualCustomerPayment() {
                 font-size:12px;
                 color:#8d526d;
               ">
-                Sisa tercatat: ${formatRupiah(displayedRemaining)}
+                Sisa tagihan: ${formatRupiah(displayedRemaining)}
               </span>
 
             </span>
@@ -38356,6 +38438,7 @@ try {
      ====================================== */
 
   if (
+  !isLegacy &&
   confirmedRecapAllocations.length > 0
 ) {
 
@@ -38639,7 +38722,7 @@ if (
    yang tidak memiliki pembayaran confirmed.
    ========================================== */
 
-if (!hasConfirmedPayment) {
+if (!hasConfirmedPayment && !isLegacy) {
 
   const storedDp =
     Number(row.dp_amount) || 0;
@@ -38691,20 +38774,6 @@ const fixedDp =
     price
   );
 
-
-/* ==========================================
-   PERTAHANKAN STATUS PEMBAYARAN
-   ========================================== */
-
-const finalDpStatus =
-  row.dp_status ||
-  "unpaid";
-
-const finalPaymentStatus =
-  row.payment_status ||
-  "unpaid";
-
-
 /* ==========================================
    TOTAL DP DAN PELUNASAN TERBAYAR
    Gunakan hasil hitung sebelumnya.
@@ -38749,6 +38818,33 @@ const finalRemaining =
     price - finalTotalPaid,
     0
   );
+
+     
+/* ==========================================
+   TENTUKAN STATUS PEMBAYARAN AKTUAL
+   ========================================== */
+
+const finalDpStatus = hasConfirmedPayment
+  ? (
+      minimumDp <= 0 ||
+      finalDpPaid >= minimumDp
+        ? "paid"
+        : "unpaid"
+    )
+  : (
+      row.dp_status || "unpaid"
+    );
+
+const finalPaymentStatus = hasConfirmedPayment
+  ? (
+      price > 0 && finalRemaining <= 0
+        ? "paid"
+        : "unpaid"
+    )
+  : (
+      row.payment_status || "unpaid"
+    );
+
 
 
 /* ==========================================
