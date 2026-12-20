@@ -16660,26 +16660,29 @@ async function openManualCustomerPayment() {
         </button>
       </div>
 
-      <label style="display:block;margin-bottom:7px;">
-        Cari nama customer
-      </label>
+      <div id="manualCustomerPicker">
 
-      <input
-        id="manualCustomerSearch"
-        type="text"
-        placeholder="Ketik nama customer..."
-        style="
-          width:100%;
-          box-sizing:border-box;
-          padding:11px;
-          border:1px solid #ddd;
-          border-radius:10px;
-          margin-bottom:14px;
-        "
-      >
+  <label style="display:block;margin-bottom:7px;">
+    Cari nama customer
+  </label>
 
-      <div id="manualCustomerResults"></div>
+  <input
+    id="manualCustomerSearch"
+    type="text"
+    placeholder="Ketik nama customer..."
+    style="
+      width:100%;
+      box-sizing:border-box;
+      padding:11px;
+      border:1px solid #ddd;
+      border-radius:10px;
+      margin-bottom:14px;
+    "
+  >
 
+  <div id="manualCustomerResults"></div>
+
+</div>
       <div
         id="manualCustomerBills"
         style="display:none;margin-top:16px;"
@@ -16699,14 +16702,16 @@ async function openManualCustomerPayment() {
     .addEventListener("click", closeModal);
 
   const searchInput =
-    modal.querySelector("#manualCustomerSearch");
+  modal.querySelector("#manualCustomerSearch");
 
-  const customerResults =
-    modal.querySelector("#manualCustomerResults");
+const customerResults =
+  modal.querySelector("#manualCustomerResults");
 
-  const billsContainer =
-    modal.querySelector("#manualCustomerBills");
+const customerPicker =
+  modal.querySelector("#manualCustomerPicker");
 
+const billsContainer =
+  modal.querySelector("#manualCustomerBills");
   let customerRows = customers || [];
   let selectedCustomer = null;
 
@@ -16785,8 +16790,14 @@ async function openManualCustomerPayment() {
               });
 
             if (selectedCustomer) {
-              await loadCustomerBills(selectedCustomer);
-            }
+
+  // Sembunyikan pencarian dan pilihan customer.
+  customerPicker.style.display = "none";
+
+  // Tampilkan daftar tagihan customer.
+  await loadCustomerBills(selectedCustomer);
+
+}
 
           }
         );
