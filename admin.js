@@ -16954,12 +16954,28 @@ for (const row of (recaps || [])) {
         0
       );
 
-    } else if (hasStoredRemaining) {
+        } else if (hasStoredRemaining) {
 
-      remaining = Math.max(
+      const savedRemaining = Math.max(
         Number(row.remaining_amount) || 0,
         0
       );
+
+      // Jika status masih unpaid tetapi sisa tersimpan 0,
+      // gunakan harga barang agar tagihan tetap muncul.
+      if (
+        row.payment_status !== "paid" &&
+        row.dp_status !== "paid" &&
+        savedRemaining <= 0
+      ) {
+
+        remaining = price;
+
+      } else {
+
+        remaining = savedRemaining;
+
+      }
 
     } else {
 
