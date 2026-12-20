@@ -8281,48 +8281,107 @@ const dashboardPaymentSummary = {};
 
 try {
 
+  let dashboardAllocationRows = [];
+let dashboardConfirmedPayments = [];
+
+const dashboardPageSize = 1000;
+
+/* ==========================================
+   AMBIL SEMUA ALOKASI PEMBAYARAN
+   ========================================== */
+
+let allocationFrom = 0;
+
+while (true) {
+
   const {
-    data: dashboardAllocationRows,
-    error: dashboardAllocationError
+    data: allocationPage,
+    error: allocationError
   } = await supabaseClient
     .from("dn_payment_allocations")
-.select(`
-  payment_submission_id,
-  recap_id,
-  allocated_amount,
-  payment_part,
-  allocation_status,
-  created_at
-`)
+    .select(`
+      payment_submission_id,
+      recap_id,
+      allocated_amount,
+      payment_part,
+      allocation_status,
+      created_at
+    `)
     .order("created_at", {
       ascending: true
-    });
+    })
+    .range(
+      allocationFrom,
+      allocationFrom + dashboardPageSize - 1
+    );
 
-  if (dashboardAllocationError) {
-    throw dashboardAllocationError;
+  if (allocationError) {
+    throw allocationError;
   }
 
+  dashboardAllocationRows.push(
+    ...(allocationPage || [])
+  );
+
+  if (
+    !allocationPage ||
+    allocationPage.length < dashboardPageSize
+  ) {
+    break;
+  }
+
+  allocationFrom += dashboardPageSize;
+}
+
+
+/* ==========================================
+   AMBIL SEMUA PEMBAYARAN CONFIRMED
+   ========================================== */
+
+let paymentFrom = 0;
+
+while (true) {
 
   const {
-    data: dashboardConfirmedPayments,
-    error: dashboardConfirmedPaymentError
+    data: paymentPage,
+    error: paymentError
   } = await supabaseClient
     .from("dn_payment_submissions")
     .select("id")
-    .eq("status", "confirmed");
+    .eq("status", "confirmed")
+    .order("id", {
+      ascending: true
+    })
+    .range(
+      paymentFrom,
+      paymentFrom + dashboardPageSize - 1
+    );
 
-  if (dashboardConfirmedPaymentError) {
-    throw dashboardConfirmedPaymentError;
+  if (paymentError) {
+    throw paymentError;
   }
 
- const confirmedPaymentIds =
-  new Set(
-    (dashboardConfirmedPayments || [])
-      .map(function (payment) {
-        return String(payment.id);
-      })
+  dashboardConfirmedPayments.push(
+    ...(paymentPage || [])
   );
 
+  if (
+    !paymentPage ||
+    paymentPage.length < dashboardPageSize
+  ) {
+    break;
+  }
+
+  paymentFrom += dashboardPageSize;
+}
+
+
+const confirmedPaymentIds =
+  new Set(
+    dashboardConfirmedPayments.map(function(payment) {
+      return String(payment.id);
+    })
+  );
   rows.forEach(function (row) {
 
     const recapId =
@@ -8633,70 +8692,6 @@ else {
     "ERROR HITUNG PEMBAYARAN DASHBOARD:",
     dashboardPaymentError
   );
-
-
-  rows.forEach(function (row) {
-
-    const minimumDp =
-      Number(
-        row.minimum_dp_amount
-      ) || 0;
-
-    const storedDp =
-      Number(
-        row.dp_amount
-      ) || 0;
-
-
-    dashboardPaymentSummary[
-      String(row.id)
-    ] = {
-
-      totalDpPaid:
-        storedDp,
-
-      totalPelunasanPaid:
-        0,
-
-      dpTarget:
-        minimumDp,
-
-      dpOutstanding:
-        Math.max(
-          minimumDp -
-          storedDp,
-          0
-        ),
-
-      dpTargetReached:
-        minimumDp <= 0 ||
-        storedDp >= minimumDp,
-
-      actualTotalPaid:
-        Math.max(
-          (
-            Number(row.item_price) || 0
-          ) -
-          (
-            Number(
-              row.remaining_amount
-            ) || 0
-          ),
-          0
-        ),
-
-      actualRemaining:
-        Math.max(
-          Number(
-            row.remaining_amount
-          ) || 0,
-          0
-        )
-
-    };
-
-  });
-
 }
 
    /* =====================================
@@ -8987,30 +8982,18 @@ const dpRows = rows.filter(row => {
   const deadline =
     normalizeDate(row.dp_deadline);
 
-  const dpStatus =
-    String(row.dp_status || "unpaid")
-      .trim()
-      .toLowerCase();
-
   const summary =
     dashboardPaymentSummary[
       String(row.id)
-    ] || {};
+    ];
 
-  const dpTargetReached =
-    Boolean(
-      summary.dpTargetReached ??
-      (dpStatus === "paid")
-    );
+  if (!summary) return false;
 
   const dpOutstanding =
-    Number(
-      summary.dpOutstanding ??
-      (
-        (Number(row.minimum_dp_amount) || 0) -
-        (Number(row.dp_amount) || 0)
-      )
-    ) || 0;
+    Math.max(
+      Number(summary.dpOutstanding) || 0,
+      0
+    );
 
   if (customerId <= 0) return false;
 
@@ -9018,12 +9001,7 @@ const dpRows = rows.filter(row => {
     return false;
   }
 
-  // Jangan tampilkan jika kewajiban DP
-  // sudah terpenuhi berdasarkan pembayaran terkonfirmasi.
-  return (
-    !dpTargetReached &&
-    dpOutstanding > 0
-  );
+  return dpOutstanding > 0;
 
 });
      
@@ -9221,10 +9199,10 @@ if (
                         ] || {};
 
 const dpAmount =
-  Number(
-    summary.dpOutstanding ??
-    row.minimum_dp_amount
-  ) || 0;
+  Math.max(
+    Number(summary.dpOutstanding) || 0,
+    0
+  );
 
 totalCustomer += dpAmount;
 
@@ -9502,20 +9480,24 @@ Dear Nadiya`;
                 <strong>
                   ${formatRupiah(
   batchRows.reduce(
-    function(total, row) {
+  function(total, row) {
 
-      return (
-        total +
-        (
-          Number(
-            row.minimum_dp_amount
-          ) || 0
-        )
-      );
+    const summary =
+      dashboardPaymentSummary[
+        String(row.id)
+      ] || {};
 
-    },
-    0
-  )
+    return (
+      total +
+      Math.max(
+        Number(summary.dpOutstanding) || 0,
+        0
+      )
+    );
+
+  },
+  0
+)
 )}
 
                                 </strong>
@@ -9606,9 +9588,11 @@ const paymentRows =
         "";
 
       const summary =
-        dashboardPaymentSummary[
-          String(row.id)
-        ] || {};
+  dashboardPaymentSummary[
+    String(row.id)
+  ];
+
+if (!summary) return null;
 
       const minimumDp =
         Number(
@@ -9645,6 +9629,8 @@ const paymentRows =
 
     })
     .filter(row => {
+
+       if (!row) return false;
 
   const deadline =
     normalizeDate(
