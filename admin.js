@@ -15392,7 +15392,7 @@ if (
 ) {
 
   target =
-    price;
+    remaining;
 
 }
 
@@ -15866,11 +15866,18 @@ if (
     price;
 
 }
-          const allocationStatus =
-            amount >= target &&
-            target > 0
-              ? "lunas"
-              : "pembayaran_kurang";
+          let allocationStatus = "pembayaran_kurang";
+
+if (
+  part === "dp" ||
+  part === "pelunasan" ||
+  part === "both"
+) {
+  allocationStatus =
+    amount >= target && target > 0
+      ? "lunas"
+      : "pembayaran_kurang";
+}
 
           totalAllocated +=
             amount;
