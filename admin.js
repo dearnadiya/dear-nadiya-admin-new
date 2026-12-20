@@ -8979,8 +8979,6 @@ document.getElementById(
        Tidak muncul sebelum deadline.
     ===================================== */
 
-
-
 const dpRows = rows.filter(row => {
 
   const customerId =
@@ -8999,6 +8997,12 @@ const dpRows = rows.filter(row => {
       String(row.id)
     ] || {};
 
+  const dpTargetReached =
+    Boolean(
+      summary.dpTargetReached ??
+      (dpStatus === "paid")
+    );
+
   const dpOutstanding =
     Number(
       summary.dpOutstanding ??
@@ -9014,10 +9018,10 @@ const dpRows = rows.filter(row => {
     return false;
   }
 
-  // Hanya tampil jika DP belum dibayar
-  // dan masih memiliki sisa tagihan.
+  // Jangan tampilkan jika kewajiban DP
+  // sudah terpenuhi berdasarkan pembayaran terkonfirmasi.
   return (
-    dpStatus === "unpaid" &&
+    !dpTargetReached &&
     dpOutstanding > 0
   );
 
