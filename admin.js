@@ -8352,163 +8352,61 @@ try {
 const confirmedRecapAllocations =
   (dashboardAllocationRows || [])
     .filter(function(allocation) {
-
       return (
-        String(
-          allocation.recap_id
-        ) === recapId &&
-
+        String(allocation.recap_id) === recapId &&
         confirmedPaymentIds.has(
-          String(
-            allocation.payment_submission_id
-          )
-        )
+          String(allocation.payment_submission_id)
+        ) &&
+        allocation.payment_part !== "manual"
       );
-
     });
 
-
 /* ==========================================
-   JIKA ADA PAYMENT CONFIRMED
-   → PAYMENT SYSTEM MENJADI SUMBER UTAMA
+   PAYMENT CONFIRMED — HITUNG NOMINAL AKTUAL
+   Tabungan manual tidak mengurangi tagihan.
    ========================================== */
+if (confirmedRecapAllocations.length > 0) {
 
-if (
-  !isLegacy &&
-  confirmedRecapAllocations.length > 0
-) {
+  const hasConfirmedDpAllocation =
+    confirmedRecapAllocations.some(function(allocation) {
+      return (
+        allocation.payment_part === "dp" ||
+        allocation.payment_part === "both"
+      );
+    });
 
-  const allocationMarkedLunas =
-    confirmedRecapAllocations.some(
-      function (allocation) {
-        return String(
-          allocation.allocation_status || ""
-        ).trim().toLowerCase() === "lunas";
-      }
-    );
-
-  if (allocationMarkedLunas) {
-
-    // Status lunas pada alokasi confirmed
-    // berarti item tidak lagi memiliki tagihan.
-
-    totalDpPaid =
-      Math.min(minimumDp, price);
-
-    totalPelunasanPaid =
-      Math.max(price - totalDpPaid, 0);
-
-  } else {
-
-    confirmedRecapAllocations.forEach(
-    function(allocation) {
-
-      const amount =
-        Number(
-          allocation.allocated_amount
-        ) || 0;
-
-      if (amount <= 0) {
-        return;
-      }
-
-
-      /* ==========================
-         DP
-         ========================== */
-
-      
-if (
-  allocation.payment_part ===
-  "dp"
-) {
-
-  const dpNeeded = Math.max(
-    minimumDp - totalDpPaid,
-    0
-  );
-
-  const dpPortion = Math.min(
-    amount,
-    dpNeeded
-  );
-
-  const pelunasanPortion = Math.max(
-    amount - dpPortion,
-    0
-  );
-
-  totalDpPaid += dpPortion;
-
-  totalPelunasanPaid += pelunasanPortion;
-
-  return;
-
-}
-
-
-      /* ==========================
-         PELUNASAN
-         ========================== */
-
-      if (
-        allocation.payment_part ===
-        "pelunasan"
-      ) {
-
-        totalPelunasanPaid +=
-          amount;
-
-        return;
-
-      }
-
-
-      /* ==========================
-         Full Payment
-         ========================== */
-
-      if (
-        allocation.payment_part ===
-        "both"
-      ) {
-
-        const dpNeeded =
-          Math.max(
-            minimumDp -
-            totalDpPaid,
-            0
-          );
-
-        const dpPortion =
-          Math.min(
-            amount,
-            dpNeeded
-          );
-
-        const pelunasanPortion =
-          Math.max(
-            amount -
-            dpPortion,
-            0
-          );
-
-        totalDpPaid +=
-          dpPortion;
-
-        totalPelunasanPaid +=
-          pelunasanPortion;
-
-      }
-
-    }
-  );
-
+  // Jika pembayaran confirmed hanya pelunasan,
+  // DP tersimpan sebelumnya tetap dipertahankan.
+  if (!hasConfirmedDpAllocation) {
+    const storedDp = Number(row.dp_amount) || 0;
+    totalDpPaid = minimumDp > 0
+      ? Math.min(storedDp, minimumDp)
+      : Math.min(storedDp, price);
   }
 
+  confirmedRecapAllocations.forEach(function(allocation) {
+    const amount = Number(allocation.allocated_amount) || 0;
+    if (amount <= 0) return;
+
+    if (
+      allocation.payment_part === "dp" ||
+      allocation.payment_part === "both"
+    ) {
+      const dpNeeded = Math.max(minimumDp - totalDpPaid, 0);
+      const dpPortion = Math.min(amount, dpNeeded);
+      const pelunasanPortion = Math.max(amount - dpPortion, 0);
+
+      totalDpPaid += dpPortion;
+      totalPelunasanPaid += pelunasanPortion;
+      return;
+    }
+
+    if (allocation.payment_part === "pelunasan") {
+      totalPelunasanPaid += amount;
+    }
+  });
 }
-
-
+   
 /* ==========================================
    TIDAK ADA PAYMENT CONFIRMED
    → GUNAKAN DATA MANUAL purchase_recap
@@ -8693,8 +8591,9 @@ else {
 
 
     const dpTargetReached =
-      minimumDp <= 0 ||
-      totalDpPaid >= minimumDp;
+  minimumDp <= 0 ||
+  totalDpPaid >= minimumDp ||
+  totalPelunasanPaid > 0;
 
 
     dashboardPaymentSummary[
@@ -12626,14 +12525,13 @@ async function getConfirmedPaymentSummary(
       };
     }
 
-
-    confirmedIds =
-      new Set(
-        (confirmedPayments || [])
-          .map(function(payment) {
-            return payment.id;
-          })
-      );
+confirmedIds =
+  new Set(
+    (confirmedPayments || [])
+      .map(function(payment) {
+        return String(payment.id);
+      })
+  );
 
   }
 
@@ -12647,9 +12545,12 @@ async function getConfirmedPaymentSummary(
     allocationList.filter(
       function(row) {
 
-        return confirmedIds.has(
-          row.payment_submission_id
-        );
+        return (
+  confirmedIds.has(
+    String(row.payment_submission_id)
+  ) &&
+  row.payment_part !== "manual"
+);
 
       }
     );
@@ -16045,6 +15946,13 @@ for (
   of allocations
 ) {
 
+  // Tabungan manual tidak boleh mengubah tagihan barang.
+  if (
+    allocation.payment_part === "manual"
+  ) {
+    continue;
+  }
+
   if (
     processedRecapIds.has(
       allocation.recap_id
@@ -16106,24 +16014,6 @@ for (
 
     return;
   }
-
-// Rekap lama tidak boleh dihitung ulang
-// berdasarkan allocation history baru.
-const isLegacyRecap =
-  String(recapItem.recap_data_type || "")
-    .trim()
-    .toLowerCase() === "lama";
-
-if (isLegacyRecap) {
-  console.info(
-    "Rekap lama: status historis dipertahankan.",
-    recapItem.id
-  );
-
-  // Allocation pembayaran yang baru tetap tersimpan,
-  // tetapi ringkasan historis tidak ditimpa.
-  continue;
-}
    
   /* ================================
      AMBIL SEMUA RIWAYAT ALOKASI
@@ -16263,8 +16153,11 @@ const confirmedHistoryAllocations =
     .filter(
       function(history) {
 
-        return confirmedPaymentIds.has(
-          history.payment_submission_id
+        return (
+          confirmedPaymentIds.has(
+            history.payment_submission_id
+          ) &&
+          history.payment_part !== "manual"
         );
 
       }
@@ -16363,15 +16256,36 @@ confirmedHistoryAllocations.forEach(
        ========================== */
 
     if (
-      history.payment_part ===
-      "dp"
-    ) {
+  history.payment_part ===
+  "dp"
+) {
 
-      totalDpPaid +=
-        amount;
+  const dpNeeded =
+    Math.max(
+      minimumDp - totalDpPaid,
+      0
+    );
 
-      return;
-    }
+  const dpPortion =
+    Math.min(
+      amount,
+      dpNeeded
+    );
+
+  const pelunasanPortion =
+    Math.max(
+      amount - dpPortion,
+      0
+    );
+
+  totalDpPaid +=
+    dpPortion;
+
+  totalPelunasanPaid +=
+    pelunasanPortion;
+
+  return;
+}
 
 
     /* ==========================
@@ -31809,16 +31723,19 @@ async function syncConfirmedPaymentStatuses(
        ========================================== */
 
     const confirmedAllocations =
-      (allocationRows || [])
-        .filter(function(allocation) {
+  (allocationRows || [])
+    .filter(function(allocation) {
 
-          return confirmedPaymentIds.has(
-            String(
-              allocation.payment_submission_id
-            )
-          );
+      return (
+        confirmedPaymentIds.has(
+          String(
+            allocation.payment_submission_id
+          )
+        ) &&
+        allocation.payment_part !== "manual"
+      );
 
-        });
+    });
 
 
     let checkedCount = 0;
@@ -32003,16 +31920,36 @@ recapAllocations.forEach(
              ============================== */
 
           if (
-            allocation.payment_part ===
-            "dp"
-          ) {
+  allocation.payment_part ===
+  "dp"
+) {
 
-            totalDpPaid +=
-              amount;
+  const dpNeeded =
+    Math.max(
+      minimumDp - totalDpPaid,
+      0
+    );
 
-            return;
+  const dpPortion =
+    Math.min(
+      amount,
+      dpNeeded
+    );
 
-          }
+  const pelunasanPortion =
+    Math.max(
+      amount - dpPortion,
+      0
+    );
+
+  totalDpPaid +=
+    dpPortion;
+
+  totalPelunasanPaid +=
+    pelunasanPortion;
+
+  return;
+}
 
 
           /* ==============================
@@ -38452,17 +38389,17 @@ try {
       .filter(function (allocation) {
 
         return (
-          String(
-            allocation.recap_id
-          ) === recapId &&
+  String(
+    allocation.recap_id
+  ) === recapId &&
 
-          recapConfirmedPaymentIds.has(
-            String(
-              allocation.payment_submission_id
-            )
-          )
-        );
-
+  recapConfirmedPaymentIds.has(
+    String(
+      allocation.payment_submission_id
+    )
+  ) &&
+  allocation.payment_part !== "manual"
+);
       });
 
 
@@ -38472,7 +38409,6 @@ try {
      ====================================== */
 
   if (
-  !isLegacy &&
   confirmedRecapAllocations.length > 0
 ) {
 
