@@ -7580,7 +7580,9 @@ async function syncPurchaseStockTrackingToRecap(
   arrived_admin_at,
   co_deadline,
   customer_id,
-  customer_name
+  customer_name,
+  purchase_recap_id,
+  seller_mode
 `)
       .eq("purchase_stock_id", purchaseStockId)
       .eq("allocation_type", "Rekap GO");
@@ -7635,15 +7637,17 @@ async function syncPurchaseStockTrackingToRecap(
       } = await supabaseClient
         .from("purchase_recap")
         .select(`
-          id,
-          recap_type,
-          category,
-          batch_code,
-          stock_source,
-          batch_tracking_status,
-          arrived_admin_at,
-          co_deadline
-        `)
+  id,
+  recap_type,
+  category,
+  batch_code,
+  stock_source,
+  batch_tracking_status,
+  arrived_admin_at,
+  co_deadline,
+  customer_id,
+  customer_name
+`)
         .eq("category", category)
         .eq("batch_code", batchCode);
 
