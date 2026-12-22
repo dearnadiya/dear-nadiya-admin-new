@@ -7577,12 +7577,6 @@ async function syncPurchaseStockTrackingToRecap(
   recap_type,
   category,
   batch_code,
-  stock_source,
-  batch_tracking_status,
-  arrived_admin_at,
-  co_deadline,
-  customer_id,
-  customer_name,
   purchase_recap_id,
   seller_mode
 `)
