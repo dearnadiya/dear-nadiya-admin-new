@@ -7572,6 +7572,8 @@ async function syncPurchaseStockTrackingToRecap(
       .from("purchase_stock_allocation")
       .select(`
   id,
+  purchase_stock_id,
+  allocation_type,
   recap_type,
   category,
   batch_code,
