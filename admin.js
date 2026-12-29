@@ -8170,6 +8170,7 @@ while (true) {
   dp_status,
   payment_status,
   recap_data_type,
+  recap_type,
   customer_status,
   batch_tracking_status,
   dp_deadline,
@@ -8503,18 +8504,43 @@ if (isLegacyFullyPaid) {
       0
     );
 
-  } else {
+    } else {
 
-    totalDpPaid = Math.min(storedDp, price);
+    // Status DP paid tetap diakui sebagai DP minimum terbayar,
+    // termasuk Rekap Baru yang pembayarannya dilakukan di luar web.
+    const oldDpAlreadyPaid =
+      ["paid", "sudah dibayar", "lunas"].includes(
+        oldDpStatus
+      );
 
-    const storedTotalPaid = price > 0
-      ? Math.max(price - storedRemaining, 0)
-      : storedDp;
+    if (oldDpAlreadyPaid) {
 
-    totalPelunasanPaid = Math.max(
-      storedTotalPaid - totalDpPaid,
-      0
-    );
+      totalDpPaid = Math.min(
+        minimumDp,
+        price
+      );
+
+      // Sisa pelunasan dihitung dari harga total dikurangi DP.
+      // Alokasi pembayaran terkonfirmasi akan ditambahkan setelah ini.
+      totalPelunasanPaid = 0;
+
+    } else {
+
+      totalDpPaid = Math.min(
+        storedDp,
+        price
+      );
+
+      const storedTotalPaid = price > 0
+        ? Math.max(price - storedRemaining, 0)
+        : storedDp;
+
+      totalPelunasanPaid = Math.max(
+        storedTotalPaid - totalDpPaid,
+        0
+      );
+
+    }
 
   }
 
