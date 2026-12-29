@@ -8408,228 +8408,172 @@ const confirmedPaymentIds =
    BERLAKU UNTUK REKAP LAMA DAN REKAP BARU
    ========================================== */
 
+const isTabunganRecap =
+  String(row.recap_type || "")
+    .trim()
+    .toLowerCase() === "tabungan";
+
 const confirmedRecapAllocations =
   (dashboardAllocationRows || [])
     .filter(function(allocation) {
-      return (
+      const isConfirmed =
         String(allocation.recap_id) === recapId &&
         confirmedPaymentIds.has(
           String(allocation.payment_submission_id)
-        ) &&
-        allocation.payment_part !== "manual"
-      );
+        );
+
+      // Manual pada Rekap Tabungan tidak mengurangi tagihan barang.
+      // Manual pada fitur Pembayaran untuk Rekap GO tetap dihitung.
+      const isManualTabungan =
+        isTabunganRecap &&
+        allocation.payment_part === "manual";
+
+      return isConfirmed && !isManualTabungan;
     });
 
 /* ==========================================
-   PAYMENT CONFIRMED — HITUNG NOMINAL AKTUAL
-   Tabungan manual tidak mengurangi tagihan.
+   NORMALISASI STATUS REKAP LAMA
    ========================================== */
-if (confirmedRecapAllocations.length > 0) {
 
-  const hasConfirmedDpAllocation =
-    confirmedRecapAllocations.some(function(allocation) {
-      return (
-        allocation.payment_part === "dp" ||
-        allocation.payment_part === "both"
-      );
-    });
+const normalizePaymentStatus = function(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
+};
 
-  // Jika pembayaran confirmed hanya pelunasan,
-  // DP tersimpan sebelumnya tetap dipertahankan.
-  if (!hasConfirmedDpAllocation) {
-    const storedDp = Number(row.dp_amount) || 0;
+const oldPaymentStatus =
+  normalizePaymentStatus(row.payment_status);
+
+const oldDpStatus =
+  normalizePaymentStatus(row.dp_status);
+
+const isLegacyFullyPaid =
+  isLegacy &&
+  (
+    ["paid", "sudah dibayar", "lunas"].includes(
+      oldPaymentStatus
+    ) ||
+    ["paid", "sudah dibayar", "lunas"].includes(
+      oldDpStatus
+    )
+  );
+
+/* ==========================================
+   HITUNG PEMBAYARAN
+   ========================================== */
+
+// Rekap Lama yang statusnya Sudah Dibayar/Lunas
+// dianggap lunas meskipun tidak punya riwayat web.
+if (isLegacyFullyPaid) {
+
+  totalDpPaid = Math.min(price, minimumDp);
+  totalPelunasanPaid = Math.max(price - totalDpPaid, 0);
+
+} else {
+
+  // Pertahankan pembayaran lama yang sudah tercatat.
+  const storedDp = Math.max(
+    Number(row.dp_amount) || 0,
+    0
+  );
+
+  const storedRemaining = Math.max(
+    Number(row.remaining_amount) || 0,
+    0
+  );
+
+  if (isLegacy) {
+
     totalDpPaid = minimumDp > 0
       ? Math.min(storedDp, minimumDp)
       : Math.min(storedDp, price);
+
+    const historicalTotalPaid = price > 0
+      ? Math.max(price - storedRemaining, 0)
+      : storedDp;
+
+    totalPelunasanPaid = Math.max(
+      historicalTotalPaid - totalDpPaid,
+      0
+    );
+
+  } else {
+
+    totalDpPaid = Math.min(storedDp, price);
+
+    const storedTotalPaid = price > 0
+      ? Math.max(price - storedRemaining, 0)
+      : storedDp;
+
+    totalPelunasanPaid = Math.max(
+      storedTotalPaid - totalDpPaid,
+      0
+    );
+
   }
 
+  // Tambahkan pembayaran dari fitur Pembayaran
+  // yang sudah dikonfirmasi.
   confirmedRecapAllocations.forEach(function(allocation) {
-    const amount = Number(allocation.allocated_amount) || 0;
+
+    const amount = Math.max(
+      Number(allocation.allocated_amount) || 0,
+      0
+    );
+
     if (amount <= 0) return;
 
     if (
       allocation.payment_part === "dp" ||
-      allocation.payment_part === "both"
+      allocation.payment_part === "both" ||
+      allocation.payment_part === "manual"
     ) {
-      const dpNeeded = Math.max(minimumDp - totalDpPaid, 0);
-      const dpPortion = Math.min(amount, dpNeeded);
-      const pelunasanPortion = Math.max(amount - dpPortion, 0);
+
+      const dpNeeded = Math.max(
+        minimumDp - totalDpPaid,
+        0
+      );
+
+      const dpPortion = Math.min(
+        amount,
+        dpNeeded
+      );
+
+      const pelunasanPortion = Math.max(
+        amount - dpPortion,
+        0
+      );
 
       totalDpPaid += dpPortion;
       totalPelunasanPaid += pelunasanPortion;
+
       return;
     }
 
     if (allocation.payment_part === "pelunasan") {
       totalPelunasanPaid += amount;
     }
+
   });
-}
-   
-/* ==========================================
-   TIDAK ADA PAYMENT CONFIRMED
-   → GUNAKAN DATA MANUAL purchase_recap
-   ========================================== */
-
-else if (isLegacy) {
-
-  const storedDp =
-    Number(
-      row.dp_amount
-    ) || 0;
-
-  const storedRemaining =
-    Math.max(
-      Number(
-        row.remaining_amount
-      ) || 0,
-      0
-    );
-
-
-  totalDpPaid =
-    minimumDp > 0
-      ? Math.min(
-          storedDp,
-          minimumDp
-        )
-      : storedDp;
-
-
-  const actualTotalPaid =
-    price > 0
-      ? Math.max(
-          price -
-          storedRemaining,
-          0
-        )
-      : storedDp;
-
-
-  totalPelunasanPaid =
-    Math.max(
-      actualTotalPaid -
-      totalDpPaid,
-      0
-    );
 
 }
-
 
 /* ==========================================
-   REKAP BARU TANPA PAYMENT CONFIRMED
-   → GUNAKAN STATUS MANUAL ADMIN
+   BATASI PEMBAYARAN SESUAI HARGA BARANG
    ========================================== */
 
-else {
+totalDpPaid = Math.min(
+  Math.max(totalDpPaid, 0),
+  price
+);
 
-  const storedDp =
-    Number(
-      row.dp_amount
-    ) || 0;
-
-
-  /* --------------------------------------
-     MANUAL LUNAS
-     -------------------------------------- */
-
-  if (
-    row.payment_status ===
-    "paid"
-  ) {
-
-    totalDpPaid =
-      storedDp > 0
-        ? Math.min(
-            storedDp,
-            price
-          )
-        : Math.min(
-            minimumDp,
-            price
-          );
-
-
-    totalPelunasanPaid =
-      Math.max(
-        price -
-        totalDpPaid,
-        0
-      );
-
-  }
-
-
-  /* --------------------------------------
-     MANUAL DP PAID
-     -------------------------------------- */
-
-  else if (
-    row.dp_status ===
-    "paid"
-  ) {
-
-    totalDpPaid =
-      storedDp > 0
-        ? Math.min(
-            storedDp,
-            price
-          )
-        : Math.min(
-            minimumDp,
-            price
-          );
-
-
-    totalPelunasanPaid =
-      0;
-
-  }
-
-
-  /* --------------------------------------
-     BELUM DIBAYAR / DATA TERSIMPAN
-     -------------------------------------- */
-
-  else {
-
-    totalDpPaid =
-      Math.min(
-        storedDp,
-        price
-      );
-
-
-    const storedRemaining =
-      Math.max(
-        Number(
-          row.remaining_amount
-        ) || 0,
-        0
-      );
-
-
-    const storedTotalPaid =
-      price > 0
-        ? Math.max(
-            price -
-            storedRemaining,
-            0
-          )
-        : storedDp;
-
-
-    totalPelunasanPaid =
-      Math.max(
-        storedTotalPaid -
-        totalDpPaid,
-        0
-      );
-
-  }
-
-}
-
+totalPelunasanPaid = Math.min(
+  Math.max(totalPelunasanPaid, 0),
+  Math.max(price - totalDpPaid, 0)
+);
+     
     /* ==========================================
        TOTAL PEMBAYARAN
        ========================================== */
@@ -8648,12 +8592,10 @@ else {
           )
         : 0;
 
-
-    const dpTargetReached =
+  const dpTargetReached =
   minimumDp <= 0 ||
   totalDpPaid >= minimumDp ||
   totalPelunasanPaid > 0;
-
 
     dashboardPaymentSummary[
       recapId
@@ -8675,9 +8617,12 @@ else {
 
       dpTargetReached,
 
-      actualTotalPaid,
+           actualTotalPaid,
 
-      actualRemaining
+      actualRemaining,
+
+      isFullyPaid:
+        actualRemaining <= 0
 
     };
 
@@ -8983,25 +8928,27 @@ const dpRows = rows.filter(row => {
     normalizeDate(row.dp_deadline);
 
   const summary =
-    dashboardPaymentSummary[
-      String(row.id)
-    ];
+    dashboardPaymentSummary[String(row.id)];
 
   if (!summary) return false;
 
-  const dpOutstanding =
-    Math.max(
-      Number(summary.dpOutstanding) || 0,
-      0
-    );
-
   if (customerId <= 0) return false;
 
+  // Hanya tampil jika deadline sudah hari ini
+  // atau sudah terlewat.
   if (!deadline || deadline > todayISO) {
     return false;
   }
 
-  return dpOutstanding > 0;
+  // Customer lunas tidak boleh masuk daftar DP.
+  if (summary.actualRemaining <= 0) {
+    return false;
+  }
+
+  // DP minimum masih belum terpenuhi.
+  return (
+    Number(summary.dpOutstanding) > 0
+  );
 
 });
      
@@ -9512,47 +9459,32 @@ Dear Nadiya`;
   `;
 
 }
-   /* =====================================
+/* =====================================
    PELUNASAN
-   DEADLINE BATCH + SISA TAGIHAN
+   DEADLINE BERDASARKAN BATCH
    ===================================== */
 
 const batchPaymentDeadlines = {};
 
-
-/* =====================================
-   AMBIL DEADLINE PELUNASAN PER BATCH
-   ===================================== */
-
-rows.forEach(row => {
+// Ambil deadline yang tersedia di setiap batch.
+rows.forEach(function(row) {
 
   const category =
-    String(
-      row.category || ""
-    ).trim();
+    String(row.category || "").trim();
 
   const batchCode =
-    String(
-      row.batch_code || ""
-    ).trim();
+    String(row.batch_code || "").trim();
 
   const batchKey =
     `${category}::${batchCode}`;
 
   const deadline =
-    normalizeDate(
-      row.payment_deadline
-    );
+    normalizeDate(row.payment_deadline);
 
-  if (
-    batchCode &&
-    deadline &&
-    !batchPaymentDeadlines[batchKey]
-  ) {
+  if (!batchCode || !deadline) return;
 
-    batchPaymentDeadlines[batchKey] =
-      deadline;
-
+  if (!batchPaymentDeadlines[batchKey]) {
+    batchPaymentDeadlines[batchKey] = deadline;
   }
 
 });
@@ -9561,109 +9493,75 @@ rows.forEach(row => {
    FILTER CUSTOMER PELUNASAN
    ===================================== */
 
-const paymentRows =
-  rows
-    .map(row => {
+const paymentRows = rows
+  .map(function(row) {
 
-      const category =
-        String(
-          row.category || ""
-        ).trim();
+    const category =
+      String(row.category || "").trim();
 
-      const batchCode =
-        String(
-          row.batch_code || ""
-        ).trim();
+    const batchCode =
+      String(row.batch_code || "").trim();
 
-      const batchKey =
-        `${category}::${batchCode}`;
+    const batchKey =
+      `${category}::${batchCode}`;
 
-      const paymentDeadline =
-        normalizeDate(
-          row.payment_deadline
-        ) ||
-        batchPaymentDeadlines[
-          batchKey
-        ] ||
-        "";
+    // Deadline customer, jika kosong gunakan deadline batch.
+    const paymentDeadline =
+      normalizeDate(row.payment_deadline) ||
+      batchPaymentDeadlines[batchKey] ||
+      "";
 
-      const summary =
-  dashboardPaymentSummary[
-    String(row.id)
-  ];
+    const summary =
+      dashboardPaymentSummary[String(row.id)];
 
-if (!summary) return null;
+    if (!summary) return null;
 
-      const minimumDp =
-        Number(
-          summary.dpTarget ??
-          row.minimum_dp_amount
-        ) || 0;
+    return {
+      ...row,
 
-      const dpTargetReached =
-        Boolean(
-          summary.dpTargetReached ??
-          (
-            minimumDp <= 0 ||
-            (
-              Number(row.dp_amount) || 0
-            ) >= minimumDp
-          )
-        );
+      effective_payment_deadline:
+        paymentDeadline,
 
-      const remaining =
-        Number(
-          summary.actualRemaining ??
-          row.remaining_amount
-        ) || 0;
+      dashboard_remaining_amount:
+        Math.max(
+          Number(summary.actualRemaining) || 0,
+          0
+        ),
 
-      return {
-        ...row,
-        effective_payment_deadline:
-          paymentDeadline,
-        dashboard_remaining_amount:
-          remaining,
-        dashboard_dp_target_reached:
-          dpTargetReached
-      };
+      dashboard_dp_target_reached:
+        Boolean(summary.dpTargetReached),
 
-    })
-    .filter(row => {
+      dashboard_is_fully_paid:
+        Boolean(summary.isFullyPaid)
+    };
 
-       if (!row) return false;
+  })
+  .filter(function(row) {
 
-  const deadline =
-    normalizeDate(
-      row.effective_payment_deadline
-    );
+    if (!row) return false;
 
-  const dpStatus =
-  row.dashboard_dp_target_reached
-    ? "paid"
-    : "unpaid";
+    const deadline =
+      normalizeDate(row.effective_payment_deadline);
 
-const paymentStatus =
-  Number(row.dashboard_remaining_amount || 0) <= 0
-    ? "paid"
-    : "unpaid";
+    // Deadline harus sudah hari ini atau terlewat.
+    if (!deadline || deadline > todayISO) {
+      return false;
+    }
 
-  if (!deadline || deadline > todayISO) {
-    return false;
-  }
+    // DP harus terpenuhi.
+    if (!row.dashboard_dp_target_reached) {
+      return false;
+    }
 
-  // DP harus sudah dibayar.
-  if (dpStatus !== "paid") {
-    return false;
-  }
+    // Jangan tampilkan customer yang sudah lunas.
+    if (row.dashboard_is_fully_paid) {
+      return false;
+    }
 
-  // Pembayaran masih belum lunas
-// dan masih memiliki sisa tagihan.
-return (
-  paymentStatus === "unpaid" &&
-  Number(row.dashboard_remaining_amount || 0) > 0
-);
+    // Harus masih ada sisa tagihan.
+    return row.dashboard_remaining_amount > 0;
 
-});
+  });
 
     /* =====================================
    GROUP PELUNASAN PER BATCH
