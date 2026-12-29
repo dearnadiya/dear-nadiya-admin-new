@@ -8451,15 +8451,10 @@ const oldDpStatus =
 
 const isLegacyFullyPaid =
   isLegacy &&
-  (
-    ["paid", "sudah dibayar", "lunas"].includes(
-      oldPaymentStatus
-    ) ||
-    ["paid", "sudah dibayar", "lunas"].includes(
-      oldDpStatus
-    )
+  ["paid", "sudah dibayar", "lunas"].includes(
+    oldPaymentStatus
   );
-
+     
 /* ==========================================
    HITUNG PEMBAYARAN
    ========================================== */
@@ -8486,9 +8481,18 @@ if (isLegacyFullyPaid) {
 
   if (isLegacy) {
 
-    totalDpPaid = minimumDp > 0
-      ? Math.min(storedDp, minimumDp)
-      : Math.min(storedDp, price);
+  const oldDpAlreadyPaid =
+    ["paid", "sudah dibayar", "lunas"].includes(
+      oldDpStatus
+    );
+
+  totalDpPaid = oldDpAlreadyPaid
+    ? Math.min(minimumDp, price)
+    : (
+        minimumDp > 0
+          ? Math.min(storedDp, minimumDp)
+          : Math.min(storedDp, price)
+      );
 
     const historicalTotalPaid = price > 0
       ? Math.max(price - storedRemaining, 0)
