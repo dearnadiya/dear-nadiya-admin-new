@@ -16733,29 +16733,117 @@ for (const row of (recaps || [])) {
 
   let remaining = 0;
 
+// ==========================================
 // REKAP LAMA
+// ==========================================
+
 if (isLegacy) {
 
-  const paymentStatus = String(row.payment_status || "")
-    .trim()
-    .toLowerCase();
+  const paymentStatus =
+    String(row.payment_status || "")
+      .trim()
+      .toLowerCase();
 
-  const dpStatus = String(row.dp_status || "")
-    .trim()
-    .toLowerCase();
+  const dpStatus =
+    String(row.dp_status || "")
+      .trim()
+      .toLowerCase();
 
+  // Jika sudah lunas
   if (
     ["paid", "sudah dibayar", "lunas"].includes(paymentStatus)
   ) {
 
     remaining = 0;
 
-  } else if (
+  }
+
+  // Jika DP minimum sudah dibayar
+  else if (
     ["paid", "sudah dibayar", "lunas"].includes(dpStatus)
   ) {
 
     remaining = Math.max(
       price - Math.min(minimumDp, price),
+      0
+    );
+
+  }
+
+  // Gunakan sisa tersimpan jika DP belum dibayar
+  else if (hasStoredRemaining) {
+
+    remaining = Math.max(
+      Number(row.remaining_amount) || 0,
+      0
+    );
+
+  }
+
+  // Jika tidak ada sisa tersimpan
+  else {
+
+    remaining = Math.max(
+      price - storedDp,
+      0
+    );
+
+  }
+
+}
+
+// ==========================================
+// REKAP BARU
+// ==========================================
+
+else {
+
+  const summary =
+    await getConfirmedGOPaymentSummary(
+      row.id,
+      minimumDp,
+      price,
+      undefined,
+      true
+    );
+
+  if (summary.error) {
+
+    console.error(
+      "Gagal menghitung tagihan:",
+      row.id,
+      summary.error
+    );
+
+    continue;
+  }
+
+  if (summary.hasConfirmedPayment) {
+
+    remaining =
+      summary.remainingAmount;
+
+  } else if (
+    String(row.payment_status || "")
+      .trim()
+      .toLowerCase() === "paid"
+  ) {
+
+    remaining = 0;
+
+  } else if (
+    String(row.dp_status || "")
+      .trim()
+      .toLowerCase() === "paid"
+  ) {
+
+    const actualDp =
+      storedDp > 0
+        ? Math.min(storedDp, price)
+        : Math.min(minimumDp, price);
+
+    remaining = Math.max(
+      price - actualDp,
       0
     );
 
@@ -16768,93 +16856,14 @@ if (isLegacy) {
 
   } else {
 
-    remaining = Math.max(
-      price - storedDp,
-      0
-    );
+    remaining = price;
 
   }
+
 }
+
+row._manual_remaining = remaining;
    
-    // REKAP BARU: periksa pembayaran confirmed.
-    const summary =
-  await getConfirmedGOPaymentSummary(
-    row.id,
-    minimumDp,
-    price,
-    undefined,
-    true
-  );
-
-    if (summary.error) {
-
-      console.error(
-        "Gagal menghitung tagihan:",
-        row.id,
-        summary.error
-      );
-
-      continue;
-    }
-
-    if (summary.hasConfirmedPayment) {
-
-      remaining =
-        summary.remainingAmount;
-
-    } else if (
-      row.payment_status === "paid"
-    ) {
-
-      remaining = 0;
-
-    } else if (
-      row.dp_status === "paid"
-    ) {
-
-      const actualDp =
-        storedDp > 0
-          ? Math.min(storedDp, price)
-          : Math.min(minimumDp, price);
-
-      remaining = Math.max(
-        price - actualDp,
-        0
-      );
-
-        } else if (hasStoredRemaining) {
-
-      const savedRemaining = Math.max(
-        Number(row.remaining_amount) || 0,
-        0
-      );
-
-      // Jika status masih unpaid tetapi sisa tersimpan 0,
-      // gunakan harga barang agar tagihan tetap muncul.
-      if (
-        row.payment_status !== "paid" &&
-        row.dp_status !== "paid" &&
-        savedRemaining <= 0
-      ) {
-
-        remaining = price;
-
-      } else {
-
-        remaining = savedRemaining;
-
-      }
-
-    } else {
-
-      remaining = price;
-
-    }
-
-  }
-
-  row._manual_remaining = remaining;
-
   if (remaining > 0) {
     eligibleRecaps.push(row);
   }
