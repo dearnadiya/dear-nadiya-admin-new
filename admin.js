@@ -8450,8 +8450,7 @@ const oldPaymentStatus =
 const oldDpStatus =
   normalizePaymentStatus(row.dp_status);
 
-const isLegacyFullyPaid =
-  isLegacy &&
+const isFullyPaidByStatus =
   ["paid", "sudah dibayar", "lunas"].includes(
     oldPaymentStatus
   );
@@ -8462,7 +8461,7 @@ const isLegacyFullyPaid =
 
 // Rekap Lama yang statusnya Sudah Dibayar/Lunas
 // dianggap lunas meskipun tidak punya riwayat web.
-if (isLegacyFullyPaid) {
+if (isFullyPaidByStatus) {
 
   totalDpPaid = Math.min(price, minimumDp);
   totalPelunasanPaid = Math.max(price - totalDpPaid, 0);
@@ -12331,10 +12330,12 @@ function updateRefundNote(
    HITUNG PEMBAYARAN AKTUAL DARI PAYMENT YANG SUDAH CONFIRMED
    ========================================================= */
 
-async function getConfirmedPaymentSummary(
+async function getConfirmedGOPaymentSummary(
   recapId,
   minimumDp,
-  price
+  price,
+  recapType,
+  includeManualPayment = false
 ) {
 
   const {
@@ -12460,19 +12461,13 @@ confirmedIds =
      ========================================== */
 
   const confirmedAllocations =
-    allocationList.filter(
-      function(row) {
-
-        return (
-  confirmedIds.has(
-    String(row.payment_submission_id)
-  ) &&
-  row.payment_part !== "manual"
-);
-
-      }
-    );
-
+  allocationList.filter(
+    function(row) {
+      return confirmedIds.has(
+        String(row.payment_submission_id)
+      );
+    }
+  );
 
   /* ==========================================
      HITUNG DP & PELUNASAN
@@ -12507,8 +12502,8 @@ confirmedAllocations.forEach(
    ========================== */
 
 if (
-  history.payment_part ===
-  "manual"
+  history.payment_part === "manual" &&
+  !includeManualPayment
 ) {
 
   /*
@@ -12694,9 +12689,12 @@ if (dpMinimumFulfilled) {
     paymentStatus,
 
     hasConfirmedPayment:
-      confirmedAllocations.some(function(row) {
-        return row.payment_part !== "manual";
-      })
+  confirmedAllocations.some(function(row) {
+    return (
+      includeManualPayment ||
+      row.payment_part !== "manual"
+    );
+  })
 
   };
 
@@ -16762,11 +16760,13 @@ for (const row of (recaps || [])) {
 
     // REKAP BARU: periksa pembayaran confirmed.
     const summary =
-      await getConfirmedPaymentSummary(
-        row.id,
-        minimumDp,
-        price
-      );
+  await getConfirmedGOPaymentSummary(
+    row.id,
+    minimumDp,
+    price,
+    undefined,
+    true
+  );
 
     if (summary.error) {
 
@@ -46384,11 +46384,13 @@ if (isLegacy) {
 if (!isLegacy) {
 
   const paymentSummary =
-    await getConfirmedPaymentSummary(
-      row.id,
-      totalDp,
-      totalPrice
-    );
+  await getConfirmedGOPaymentSummary(
+    row.id,
+    totalDp,
+    totalPrice,
+    undefined,
+    true
+  );
 
   if (paymentSummary.error) {
 
@@ -47354,11 +47356,13 @@ if (
     ) || 0;
 
   const paymentSummary =
-    await getConfirmedPaymentSummary(
-      data.id,
-      currentMinimumDp,
-      currentPrice
-    );
+  await getConfirmedGOPaymentSummary(
+    data.id,
+    currentMinimumDp,
+    currentPrice,
+    undefined,
+    false
+  );
 
   if (
     paymentSummary.error
@@ -48682,11 +48686,13 @@ let paymentSummary = {
 if (!isLegacyRecap) {
 
   paymentSummary =
-    await getConfirmedPaymentSummary(
-      data.id,
-      currentMinimumDp,
-      currentPrice
-    );
+  await getConfirmedGOPaymentSummary(
+    data.id,
+    currentMinimumDp,
+    currentPrice,
+    undefined,
+    true
+  );
 
   if (paymentSummary.error) {
 
