@@ -16733,31 +16733,49 @@ for (const row of (recaps || [])) {
 
   let remaining = 0;
 
-  // REKAP LAMA: gunakan data tersimpan.
-  if (isLegacy) {
+// REKAP LAMA
+if (isLegacy) {
 
-    if (row.payment_status === "paid") {
+  const paymentStatus = String(row.payment_status || "")
+    .trim()
+    .toLowerCase();
 
-      remaining = 0;
+  const dpStatus = String(row.dp_status || "")
+    .trim()
+    .toLowerCase();
 
-    } else if (hasStoredRemaining) {
+  if (
+    ["paid", "sudah dibayar", "lunas"].includes(paymentStatus)
+  ) {
 
-      remaining = Math.max(
-        Number(row.remaining_amount) || 0,
-        0
-      );
+    remaining = 0;
 
-    } else {
+  } else if (
+    ["paid", "sudah dibayar", "lunas"].includes(dpStatus)
+  ) {
 
-      remaining = Math.max(
-        price - storedDp,
-        0
-      );
+    remaining = Math.max(
+      price - Math.min(minimumDp, price),
+      0
+    );
 
-    }
+  } else if (hasStoredRemaining) {
+
+    remaining = Math.max(
+      Number(row.remaining_amount) || 0,
+      0
+    );
 
   } else {
 
+    remaining = Math.max(
+      price - storedDp,
+      0
+    );
+
+  }
+}
+   
     // REKAP BARU: periksa pembayaran confirmed.
     const summary =
   await getConfirmedGOPaymentSummary(
