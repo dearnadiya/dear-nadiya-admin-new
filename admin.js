@@ -12518,15 +12518,16 @@ if (
 
 }
 
+/* ==========================
+   DP & PEMBAYARAN MANUAL GO
+   ========================== */
 
-      /* ==========================
-         DP
-         ========================== */
-
-      
 if (
-  history.payment_part ===
-  "dp"
+  history.payment_part === "dp" ||
+  (
+    history.payment_part === "manual" &&
+    includeManualPayment
+  )
 ) {
 
   const dpNeeded = Math.max(
@@ -12550,7 +12551,6 @@ if (
 
   return;
 }
-
 
       /* ==========================
          PELUNASAN
