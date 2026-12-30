@@ -13612,11 +13612,16 @@ const totalTabunganSebelumnya =
   );
 
 const remaining =
-  Number(
-    item.remaining_amount ||
-    0
-  );
-
+  item.dp_status === "paid"
+    ? Math.max(
+        price - dpPaid,
+        0
+      )
+    : Math.max(
+        Number(item.remaining_amount) || 0,
+        0
+      );
+             
 const total =
   minimumDp +
   remaining;
@@ -13924,22 +13929,7 @@ data-remaining="${remaining}"
 
 
                 <!-- STATUS HASIL -->
-
-                <div
-                  class="payment-allocation-status"
-                  data-recap-id="${item.id}"
-                  style="
-                    margin-top:8px;
-                    font-size:11px;
-                    font-weight:600;
-                    color:#999;
-                  "
-                >
-                  ⚪ Belum dialokasikan
-                </div>
                 
-                <!-- STATUS -->
-
                 <div
                   class="payment-allocation-status"
                   data-recap-id="${item.id}"
@@ -14588,15 +14578,16 @@ function updateItemAllocationStatus(
      ================================ */
 
   else if (
-    select.value ===
-    "pelunasan"
-  ) {
+  select.value ===
+  "pelunasan"
+) {
 
-    target =
-      price -
-      dp;
+  target = Math.max(
+    Number(input.dataset.remaining) || 0,
+    0
+  );
 
-  }
+}
 
 
   /* ================================
